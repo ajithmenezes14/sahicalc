@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>Discount Calculator: Sale Price and Extra Discount</title>
+<meta name="description" content="Find the price after a discount, how much you save, and the true total when an extra discount is added on top.">
+<link rel="canonical" href="https://ajithmenezes14.github.io/sahicalc/discount-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Discount calculator", "description": "Price after one or two discounts.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 50% plus 20% off the same as 70% off?", "acceptedAnswer": {"@type": "Answer", "text": "No. The extra 20% comes off the already reduced price. On ₹1,000, 50% off leaves ₹500, and 20% off that leaves ₹400. That is 60% off in total, not 70%."}}, {"@type": "Question", "name": "How do I find the discount percentage from two prices?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract the sale price from the original, divide by the original and multiply by 100. ₹1,299 down to ₹999 is a 23.09% discount."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajithmenezes14.github.io/sahicalc/"}, {"@type": "ListItem", "position": 2, "name": "Everyday", "item": "https://ajithmenezes14.github.io/sahicalc/everyday.html"}, {"@type": "ListItem", "position": 3, "name": "Discount calculator", "item": "https://ajithmenezes14.github.io/sahicalc/discount-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html" aria-current="page">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="everyday.html">Everyday</a> <span aria-hidden="true">›</span> <span aria-current="page">Discount calculator</span></nav>
+
+<div class="page-head c-everyday"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span><div><h1>Discount calculator</h1>
+<p class="lede">See the price after a discount, how much you save, and the real total when a second discount is stacked on top.</p></div></div>
+<div class="tool"><form class="calc" data-calc="discount" data-out="dsOut" onsubmit="return false">
+<label class="field" for="dsP"><span>Original price</span><span class="input-row money"><span class="prefix">₹</span><input id="dsP" type="number" inputmode="decimal"  min="0" step="1" value="2499" data-money></span><small id="dsPW" class="words" aria-live="polite"></small></label><label class="field" for="dsD"><span>Discount</span><span class="input-row"><input id="dsD" type="number" inputmode="decimal"  min="0" max="100" step="1" value="40" data-range="0,90,1"><span class="suffix">%</span></span></label><label class="field" for="dsE"><span>Extra discount (optional)</span><span class="input-row"><input id="dsE" type="number" inputmode="decimal"  min="0" max="100" step="1" value="10" data-range="0,90,1"><span class="suffix">%</span></span><small>Such as a bank card offer on top</small></label>
+</form>
+<section class="results" id="dsOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>How it works</h2>
+<p class="formula">Price after discount = Price × (1 − discount ÷ 100)</p>
+<p>With a second discount, the calculator applies it to the reduced price, the way online sales and bank offers work.</p>
+<h2>A worked example</h2>
+<p>A ₹2,499 item at 40% off costs ₹1,499.40. An extra 10% card offer brings it to ₹1,349.46. You save ₹1,149.54, which is 46% in total, not 50%.</p>
+<p>Card offers often have a cap, such as "10% up to ₹1,500", and a minimum order. Check the terms, because the cap can make the real discount smaller on big orders.</p>
+<h2>Is the discount real?</h2>
+<p>A discount is only as good as the price it starts from. Before a sale, check the item’s usual selling price, not just the MRP or the crossed-out price. Compare the final price, after coupons, card offers and delivery charges, across two or three sellers. A smaller discount on a lower base price often costs less.</p>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>Is 50% plus 20% off the same as 70% off?</summary><p>No. The extra 20% comes off the already reduced price. On ₹1,000, 50% off leaves ₹500, and 20% off that leaves ₹400. That is 60% off in total, not 70%.</p></details>
+<details><summary>How do I find the discount percentage from two prices?</summary><p>Subtract the sale price from the original, divide by the original and multiply by 100. ₹1,299 down to ₹999 is a 23.09% discount.</p></details>
+</section>
+<section class="related"><h2>More everyday calculators</h2><ul><li><a href="calculator.html">Online calculator</a>: Basic and scientific calculator with history.</li><li><a href="percentage-calculator.html">Percentage calculator</a>: Percent of a number, percent of a total, percent change.</li><li><a href="age-calculator.html">Age calculator</a>: Exact age in years, months and days.</li><li><a href="date-calculator.html">Date calculator</a>: Days between dates, and adding days to a date.</li><li><a href="split-bill-calculator.html">Split bill calculator</a>: Tip and an even split between friends.</li><li><a href="unit-converter.html">Unit converter</a>: Length, weight, area (sq ft, guntha, acre), temperature and more.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="money.html">Money</a><a href="health.html">Health</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>&copy; 2026 SahiCalc. Last updated 26 December 2026.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/everydaymath.js"></script>
+<script src="js/ui-everyday.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

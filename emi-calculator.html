@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>Home Loan EMI Calculator with Yearly Schedule</title>
+<meta name="description" content="Work out your home loan EMI, total interest and a year-by-year split of interest and principal.">
+<link rel="canonical" href="https://ajithmenezes14.github.io/sahicalc/emi-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Home loan EMI calculator", "description": "EMI, total interest and yearly amortisation schedule.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the EMI formula?", "acceptedAnswer": {"@type": "Answer", "text": "EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan amount, r is the yearly rate divided by 12 and by 100, and n is the number of months."}}, {"@type": "Question", "name": "Why is so much of my EMI interest in the early years?", "acceptedAnswer": {"@type": "Answer", "text": "Interest each month is charged on the balance still owed. At the start the balance is at its highest, so interest takes most of the EMI. As the balance falls, more of each EMI goes to principal."}}, {"@type": "Question", "name": "Does a longer tenure make the loan cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "It lowers the EMI but raises the total interest, often by a lot. Pick the shortest tenure whose EMI you can pay comfortably."}}, {"@type": "Question", "name": "Why is my bank's EMI slightly different?", "acceptedAnswer": {"@type": "Answer", "text": "Banks may round the EMI, count interest on a daily balance, or start the first EMI partway through a month. The difference is usually a few rupees."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajithmenezes14.github.io/sahicalc/"}, {"@type": "ListItem", "position": 2, "name": "Loans", "item": "https://ajithmenezes14.github.io/sahicalc/loans.html"}, {"@type": "ListItem", "position": 3, "name": "EMI calculator", "item": "https://ajithmenezes14.github.io/sahicalc/emi-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="loans.html" aria-current="page">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="loans.html">Loans</a> <span aria-hidden="true">›</span> <span aria-current="page">EMI calculator</span></nav>
+
+<div class="page-head c-loans"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><h1>Home loan EMI calculator</h1>
+<p class="lede">Your monthly EMI, the total interest, and a year-by-year split of interest and principal.</p></div></div>
+
+<div class="tool"><form class="calc" data-calc="emi" data-out="emOut" onsubmit="return false">
+<label class="field" for="emP"><span>Loan amount</span><span class="input-row money"><span class="prefix">₹</span><input id="emP" type="number" inputmode="decimal"  min="0" step="1000" value="5000000" data-money data-range="100000,20000000,50000"></span><small id="emPW" class="words" aria-live="polite"></small></label>
+<label class="field" for="emR"><span>Interest rate</span><span class="input-row"><input id="emR" type="number" inputmode="decimal"  min="0" step="0.01" value="8.5" data-range="5,15,0.05"><span class="suffix">% a year</span></span></label>
+<fieldset class="field tenure"><legend>Loan tenure</legend><span class="input-row"><input id="emTY" type="number" inputmode="numeric" min="0" step="1" value="20" aria-label="Years" data-range="1,30,1"><span class="suffix">years</span><input id="emTM" type="number" inputmode="numeric" min="0" max="11" step="1" value="0" aria-label="Months"><span class="suffix">months</span></span></fieldset>
+</form>
+
+<section class="results" id="emOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+
+<article class="content">
+<h2>How EMI is worked out</h2>
+<p>Indian banks charge home loan interest monthly on the balance still owed. The EMI is the fixed amount that clears both interest and principal by the last month.</p>
+<p class="formula">EMI = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)</p>
+<p>P is the loan amount, r is the monthly rate (yearly rate ÷ 12 ÷ 100) and n is the number of monthly EMIs.</p>
+
+<h2>A worked example</h2>
+<p>A ₹50 lakh loan at 8.5% for 20 years has an EMI of ₹43,391. Over 240 EMIs you pay ₹1.04 crore, of which ₹54.14 lakh is interest.</p>
+<p>In the first year, ₹4.21 lakh of your EMIs goes to interest and only ₹99,511 to principal. By year ten the split is ₹3.07 lakh interest to ₹2.13 lakh principal. In the last year almost all of it, ₹4.97 lakh, is principal. This is why a prepayment in the early years saves so much.</p>
+
+<h2>Using the schedule</h2>
+<ul>
+<li>The yearly table shows how fast your balance falls. Compare it with your loan statement to spot errors.</li>
+<li>If the interest column feels high, try a shorter tenure, or see what a yearly top-up does in the <a href="prepayment-calculator.html">prepayment calculator</a>.</li>
+<li>If your rate changes later, the <a href="rate-change-calculator.html">rate change calculator</a> shows the new EMI or end date.</li>
+</ul>
+
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>What is the EMI formula?</summary><p>EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan amount, r is the yearly rate divided by 12 and by 100, and n is the number of months.</p></details>
+<details><summary>Why is so much of my EMI interest in the early years?</summary><p>Interest each month is charged on the balance still owed. At the start the balance is at its highest, so interest takes most of the EMI. As the balance falls, more of each EMI goes to principal.</p></details>
+<details><summary>Does a longer tenure make the loan cheaper?</summary><p>It lowers the EMI but raises the total interest, often by a lot. Pick the shortest tenure whose EMI you can pay comfortably.</p></details>
+<details><summary>Why is my bank's EMI slightly different?</summary><p>Banks may round the EMI, count interest on a daily balance, or start the first EMI partway through a month. The difference is usually a few rupees.</p></details>
+</section>
+<section class="related"><h2>More loans calculators</h2><ul><li><a href="rate-change-calculator.html">Rate change calculator</a>: Your bank changed your rate. Compare a higher EMI with a longer tenure.</li><li><a href="prepayment-calculator.html">Prepayment calculator</a>: The interest a lump sum or yearly top-up saves, and whether to cut EMI or tenure.</li><li><a href="balance-transfer-calculator.html">Balance transfer calculator</a>: Is moving to a lower rate worth it after fees?</li><li><a href="loan-affordability-calculator.html">Affordability calculator</a>: The largest loan your monthly budget supports.</li></ul><p class="other-cats">Other calculators: <a href="money.html">Money</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>&copy; 2026 SahiCalc. Last updated 26 December 2026.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/loanmath.js"></script>
+<script src="js/ui-loans.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

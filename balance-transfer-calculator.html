@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>Home Loan Balance Transfer Calculator: Savings After Fees</title>
+<meta name="description" content="Check if moving your home loan to a lower rate is worth it. New EMI, interest saved, net saving after fees and the break-even month.">
+<link rel="canonical" href="https://ajithmenezes14.github.io/sahicalc/balance-transfer-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Home loan balance transfer calculator", "description": "Net saving and break-even month for a home loan balance transfer.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much lower should the new rate be?", "acceptedAnswer": {"@type": "Answer", "text": "There is no fixed rule. What matters is the saving after all costs. On a large loan with many years left, a difference of half a percent can be worth it. On a small loan near its end, even a full percent may not cover the fees."}}, {"@type": "Question", "name": "What costs come with a balance transfer?", "acceptedAnswer": {"@type": "Answer", "text": "The new lender usually charges a processing fee, often a fraction of a percent of the loan, plus legal and valuation fees. Some states charge stamp duty on the new mortgage documents. Your old bank may charge for the document release. Ask both lenders for a written list."}}, {"@type": "Question", "name": "Can I ask my current bank for a lower rate instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and you should try that first. Many banks offer existing borrowers a rate cut for a one-time conversion fee, which is often cheaper and faster than moving the loan."}}, {"@type": "Question", "name": "Does a balance transfer affect my credit score?", "acceptedAnswer": {"@type": "Answer", "text": "The new loan application leads to a credit enquiry, and the old loan shows as closed. The effect is usually small and short-lived if you keep paying on time."}}, {"@type": "Question", "name": "What does the break-even month mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is the number of months of lower EMIs it takes to earn back the costs of switching. If you might sell the house or close the loan before then, the switch loses money."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajithmenezes14.github.io/sahicalc/"}, {"@type": "ListItem", "position": 2, "name": "Loans", "item": "https://ajithmenezes14.github.io/sahicalc/loans.html"}, {"@type": "ListItem", "position": 3, "name": "Balance transfer calculator", "item": "https://ajithmenezes14.github.io/sahicalc/balance-transfer-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="loans.html" aria-current="page">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="loans.html">Loans</a> <span aria-hidden="true">›</span> <span aria-current="page">Balance transfer calculator</span></nav>
+
+<div class="page-head c-loans"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14"/><path d="m14 4 4 4-4 4"/><path d="M20 16H6"/><path d="m10 12-4 4 4 4"/></svg></span><div><h1>Home loan balance transfer calculator</h1>
+<p class="lede">Thinking of moving your home loan to a lender with a lower rate? See your new EMI, the interest you save, and whether the saving beats the fees.</p></div></div>
+
+<div class="tool"><form class="calc" data-calc="transfer" data-out="btOut" onsubmit="return false">
+<label class="field" for="btP"><span>Loan outstanding today</span><span class="input-row money"><span class="prefix">₹</span><input id="btP" type="number" inputmode="decimal"  min="0" step="1000" value="4000000" data-money data-range="100000,20000000,50000"></span><small id="btPW" class="words" aria-live="polite"></small></label>
+<label class="field" for="btOld"><span>Current interest rate</span><span class="input-row"><input id="btOld" type="number" inputmode="decimal"  min="0" step="0.01" value="9.5" data-range="5,15,0.05"><span class="suffix">% a year</span></span></label>
+<label class="field" for="btNew"><span>New lender’s rate</span><span class="input-row"><input id="btNew" type="number" inputmode="decimal"  min="0" step="0.01" value="8.75" data-range="5,15,0.05"><span class="suffix">% a year</span></span></label>
+<fieldset class="field tenure"><legend>Remaining tenure</legend><span class="input-row"><input id="btTY" type="number" inputmode="numeric" min="0" step="1" value="15" aria-label="Years" data-range="1,30,1"><span class="suffix">years</span><input id="btTM" type="number" inputmode="numeric" min="0" max="11" step="1" value="0" aria-label="Months"><span class="suffix">months</span></span></fieldset>
+<label class="field" for="btFee"><span>Processing fee</span><span class="input-row money"><span class="prefix">₹</span><input id="btFee" type="number" inputmode="decimal"  min="0" step="100" value="10000" data-money data-range="0,100000,1000"></span><small id="btFeeW" class="words" aria-live="polite"></small><small>From the new lender’s offer</small></label>
+<label class="field" for="btOther"><span>Other costs</span><span class="input-row money"><span class="prefix">₹</span><input id="btOther" type="number" inputmode="decimal"  min="0" step="100" value="15000" data-money data-range="0,100000,1000"></span><small id="btOtherW" class="words" aria-live="polite"></small><small>Legal, valuation, stamp duty, document charges</small></label>
+</form>
+
+<section class="results" id="btOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+
+<article class="content">
+<h2>How the calculator works</h2>
+<p>It keeps your remaining tenure the same, so the comparison is fair. It works out your EMI at the current rate and at the new rate, and the total interest under each. The difference is your gross saving. Take away the switching costs and you get the net saving.</p>
+<p>The break-even month divides the costs by the monthly EMI saving. That tells you how long the switch takes to pay for itself.</p>
+
+<h2>A worked example</h2>
+<p>You owe ₹40 lakh at 9.5% with 15 years left. Another lender offers 8.75%, with ₹25,000 of total costs.</p>
+<table class="example">
+<thead><tr><th></th><th>Stay</th><th>Switch</th></tr></thead>
+<tbody>
+<tr><td>EMI</td><td>₹41,769</td><td>₹39,978</td></tr>
+<tr><td>Saving each month</td><td></td><td>₹1,791</td></tr>
+<tr><td>Interest saved, after costs</td><td></td><td>₹2.97 lakh</td></tr>
+<tr><td>Costs earned back by</td><td></td><td>month 14</td></tr>
+</tbody></table>
+<p>Here the switch pays for itself in just over a year and saves close to ₹3 lakh over the loan. The figures ignore the value of money over time, which makes savings far in the future look a little larger than they are.</p>
+
+<h2>Checks before you switch</h2>
+<ul>
+<li>Ask your current bank to match the rate first. A conversion fee there may cost less than a move.</li>
+<li>Check how the new rate is set. Bank home loans for individuals are linked to an external benchmark such as the RBI repo rate, plus a spread. A low teaser rate with a high spread can cost more later.</li>
+<li>Get every fee in writing, including any charge for a top-up loan the new lender may push.</li>
+<li>Keep paying your old EMI until the old loan is actually closed.</li>
+</ul>
+
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>How much lower should the new rate be?</summary><p>There is no fixed rule. What matters is the saving after all costs. On a large loan with many years left, a difference of half a percent can be worth it. On a small loan near its end, even a full percent may not cover the fees.</p></details>
+<details><summary>What costs come with a balance transfer?</summary><p>The new lender usually charges a processing fee, often a fraction of a percent of the loan, plus legal and valuation fees. Some states charge stamp duty on the new mortgage documents. Your old bank may charge for the document release. Ask both lenders for a written list.</p></details>
+<details><summary>Can I ask my current bank for a lower rate instead?</summary><p>Yes, and you should try that first. Many banks offer existing borrowers a rate cut for a one-time conversion fee, which is often cheaper and faster than moving the loan.</p></details>
+<details><summary>Does a balance transfer affect my credit score?</summary><p>The new loan application leads to a credit enquiry, and the old loan shows as closed. The effect is usually small and short-lived if you keep paying on time.</p></details>
+<details><summary>What does the break-even month mean?</summary><p>It is the number of months of lower EMIs it takes to earn back the costs of switching. If you might sell the house or close the loan before then, the switch loses money.</p></details>
+</section>
+<section class="related"><h2>More loans calculators</h2><ul><li><a href="rate-change-calculator.html">Rate change calculator</a>: Your bank changed your rate. Compare a higher EMI with a longer tenure.</li><li><a href="prepayment-calculator.html">Prepayment calculator</a>: The interest a lump sum or yearly top-up saves, and whether to cut EMI or tenure.</li><li><a href="emi-calculator.html">EMI calculator</a>: EMI, total interest and a year-by-year schedule.</li><li><a href="loan-affordability-calculator.html">Affordability calculator</a>: The largest loan your monthly budget supports.</li></ul><p class="other-cats">Other calculators: <a href="money.html">Money</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>&copy; 2026 SahiCalc. Last updated 26 December 2026.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/loanmath.js"></script>
+<script src="js/ui-loans.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

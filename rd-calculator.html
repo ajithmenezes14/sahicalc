@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>RD Calculator: Recurring Deposit Maturity</title>
+<meta name="description" content="Calculate the maturity amount and interest of a recurring deposit with monthly instalments.">
+<link rel="canonical" href="https://ajithmenezes14.github.io/sahicalc/rd-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RD calculator", "description": "Recurring deposit maturity amount.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is RD interest calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each monthly deposit earns interest from the month it goes in until maturity, compounded every quarter. The calculator adds up the maturity value of every instalment, which is how Indian banks and the post office work it out."}}, {"@type": "Question", "name": "What happens if I miss an RD instalment?", "acceptedAnswer": {"@type": "Answer", "text": "Banks usually charge a small penalty for each late month, and a few missed months can close the account. The figure here assumes every instalment is paid on time."}}, {"@type": "Question", "name": "RD or SIP?", "acceptedAnswer": {"@type": "Answer", "text": "An RD gives a fixed, known return and suits money you need on a set date in the next few years. A SIP in a mutual fund can earn more over long periods but can also fall. Many people use RDs for short goals and SIPs for long ones."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajithmenezes14.github.io/sahicalc/"}, {"@type": "ListItem", "position": 2, "name": "Money", "item": "https://ajithmenezes14.github.io/sahicalc/money.html"}, {"@type": "ListItem", "position": 3, "name": "RD calculator", "item": "https://ajithmenezes14.github.io/sahicalc/rd-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="loans.html">Loans</a>
+<a href="money.html" aria-current="page">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="money.html">Money</a> <span aria-hidden="true">›</span> <span aria-current="page">RD calculator</span></nav>
+
+<div class="page-head c-money"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><div><h1>RD calculator</h1>
+<p class="lede">Find the maturity amount of a recurring deposit with monthly instalments and quarterly compounding.</p></div></div>
+<div class="tool"><form class="calc" data-calc="rd" data-out="rdOut" onsubmit="return false">
+<label class="field" for="rdA"><span>Monthly deposit</span><span class="input-row money"><span class="prefix">₹</span><input id="rdA" type="number" inputmode="decimal"  min="0" step="100" value="5000" data-money data-range="100,100000,100"></span><small id="rdAW" class="words" aria-live="polite"></small></label><label class="field" for="rdR"><span>Interest rate</span><span class="input-row"><input id="rdR" type="number" inputmode="decimal"  min="0" step="0.05" value="7" data-range="3,10,0.05"><span class="suffix">% a year</span></span></label><fieldset class="field tenure"><legend>Tenure</legend><span class="input-row"><input id="rdTY" type="number" inputmode="numeric" min="0" step="1" value="5" aria-label="Years" data-range="0,10,1"><span class="suffix">years</span><input id="rdTM" type="number" inputmode="numeric" min="0" max="11" step="1" value="0" aria-label="Months"><span class="suffix">months</span></span></fieldset>
+</form>
+<section class="results" id="rdOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>How it works</h2>
+<p>An RD is a set of small fixed deposits, one each month. The first instalment earns interest for the full tenure and the last for one month. Each grows with quarterly compounding, and the maturity amount is their total.</p>
+<h2>A worked example</h2>
+<p>₹5,000 a month for 5 years at 7% adds up to ₹3,00,000 of deposits. At maturity you receive about ₹3,59,664, which is ₹59,664 of interest.</p>
+<p>Compare that with putting ₹3 lakh in an FD on day one: the FD earns more because all the money is invested from the start. An RD suits money that arrives monthly.</p>
+<h2>Tax</h2>
+<p>RD interest is taxed like FD interest, at your slab rate, and banks deduct TDS above the yearly limit. The maturity figure here is before tax.</p>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>How is RD interest calculated?</summary><p>Each monthly deposit earns interest from the month it goes in until maturity, compounded every quarter. The calculator adds up the maturity value of every instalment, which is how Indian banks and the post office work it out.</p></details>
+<details><summary>What happens if I miss an RD instalment?</summary><p>Banks usually charge a small penalty for each late month, and a few missed months can close the account. The figure here assumes every instalment is paid on time.</p></details>
+<details><summary>RD or SIP?</summary><p>An RD gives a fixed, known return and suits money you need on a set date in the next few years. A SIP in a mutual fund can earn more over long periods but can also fall. Many people use RDs for short goals and SIPs for long ones.</p></details>
+</section>
+<section class="related"><h2>More money calculators</h2><ul><li><a href="sip-calculator.html">SIP calculator</a>: Monthly SIP growth with yearly step-up, and the SIP needed for a goal.</li><li><a href="lumpsum-calculator.html">Lumpsum calculator</a>: What a one-time investment grows to.</li><li><a href="fd-calculator.html">FD calculator</a>: Fixed deposit maturity with quarterly compounding.</li><li><a href="ppf-calculator.html">PPF calculator</a>: Public Provident Fund maturity at the current rate.</li><li><a href="compound-interest-calculator.html">Compound interest calculator</a>: Yearly, quarterly or monthly compounding.</li><li><a href="cagr-calculator.html">CAGR calculator</a>: The yearly growth rate between two values.</li><li><a href="gst-calculator.html">GST calculator</a>: Add or remove GST at the new rates, with CGST and SGST.</li><li><a href="inflation-calculator.html">Inflation calculator</a>: Future cost and the real value of money.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>&copy; 2026 SahiCalc. Last updated 26 December 2026.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/moneymath.js"></script>
+<script src="js/ui-money.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

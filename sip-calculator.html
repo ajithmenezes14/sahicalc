@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>SIP Calculator with Step-Up and Goal Planner</title>
+<meta name="description" content="Free SIP calculator for India: see what a monthly SIP grows to, add a yearly step-up, and find the SIP you need for a goal.">
+<link rel="canonical" href="https://ajithmenezes14.github.io/sahicalc/sip-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SIP calculator", "description": "Future value of a monthly SIP with optional step-up.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the SIP result guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mutual fund returns move with the market, so the result is only what your money would become if it earned the return you entered, every year, without a break. Real returns come in uneven years. Treat the answer as a planning figure and try a lower return too."}}, {"@type": "Question", "name": "What return should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "Use a figure you can defend. Many planners use 10 to 12% for long-term equity funds and 6 to 8% for debt funds, but past returns do not promise future ones. If you are unsure, compare 8%, 10% and 12% and plan with the lower answer."}}, {"@type": "Question", "name": "What does step-up mean?", "acceptedAnswer": {"@type": "Answer", "text": "A step-up raises your monthly SIP once a year by a fixed percentage, usually to match a pay rise. A 10% step-up on ₹10,000 means ₹11,000 a month in year two and ₹12,100 in year three. Most fund houses let you set this up when you start the SIP."}}, {"@type": "Question", "name": "Why do different SIP calculators give slightly different answers?", "acceptedAnswer": {"@type": "Answer", "text": "They make different assumptions about when the money goes in and how the yearly return becomes a monthly one. This calculator assumes each instalment goes in at the start of the month and uses one-twelfth of the yearly rate each month, the method most Indian fund house calculators use."}}, {"@type": "Question", "name": "Does the calculator include tax or fund charges?", "acceptedAnswer": {"@type": "Answer", "text": "No. The return you enter should already be after the fund’s expense ratio. Tax on gains depends on the fund type and how long you hold it, so check the current rules before you redeem."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajithmenezes14.github.io/sahicalc/"}, {"@type": "ListItem", "position": 2, "name": "Money", "item": "https://ajithmenezes14.github.io/sahicalc/money.html"}, {"@type": "ListItem", "position": 3, "name": "SIP calculator", "item": "https://ajithmenezes14.github.io/sahicalc/sip-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="loans.html">Loans</a>
+<a href="money.html" aria-current="page">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="money.html">Money</a> <span aria-hidden="true">›</span> <span aria-current="page">SIP calculator</span></nav>
+
+<div class="page-head c-money"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><h1>SIP calculator with step-up</h1>
+<p class="lede">See what a monthly SIP could grow to, with an optional yearly increase. A second calculator below works backwards from a goal.</p></div></div>
+
+<div class="tool"><form class="calc" data-calc="sip" data-out="sipOut" onsubmit="return false">
+<label class="field" for="sipA"><span>Monthly investment</span><span class="input-row money"><span class="prefix">₹</span><input id="sipA" type="number" inputmode="decimal"  min="0" step="500" value="10000" data-money data-range="500,200000,500"></span><small id="sipAW" class="words" aria-live="polite"></small></label><label class="field" for="sipR"><span>Expected return</span><span class="input-row"><input id="sipR" type="number" inputmode="decimal"  min="0" step="0.1" value="12" data-range="1,30,0.5"><span class="suffix">% a year</span></span></label><label class="field" for="sipY"><span>Time period</span><span class="input-row"><input id="sipY" type="number" inputmode="numeric"  min="1" max="60" step="1" value="10" data-range="1,40,1"><span class="suffix">years</span></span></label><label class="field" for="sipS"><span>Yearly step-up (optional)</span><span class="input-row"><input id="sipS" type="number" inputmode="decimal"  min="0" step="1" value="0" data-range="0,25,1"><span class="suffix">%</span></span><small>Raise the SIP by this much every year</small></label>
+</form>
+<section class="results" id="sipOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+
+<h2 class="calc-title">How much SIP do I need for a goal?</h2>
+<div class="tool"><form class="calc" data-calc="sipgoal" data-out="sgOut" onsubmit="return false">
+<label class="field" for="sgT"><span>Target amount</span><span class="input-row money"><span class="prefix">₹</span><input id="sgT" type="number" inputmode="decimal"  min="0" step="10000" value="10000000" data-money data-range="100000,50000000,100000"></span><small id="sgTW" class="words" aria-live="polite"></small></label><label class="field" for="sgR"><span>Expected return</span><span class="input-row"><input id="sgR" type="number" inputmode="decimal"  min="0" step="0.1" value="12" data-range="1,30,0.5"><span class="suffix">% a year</span></span></label><label class="field" for="sgY"><span>Years to the goal</span><span class="input-row"><input id="sgY" type="number" inputmode="numeric"  min="1" step="1" value="15" data-range="1,40,1"><span class="suffix">years</span></span></label>
+</form>
+<section class="results" id="sgOut" aria-live="polite"></section></div>
+
+<article class="content">
+<h2>How the SIP maths works</h2>
+<p>Each monthly instalment grows for the months it stays invested. The first instalment grows for the whole period, the last one for a single month. Adding up every instalment gives the future value:</p>
+<p class="formula">Value = P × [(1 + i)<sup>n</sup> − 1] ÷ i × (1 + i)</p>
+<p>Here P is the monthly amount, i is the yearly return divided by 12 and n is the number of months. With a step-up, the calculator runs the plan month by month and raises P at the start of each new year.</p>
+
+<h2>A worked example</h2>
+<p>₹10,000 a month for 10 years at 12% a year:</p>
+<table class="example"><thead><tr><th></th><th>No step-up</th><th>10% step-up</th></tr></thead><tbody>
+<tr><td>You invest</td><td>₹12,00,000</td><td>₹19,12,491</td></tr>
+<tr><td>Expected value</td><td>₹23,23,391</td><td>₹33,74,326</td></tr>
+<tr><td>Gains</td><td>₹11,23,391</td><td>₹14,61,835</td></tr>
+</tbody></table>
+<p>Stretch the plain SIP to 20 years and the ₹24 lakh you put in becomes about ₹99.9 lakh. The second ten years add far more than the first, which is why starting early matters more than the exact fund.</p>
+<p>Working backwards, a ₹1 crore goal in 15 years at 12% needs a SIP of about ₹19,819 a month. With only 10 years, it needs about ₹43,041.</p>
+
+<h2>Using the result well</h2>
+<ul>
+<li>Plan with a cautious return. If the market does better, you reach the goal early.</li>
+<li>Add a step-up that matches your expected pay rise. It closes most gaps without a big start.</li>
+<li>Count inflation. ₹1 crore in 15 years buys far less than ₹1 crore today. The <a href="inflation-calculator.html">inflation calculator</a> shows how much.</li>
+</ul>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>Is the SIP result guaranteed?</summary><p>No. Mutual fund returns move with the market, so the result is only what your money would become if it earned the return you entered, every year, without a break. Real returns come in uneven years. Treat the answer as a planning figure and try a lower return too.</p></details>
+<details><summary>What return should I enter?</summary><p>Use a figure you can defend. Many planners use 10 to 12% for long-term equity funds and 6 to 8% for debt funds, but past returns do not promise future ones. If you are unsure, compare 8%, 10% and 12% and plan with the lower answer.</p></details>
+<details><summary>What does step-up mean?</summary><p>A step-up raises your monthly SIP once a year by a fixed percentage, usually to match a pay rise. A 10% step-up on ₹10,000 means ₹11,000 a month in year two and ₹12,100 in year three. Most fund houses let you set this up when you start the SIP.</p></details>
+<details><summary>Why do different SIP calculators give slightly different answers?</summary><p>They make different assumptions about when the money goes in and how the yearly return becomes a monthly one. This calculator assumes each instalment goes in at the start of the month and uses one-twelfth of the yearly rate each month, the method most Indian fund house calculators use.</p></details>
+<details><summary>Does the calculator include tax or fund charges?</summary><p>No. The return you enter should already be after the fund’s expense ratio. Tax on gains depends on the fund type and how long you hold it, so check the current rules before you redeem.</p></details>
+</section>
+<section class="related"><h2>More money calculators</h2><ul><li><a href="lumpsum-calculator.html">Lumpsum calculator</a>: What a one-time investment grows to.</li><li><a href="fd-calculator.html">FD calculator</a>: Fixed deposit maturity with quarterly compounding.</li><li><a href="rd-calculator.html">RD calculator</a>: Recurring deposit maturity amount.</li><li><a href="ppf-calculator.html">PPF calculator</a>: Public Provident Fund maturity at the current rate.</li><li><a href="compound-interest-calculator.html">Compound interest calculator</a>: Yearly, quarterly or monthly compounding.</li><li><a href="cagr-calculator.html">CAGR calculator</a>: The yearly growth rate between two values.</li><li><a href="gst-calculator.html">GST calculator</a>: Add or remove GST at the new rates, with CGST and SGST.</li><li><a href="inflation-calculator.html">Inflation calculator</a>: Future cost and the real value of money.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>&copy; 2026 SahiCalc. Last updated 26 December 2026.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/moneymath.js"></script>
+<script src="js/ui-money.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

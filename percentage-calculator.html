@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>Percentage Calculator: Percent Of, Percent Change</title>
+<meta name="description" content="Work out a percentage of a number, what percent one number is of another, and percentage increase or decrease.">
+<link rel="canonical" href="https://ajithmenezes14.github.io/sahicalc/percentage-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Percentage calculator", "description": "Three common percentage calculations.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out a percentage of a number?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the number by the percentage and divide by 100. 15% of 2,400 is 2,400 × 15 ÷ 100 = 360."}}, {"@type": "Question", "name": "How do I find percentage increase?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract the old value from the new one, divide by the old value and multiply by 100. From 40,000 to 46,000 is 6,000 ÷ 40,000 × 100 = 15%."}}, {"@type": "Question", "name": "Why is a 50% fall not undone by a 50% rise?", "acceptedAnswer": {"@type": "Answer", "text": "Each percentage is of a different starting number. 100 falls 50% to 50, and a 50% rise on 50 is only 75. To get back to 100 you need a 100% rise."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajithmenezes14.github.io/sahicalc/"}, {"@type": "ListItem", "position": 2, "name": "Everyday", "item": "https://ajithmenezes14.github.io/sahicalc/everyday.html"}, {"@type": "ListItem", "position": 3, "name": "Percentage calculator", "item": "https://ajithmenezes14.github.io/sahicalc/percentage-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html" aria-current="page">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="everyday.html">Everyday</a> <span aria-hidden="true">›</span> <span aria-current="page">Percentage calculator</span></nav>
+
+<div class="page-head c-everyday"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><div><h1>Percentage calculator</h1>
+<p class="lede">Three quick percentage sums: a percentage of a number, what percent one number is of another, and percentage change.</p></div></div>
+<div class="mini-calcs">
+<form class="calc inline" data-calc="pct1" data-out="p1Out" onsubmit="return false">
+<p class="sentence">What is <span class="inl"><input id="p1a" type="number" inputmode="decimal" step="any" value="15" aria-label="Percentage"><span class="suffix">%</span></span> of <span class="inl"><input id="p1b" type="number" inputmode="decimal" step="any" value="2400" aria-label="Number"></span>?</p>
+</form>
+<section class="results" id="p1Out" aria-live="polite"></section>
+<form class="calc inline" data-calc="pct2" data-out="p2Out" onsubmit="return false">
+<p class="sentence"><span class="inl"><input id="p2a" type="number" inputmode="decimal" step="any" value="20" aria-label="Part"></span> is what percent of <span class="inl"><input id="p2b" type="number" inputmode="decimal" step="any" value="80" aria-label="Whole"></span>?</p>
+</form>
+<section class="results" id="p2Out" aria-live="polite"></section>
+<form class="calc inline" data-calc="pct3" data-out="p3Out" onsubmit="return false">
+<p class="sentence">Change from <span class="inl"><input id="p3a" type="number" inputmode="decimal" step="any" value="40000" aria-label="Old value"></span> to <span class="inl"><input id="p3b" type="number" inputmode="decimal" step="any" value="46000" aria-label="New value"></span></p>
+</form>
+<section class="results" id="p3Out" aria-live="polite"></section>
+</div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>The three formulas</h2>
+<ul>
+<li><strong>X% of Y:</strong> Y × X ÷ 100</li>
+<li><strong>A as a percent of B:</strong> A ÷ B × 100</li>
+<li><strong>Change from A to B:</strong> (B − A) ÷ A × 100</li>
+</ul>
+<h2>Everyday uses</h2>
+<ul>
+<li><strong>Salary hike:</strong> from ₹40,000 to ₹46,000 is a 15% rise.</li>
+<li><strong>Exam marks:</strong> 412 out of 500 is 82.4%.</li>
+<li><strong>Price drop:</strong> from ₹1,299 to ₹999 is a 23.09% cut.</li>
+</ul>
+<p>For shop discounts, including two discounts on top of each other, use the <a href="discount-calculator.html">discount calculator</a>.</p>
+<h2>Percentage points and percent</h2>
+<p>When a rate moves from 8% to 9%, it has risen by 1 percentage point, but by 12.5% in relative terms. Banks and news reports mix these up. A home loan rate rising "by 0.5%" almost always means 0.5 percentage points, for example from 8.5% to 9%.</p>
+<h2>Marks to percentage</h2>
+<p>Divide marks scored by the maximum marks and multiply by 100. Some boards and universities convert CGPA to a percentage with their own formula, such as multiplying by 9.5, so use the one your institution states.</p>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>How do I work out a percentage of a number?</summary><p>Multiply the number by the percentage and divide by 100. 15% of 2,400 is 2,400 × 15 ÷ 100 = 360.</p></details>
+<details><summary>How do I find percentage increase?</summary><p>Subtract the old value from the new one, divide by the old value and multiply by 100. From 40,000 to 46,000 is 6,000 ÷ 40,000 × 100 = 15%.</p></details>
+<details><summary>Why is a 50% fall not undone by a 50% rise?</summary><p>Each percentage is of a different starting number. 100 falls 50% to 50, and a 50% rise on 50 is only 75. To get back to 100 you need a 100% rise.</p></details>
+</section>
+<section class="related"><h2>More everyday calculators</h2><ul><li><a href="calculator.html">Online calculator</a>: Basic and scientific calculator with history.</li><li><a href="age-calculator.html">Age calculator</a>: Exact age in years, months and days.</li><li><a href="date-calculator.html">Date calculator</a>: Days between dates, and adding days to a date.</li><li><a href="discount-calculator.html">Discount calculator</a>: Sale price, savings and stacked discounts.</li><li><a href="split-bill-calculator.html">Split bill calculator</a>: Tip and an even split between friends.</li><li><a href="unit-converter.html">Unit converter</a>: Length, weight, area (sq ft, guntha, acre), temperature and more.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="money.html">Money</a><a href="health.html">Health</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>&copy; 2026 SahiCalc. Last updated 26 December 2026.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/everydaymath.js"></script>
+<script src="js/ui-everyday.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

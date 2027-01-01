@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>FD Calculator: Fixed Deposit Maturity and Interest</title>
+<meta name="description" content="Calculate fixed deposit maturity amount and interest with quarterly compounding, as Indian banks use.">
+<link rel="canonical" href="https://ajithmenezes14.github.io/sahicalc/fd-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "FD calculator", "description": "Fixed deposit maturity amount and interest.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do banks calculate FD interest?", "acceptedAnswer": {"@type": "Answer", "text": "Most Indian banks compound fixed deposit interest every quarter for deposits of 6 months or more. For shorter deposits they usually pay simple interest. This calculator follows that practice. Check your bank’s terms, because a few compound monthly or pay out interest instead of reinvesting it."}}, {"@type": "Question", "name": "Is FD interest taxable?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Interest is added to your income and taxed at your slab rate. Banks deduct TDS once your interest from that bank crosses the yearly limit, unless you submit Form 15G or 15H where you qualify. The maturity amount here is before tax."}}, {"@type": "Question", "name": "What if I take interest every month or quarter?", "acceptedAnswer": {"@type": "Answer", "text": "Then the interest is paid out and does not compound, so your total interest is lower than the maturity figure shown here. The calculator assumes interest is reinvested until maturity."}}, {"@type": "Question", "name": "What is the effective yearly return?", "acceptedAnswer": {"@type": "Answer", "text": "It is the return you actually earn in a year once quarterly compounding is counted. A 7% FD compounded quarterly gives about 7.19% a year."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajithmenezes14.github.io/sahicalc/"}, {"@type": "ListItem", "position": 2, "name": "Money", "item": "https://ajithmenezes14.github.io/sahicalc/money.html"}, {"@type": "ListItem", "position": 3, "name": "FD calculator", "item": "https://ajithmenezes14.github.io/sahicalc/fd-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="loans.html">Loans</a>
+<a href="money.html" aria-current="page">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="money.html">Money</a> <span aria-hidden="true">›</span> <span aria-current="page">FD calculator</span></nav>
+
+<div class="page-head c-money"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="12" cy="11.5" r="3.5"/><path d="M7 19v2M17 19v2"/></svg></span><div><h1>FD calculator</h1>
+<p class="lede">Work out the maturity amount and interest on a bank fixed deposit, with quarterly compounding as Indian banks use.</p></div></div>
+<div class="tool"><form class="calc" data-calc="fd" data-out="fdOut" onsubmit="return false">
+<label class="field" for="fdP"><span>Deposit amount</span><span class="input-row money"><span class="prefix">₹</span><input id="fdP" type="number" inputmode="decimal"  min="0" step="1000" value="100000" data-money data-range="1000,10000000,1000"></span><small id="fdPW" class="words" aria-live="polite"></small></label><label class="field" for="fdR"><span>Interest rate</span><span class="input-row"><input id="fdR" type="number" inputmode="decimal"  min="0" step="0.05" value="7" data-range="3,10,0.05"><span class="suffix">% a year</span></span><small>Your bank’s rate for the tenure</small></label><fieldset class="field tenure"><legend>Tenure</legend><span class="input-row"><input id="fdTY" type="number" inputmode="numeric" min="0" step="1" value="5" aria-label="Years" data-range="0,10,1"><span class="suffix">years</span><input id="fdTM" type="number" inputmode="numeric" min="0" max="11" step="1" value="0" aria-label="Months"><span class="suffix">months</span></span></fieldset>
+</form>
+<section class="results" id="fdOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>The formula</h2>
+<p class="formula">Maturity = P × (1 + r ÷ 4)<sup>4t</sup></p>
+<p>P is the deposit, r the yearly rate as a decimal and t the years. For tenures under 6 months the calculator uses simple interest: P × r × months ÷ 12.</p>
+<h2>A worked example</h2>
+<p>₹1 lakh for 5 years at 7% matures at about ₹1,41,478, which is ₹41,478 of interest. The same deposit for one year gives ₹1,07,186. For 3 months it earns simple interest of ₹1,750.</p>
+<h2>Before you book an FD</h2>
+<ul>
+<li>Senior citizens usually get about 0.5% more. Enter the rate your bank shows you.</li>
+<li>Breaking an FD early often costs a penalty of around 0.5 to 1% on the rate.</li>
+<li>Splitting one big FD into a few smaller ones lets you break only what you need.</li>
+</ul>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>How do banks calculate FD interest?</summary><p>Most Indian banks compound fixed deposit interest every quarter for deposits of 6 months or more. For shorter deposits they usually pay simple interest. This calculator follows that practice. Check your bank’s terms, because a few compound monthly or pay out interest instead of reinvesting it.</p></details>
+<details><summary>Is FD interest taxable?</summary><p>Yes. Interest is added to your income and taxed at your slab rate. Banks deduct TDS once your interest from that bank crosses the yearly limit, unless you submit Form 15G or 15H where you qualify. The maturity amount here is before tax.</p></details>
+<details><summary>What if I take interest every month or quarter?</summary><p>Then the interest is paid out and does not compound, so your total interest is lower than the maturity figure shown here. The calculator assumes interest is reinvested until maturity.</p></details>
+<details><summary>What is the effective yearly return?</summary><p>It is the return you actually earn in a year once quarterly compounding is counted. A 7% FD compounded quarterly gives about 7.19% a year.</p></details>
+</section>
+<section class="related"><h2>More money calculators</h2><ul><li><a href="sip-calculator.html">SIP calculator</a>: Monthly SIP growth with yearly step-up, and the SIP needed for a goal.</li><li><a href="lumpsum-calculator.html">Lumpsum calculator</a>: What a one-time investment grows to.</li><li><a href="rd-calculator.html">RD calculator</a>: Recurring deposit maturity amount.</li><li><a href="ppf-calculator.html">PPF calculator</a>: Public Provident Fund maturity at the current rate.</li><li><a href="compound-interest-calculator.html">Compound interest calculator</a>: Yearly, quarterly or monthly compounding.</li><li><a href="cagr-calculator.html">CAGR calculator</a>: The yearly growth rate between two values.</li><li><a href="gst-calculator.html">GST calculator</a>: Add or remove GST at the new rates, with CGST and SGST.</li><li><a href="inflation-calculator.html">Inflation calculator</a>: Future cost and the real value of money.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>&copy; 2026 SahiCalc. Last updated 26 December 2026.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/moneymath.js"></script>
+<script src="js/ui-money.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

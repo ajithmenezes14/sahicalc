@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>Inflation Calculator: Future Cost and Value of Money</title>
+<meta name="description" content="See what something costs in future at a given inflation rate, and what today’s money will be worth.">
+<link rel="canonical" href="https://ajithmenezes14.github.io/sahicalc/inflation-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Inflation calculator", "description": "Future cost and real value of money.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What inflation rate should I use?", "acceptedAnswer": {"@type": "Answer", "text": "India’s consumer price inflation has mostly stayed between about 3% and 7% a year over the last decade, and costs such as school fees and healthcare often rise faster. Many planners use 6% for general spending and 8 to 10% for education."}}, {"@type": "Question", "name": "Why does this matter for my savings?", "acceptedAnswer": {"@type": "Answer", "text": "If your savings earn less than inflation, they buy less every year even though the number grows. Compare your expected return with the inflation rate before you choose where to save."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajithmenezes14.github.io/sahicalc/"}, {"@type": "ListItem", "position": 2, "name": "Money", "item": "https://ajithmenezes14.github.io/sahicalc/money.html"}, {"@type": "ListItem", "position": 3, "name": "Inflation calculator", "item": "https://ajithmenezes14.github.io/sahicalc/inflation-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="loans.html">Loans</a>
+<a href="money.html" aria-current="page">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="money.html">Money</a> <span aria-hidden="true">›</span> <span aria-current="page">Inflation calculator</span></nav>
+
+<div class="page-head c-money"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11l2-8H6.5"/></svg></span><div><h1>Inflation calculator</h1>
+<p class="lede">See what something that costs a given amount today will cost in future, and what today’s money will be worth then.</p></div></div>
+<div class="tool"><form class="calc" data-calc="inflation" data-out="inOut" onsubmit="return false">
+<label class="field" for="inA"><span>Amount today</span><span class="input-row money"><span class="prefix">₹</span><input id="inA" type="number" inputmode="decimal"  min="0" step="1000" value="100000" data-money data-range="1000,10000000,1000"></span><small id="inAW" class="words" aria-live="polite"></small></label><label class="field" for="inR"><span>Inflation rate</span><span class="input-row"><input id="inR" type="number" inputmode="decimal"  min="0" step="0.1" value="6" data-range="1,15,0.25"><span class="suffix">% a year</span></span></label><label class="field" for="inY"><span>Years from now</span><span class="input-row"><input id="inY" type="number" inputmode="numeric"  min="0" step="1" value="20" data-range="1,50,1"><span class="suffix">years</span></span></label>
+</form>
+<section class="results" id="inOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>How it works</h2>
+<p class="formula">Future cost = Amount × (1 + inflation)<sup>years</sup></p>
+<p>The value of today’s money in future is the amount divided by the same factor.</p>
+<h2>A worked example</h2>
+<p>A yearly expense of ₹1 lakh today will cost about ₹3.21 lakh in 20 years at 6% inflation. Put the other way, ₹1 lakh kept in cash for 20 years will buy only what about ₹31,180 buys today.</p>
+<p>Use the future cost as your target in the <a href="sip-calculator.html">SIP calculator</a>, so your goal is in tomorrow’s money.</p>
+<h2>Planning with inflation</h2>
+<ul>
+<li><strong>Retirement:</strong> if your household spends ₹50,000 a month today, the same lifestyle costs about ₹89,500 a month in 10 years at 6%.</li>
+<li><strong>Education:</strong> a course costing ₹10 lakh today costs about ₹21.6 lakh in 10 years if fees rise 8% a year.</li>
+<li><strong>Real return:</strong> an FD paying 7% when inflation is 6% grows your buying power by only about 1% a year, and less after tax.</li>
+</ul>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>What inflation rate should I use?</summary><p>India’s consumer price inflation has mostly stayed between about 3% and 7% a year over the last decade, and costs such as school fees and healthcare often rise faster. Many planners use 6% for general spending and 8 to 10% for education.</p></details>
+<details><summary>Why does this matter for my savings?</summary><p>If your savings earn less than inflation, they buy less every year even though the number grows. Compare your expected return with the inflation rate before you choose where to save.</p></details>
+</section>
+<section class="related"><h2>More money calculators</h2><ul><li><a href="sip-calculator.html">SIP calculator</a>: Monthly SIP growth with yearly step-up, and the SIP needed for a goal.</li><li><a href="lumpsum-calculator.html">Lumpsum calculator</a>: What a one-time investment grows to.</li><li><a href="fd-calculator.html">FD calculator</a>: Fixed deposit maturity with quarterly compounding.</li><li><a href="rd-calculator.html">RD calculator</a>: Recurring deposit maturity amount.</li><li><a href="ppf-calculator.html">PPF calculator</a>: Public Provident Fund maturity at the current rate.</li><li><a href="compound-interest-calculator.html">Compound interest calculator</a>: Yearly, quarterly or monthly compounding.</li><li><a href="cagr-calculator.html">CAGR calculator</a>: The yearly growth rate between two values.</li><li><a href="gst-calculator.html">GST calculator</a>: Add or remove GST at the new rates, with CGST and SGST.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>&copy; 2026 SahiCalc. Last updated 26 December 2026.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/moneymath.js"></script>
+<script src="js/ui-money.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

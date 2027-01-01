@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ajithmenezes14.github.io/sahicalc/sitemap.xml

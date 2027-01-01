@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>GST Calculator: Add or Remove GST (New 5% and 18% Slabs)</title>
+<meta name="description" content="Add GST to a price or remove it from an inclusive price at 5%, 18%, 40% or any rate, with the CGST and SGST split.">
+<link rel="canonical" href="https://ajithmenezes14.github.io/sahicalc/gst-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GST calculator", "description": "Add or remove GST with CGST and SGST split.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the GST rates now?", "acceptedAnswer": {"@type": "Answer", "text": "From 22 September 2025 most goods and services fall in two main slabs, 5% and 18%, with 0% for essentials and a 40% rate for luxury and sin goods. Gold and silver are taxed at 3% and rough diamonds at 0.25%. The 12% and 28% slabs were removed. Check the rate for your exact item, as some items moved between slabs."}}, {"@type": "Question", "name": "How do I remove GST from a price that already includes it?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the price by 1 plus the rate. For 18%, divide by 1.18. ₹1,180 including 18% GST is ₹1,000 before tax and ₹180 of GST. Choose \"Remove GST\" above to do this."}}, {"@type": "Question", "name": "What are CGST, SGST and IGST?", "acceptedAnswer": {"@type": "Answer", "text": "For a sale within one state, GST is split equally between the centre (CGST) and the state (SGST). For a sale to another state, the whole amount is IGST. The total tax is the same."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajithmenezes14.github.io/sahicalc/"}, {"@type": "ListItem", "position": 2, "name": "Money", "item": "https://ajithmenezes14.github.io/sahicalc/money.html"}, {"@type": "ListItem", "position": 3, "name": "GST calculator", "item": "https://ajithmenezes14.github.io/sahicalc/gst-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="loans.html">Loans</a>
+<a href="money.html" aria-current="page">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="money.html">Money</a> <span aria-hidden="true">›</span> <span aria-current="page">GST calculator</span></nav>
+
+<div class="page-head c-money"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><div><h1>GST calculator</h1>
+<p class="lede">Add GST to a price or remove it from a price that already includes it, with the CGST and SGST split.</p></div></div>
+<div class="tool"><form class="calc" data-calc="gst" data-out="gsOut" onsubmit="return false">
+<fieldset class="field"><legend>I want to</legend><span class="radio-row"><label><input type="radio" name="gsmode" value="add" checked> Add GST</label><label><input type="radio" name="gsmode" value="remove"> Remove GST</label></span></fieldset><label class="field" for="gsA"><span>Amount</span><span class="input-row money"><span class="prefix">₹</span><input id="gsA" type="number" inputmode="decimal"  min="0" step="1" value="1000" data-money></span><small id="gsAW" class="words" aria-live="polite"></small></label><label class="field" for="gsR"><span>GST rate</span><select id="gsR"><option value="0">0%</option><option value="0.25">0.25%</option><option value="3">3%</option><option value="5">5%</option><option value="18" selected>18%</option><option value="40">40%</option><option value="custom">Other rate</option></select></label><div id="gsCustom" hidden><label class="field" for="gsC"><span>Other rate</span><span class="input-row"><input id="gsC" type="number" inputmode="decimal"  min="0" step="0.01" value="12"><span class="suffix">%</span></span></label></div>
+</form>
+<section class="results" id="gsOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>How the maths works</h2>
+<p><strong>Adding GST:</strong> GST = amount × rate ÷ 100, and the price with GST is the amount plus that.</p>
+<p><strong>Removing GST:</strong> price before GST = price with GST ÷ (1 + rate ÷ 100). The difference is the GST.</p>
+<h2>Worked examples</h2>
+<ul>
+<li>₹1,000 plus 18% GST is ₹1,180: ₹90 CGST and ₹90 SGST.</li>
+<li>₹1,180 including 18% GST is ₹1,000 before tax.</li>
+<li>₹2,000 plus 5% GST is ₹2,100.</li>
+</ul>
+<p>A common mistake is to remove GST by taking 18% off the full price. 18% of ₹1,180 is ₹212.40, which is more than the ₹180 of tax actually included.</p>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>What are the GST rates now?</summary><p>From 22 September 2025 most goods and services fall in two main slabs, 5% and 18%, with 0% for essentials and a 40% rate for luxury and sin goods. Gold and silver are taxed at 3% and rough diamonds at 0.25%. The 12% and 28% slabs were removed. Check the rate for your exact item, as some items moved between slabs.</p></details>
+<details><summary>How do I remove GST from a price that already includes it?</summary><p>Divide the price by 1 plus the rate. For 18%, divide by 1.18. ₹1,180 including 18% GST is ₹1,000 before tax and ₹180 of GST. Choose "Remove GST" above to do this.</p></details>
+<details><summary>What are CGST, SGST and IGST?</summary><p>For a sale within one state, GST is split equally between the centre (CGST) and the state (SGST). For a sale to another state, the whole amount is IGST. The total tax is the same.</p></details>
+</section>
+<section class="related"><h2>More money calculators</h2><ul><li><a href="sip-calculator.html">SIP calculator</a>: Monthly SIP growth with yearly step-up, and the SIP needed for a goal.</li><li><a href="lumpsum-calculator.html">Lumpsum calculator</a>: What a one-time investment grows to.</li><li><a href="fd-calculator.html">FD calculator</a>: Fixed deposit maturity with quarterly compounding.</li><li><a href="rd-calculator.html">RD calculator</a>: Recurring deposit maturity amount.</li><li><a href="ppf-calculator.html">PPF calculator</a>: Public Provident Fund maturity at the current rate.</li><li><a href="compound-interest-calculator.html">Compound interest calculator</a>: Yearly, quarterly or monthly compounding.</li><li><a href="cagr-calculator.html">CAGR calculator</a>: The yearly growth rate between two values.</li><li><a href="inflation-calculator.html">Inflation calculator</a>: Future cost and the real value of money.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>&copy; 2026 SahiCalc. Last updated 26 December 2026.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/moneymath.js"></script>
+<script src="js/ui-money.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

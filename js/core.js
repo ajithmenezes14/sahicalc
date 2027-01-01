@@ -1,0 +1,497 @@
+/* Shared helpers for every calculator page. */
+(function () {
+  'use strict';
+
+  function num(id) {
+    var el = document.getElementById(id);
+    if (!el || el.value === '') return NaN;
+    var v = parseFloat(String(el.value).replace(/,/g, ''));
+    return isFinite(v) ? v : NaN;
+  }
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? el.value : '';
+  }
+  function radio(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function months(prefix) {
+    var y = num(prefix + 'Y'), m = num(prefix + 'M');
+    if (!isFinite(y)) y = 0;
+    if (!isFinite(m)) m = 0;
+    return Math.round(y * 12 + m);
+  }
+  function inr(x) {
+    if (!isFinite(x)) return '–';
+    var s = x < 0 ? '−' : '';
+    return s + '₹' + Math.round(Math.abs(x)).toLocaleString('en-IN');
+  }
+  // Short Indian money words: ₹4.5 lakh, ₹1.20 crore
+  function big(x) {
+    if (!isFinite(x)) return '–';
+    var a = Math.abs(x), s = x < 0 ? '−' : '';
+    if (a >= 1e7) return s + '₹' + trim2(a / 1e7) + ' crore';
+    if (a >= 1e5) return s + '₹' + trim2(a / 1e5) + ' lakh';
+    return s + '₹' + Math.round(a).toLocaleString('en-IN');
+  }
+  function trim2(v) { return v.toFixed(2).replace(/\.?0+$/, ''); }
+  function fmt(x, dp) {
+    if (!isFinite(x)) return '–';
+    dp = dp === undefined ? 2 : dp;
+    return Number(x.toFixed(dp)).toLocaleString('en-IN', { maximumFractionDigits: dp });
+  }
+  function dur(n) {
+    if (!isFinite(n)) return 'never';
+    n = Math.ceil(n - 1e-9);
+    var y = Math.floor(n / 12), m = n % 12, out = [];
+    if (y) out.push(y + (y === 1 ? ' year' : ' years'));
+    if (m) out.push(m + (m === 1 ? ' month' : ' months'));
+    return out.length ? out.join(' ') : '0 months';
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function stat(label, value, note) {
+    return '<div class="stat"><span class="stat-label">' + label + '</span><span class="stat-value">' + value +
+      '</span>' + (note ? '<span class="stat-note">' + note + '</span>' : '') + '</div>';
+  }
+  function stats(items) { return '<div class="stats">' + items.join('') + '</div>'; }
+  function verdict(t) { return '<p class="verdict">' + t + '</p>'; }
+  function err(out, msg) { out.innerHTML = '<p class="error">' + msg + '</p>'; }
+  function valid(vals) {
+    for (var i = 0; i < vals.length; i++) if (!isFinite(vals[i]) || vals[i] < 0) return false;
+    return true;
+  }
+  function table(head, rows, cls) {
+    var h = '<div class="table-wrap"><table class="result-table' + (cls ? ' ' + cls : '') + '"><thead><tr>' +
+      head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+    rows.forEach(function (r) { h += '<tr><td>' + r.join('</td><td>') + '</td></tr>'; });
+    return h + '</tbody></table></div>';
+  }
+  // Stacked bar of two parts, e.g. invested vs gains.
+  function split(aLabel, a, bLabel, b) {
+    var t = a + b;
+    if (!(t > 0)) return '';
+    var pa = Math.max(0, Math.min(100, a / t * 100));
+    return '<div class="split" role="img" aria-label="' + aLabel + ' ' + pa.toFixed(0) + '%, ' + bLabel + ' ' + (100 - pa).toFixed(0) + '%">' +
+      '<span class="split-p" style="width:' + pa.toFixed(2) + '%"></span><span class="split-i" style="width:' + (100 - pa).toFixed(2) + '%"></span></div>' +
+      '<p class="split-key"><span class="key-p"></span>' + aLabel + ' ' + pa.toFixed(0) + '% <span class="key-i"></span>' + bLabel + ' ' + (100 - pa).toFixed(0) + '%</p>';
+  }
+  // Local date as YYYY-MM-DD (not toISOString, which is UTC).
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function showWhen(name) {
+    var v = radio(name);
+    document.querySelectorAll('[data-show-' + name + ']').forEach(function (el) {
+      el.hidden = el.getAttribute('data-show-' + name) !== v;
+    });
+    return v;
+  }
+
+  // Money fields show their value in words (₹50 lakh) under the box.
+  function moneyWords() {
+    document.querySelectorAll('input[data-money]').forEach(function (inp) {
+      var small = document.getElementById(inp.id + 'W');
+      if (!small) return;
+      var v = parseFloat(inp.value);
+      small.textContent = isFinite(v) && v >= 1000 ? big(v) : '';
+    });
+  }
+
+  // ---------------------------------------------------------------- charts
+  // Short money for chart axes: ₹20K, ₹4.5L, ₹1.2Cr
+  function short(x) {
+    var a = Math.abs(x), s = x < 0 ? '−' : '';
+    if (a >= 1e7) return s + '₹' + trim1(a / 1e7) + 'Cr';
+    if (a >= 1e5) return s + '₹' + trim1(a / 1e5) + 'L';
+    if (a >= 1e3) return s + '₹' + trim1(a / 1e3) + 'K';
+    return s + '₹' + Math.round(a);
+  }
+  function trim1(v) { return (v >= 100 ? Math.round(v) : v.toFixed(1).replace(/\.0$/, '')) + ''; }
+  function niceMax(v) {
+    if (!(v > 0)) return 1;
+    var p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p;
+    var steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10], n = 10;
+    for (var k = 0; k < steps.length; k++) if (m <= steps[k] * 1.0001) { n = steps[k]; break; }
+    return n * p;
+  }
+  var pending = [], chartSeq = 0;
+  // cfg: { type: 'area'|'line'|'bars', x: [labels], xTitle, series: [{ name, values, cls }], fmt, tip }
+  function chart(cfg) {
+    var id = 'ch' + (++chartSeq);
+    pending.push([id, cfg]);
+    var key = cfg.series.map(function (s, i) {
+      return '<span><i class="sw ' + (s.cls || 's' + (i + 1)) + (cfg.type === 'line' ? ' ln' : '') + '"></i>' + esc(s.name) + '</span>';
+    }).join('');
+    return '<figure class="chart"><figcaption>' + (cfg.title ? '<b>' + esc(cfg.title) + '</b>' : '') + '<span class="ckey">' + key + '</span></figcaption>' +
+      '<div class="cbox" id="' + id + '"></div></figure>';
+  }
+  var ro = window.ResizeObserver ? new ResizeObserver(function (es) {
+    es.forEach(function (e) { if (e.target._cfg) draw(e.target); });
+  }) : null;
+  function drawPending() {
+    pending.forEach(function (p) {
+      var el = document.getElementById(p[0]);
+      if (!el) return;
+      el._cfg = p[1];
+      draw(el);
+      if (ro) ro.observe(el);
+    });
+    pending = [];
+  }
+  function draw(el) {
+    var c = el._cfg, W = el.clientWidth || 320, H = W < 480 ? 190 : 230;
+    var L = 50, R = 8, T = 10, B = 26, n = c.x.length;
+    if (!n) { el.innerHTML = ''; return; }
+    var fmt = c.fmt || short, stacked = c.type === 'bars';
+    var hi = 0, lo = 0;
+    for (var i = 0; i < n; i++) {
+      var tot = 0;
+      c.series.forEach(function (s) {
+        var v = s.values[i] || 0;
+        if (stacked) tot += v; else { hi = Math.max(hi, v); lo = Math.min(lo, v); }
+      });
+      if (stacked) hi = Math.max(hi, tot);
+    }
+    var top = niceMax(hi), bot = lo < 0 ? -niceMax(-lo) : 0;
+    var pw = W - L - R, ph = H - T - B;
+    function X(i) { return stacked ? L + (i + 0.5) * pw / n : L + (n === 1 ? pw / 2 : i * pw / (n - 1)); }
+    function Y(v) { return T + ph - (v - bot) / (top - bot) * ph; }
+    var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(c.label || c.title || 'Chart') + '">';
+    for (var k = 0; k <= 4; k++) {
+      var v = bot + (top - bot) * k / 4, y = Y(v);
+      svg += '<line class="grid' + (Math.abs(v) < 1e-9 ? ' zero' : '') + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/>' +
+        '<text class="ax" x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + esc(fmt(v)) + '</text>';
+    }
+    var every = Math.max(1, Math.ceil(n / (W < 480 ? 5 : 8)));
+    for (i = 0; i < n; i++) {
+      if (i % every && i !== n - 1) continue;
+      if (i !== n - 1 && n - 1 - i < every && i % every === 0 && i !== 0) continue;
+      svg += '<text class="ax" x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(c.x[i]) + '</text>';
+    }
+    if (stacked) {
+      var bw = Math.max(2, Math.min(28, pw / n * 0.7));
+      for (i = 0; i < n; i++) {
+        var base = 0;
+        c.series.forEach(function (s, si) {
+          var v = s.values[i] || 0, y0 = Y(base), y1 = Y(base + v);
+          svg += '<rect class="' + (s.cls || 's' + (si + 1)) + '" x="' + (X(i) - bw / 2) + '" y="' + y1 + '" width="' + bw + '" height="' + Math.max(0, y0 - y1) + '"/>';
+          base += v;
+        });
+      }
+    } else {
+      c.series.forEach(function (s, si) {
+        var cls = s.cls || 's' + (si + 1), d = '';
+        for (var i = 0; i < n; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(s.values[i] || 0).toFixed(1);
+        if (c.type === 'area') svg += '<path class="fill ' + cls + '" d="' + d + 'L' + X(n - 1) + ' ' + Y(Math.max(0, bot)) + 'L' + X(0) + ' ' + Y(Math.max(0, bot)) + 'Z"/>';
+        svg += '<path class="stroke ' + cls + '" d="' + d + '"/>';
+      });
+    }
+    svg += '<line class="guide" x1="0" x2="0" y1="' + T + '" y2="' + (T + ph) + '" visibility="hidden"/>';
+    svg += '<rect class="hit" x="' + L + '" y="' + T + '" width="' + pw + '" height="' + ph + '"/></svg>';
+    el.innerHTML = svg + '<div class="tip" hidden></div>';
+    var hit = el.querySelector('.hit'), tip = el.querySelector('.tip'), guide = el.querySelector('.guide');
+    function show(evt) {
+      var r = el.getBoundingClientRect(), px = evt.clientX - r.left;
+      var i = stacked ? Math.floor((px - L) / pw * n) : Math.round((px - L) / pw * (n - 1));
+      i = Math.max(0, Math.min(n - 1, i));
+      var x = X(i);
+      guide.setAttribute('x1', x); guide.setAttribute('x2', x); guide.setAttribute('visibility', 'visible');
+      tip.innerHTML = '<b>' + esc((c.xTitle ? c.xTitle + ' ' : '') + c.x[i]) + '</b>' + c.series.map(function (s, si) {
+        return '<span><i class="sw ' + (s.cls || 's' + (si + 1)) + '"></i>' + esc(s.name) + ' ' + esc((c.tip || inr)(s.values[i] || 0)) + '</span>';
+      }).join('');
+      tip.hidden = false;
+      var tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(W - tw, x + (x > W / 2 ? -tw - 10 : 10))) + 'px';
+    }
+    function hide() { tip.hidden = true; guide.setAttribute('visibility', 'hidden'); }
+    hit.addEventListener('pointermove', show);
+    hit.addEventListener('pointerdown', show);
+    hit.addEventListener('pointerleave', hide);
+  }
+  function years(n) { var a = []; for (var i = 0; i <= n; i++) a.push(i); return a; }
+
+  // ---------------------------------------------------------------- sliders
+  function setFill(r) {
+    var mn = +r.min, mx = +r.max, v = Math.min(mx, Math.max(mn, +r.value));
+    r.style.setProperty('--p', ((v - mn) / (mx - mn) * 100).toFixed(2) + '%');
+  }
+  function sliders(root) {
+    root.querySelectorAll('input[data-range]').forEach(function (inp) {
+      if (inp._rng) return;
+      var p = inp.getAttribute('data-range').split(','), r = document.createElement('input');
+      r.type = 'range'; r.className = 'rng'; r.min = p[0]; r.max = p[1]; r.step = p[2];
+      r.tabIndex = -1;
+      r.setAttribute('aria-hidden', 'true');
+      var row = inp.closest('.input-row');
+      row.parentNode.insertBefore(r, row.nextSibling);
+      inp._rng = r;
+      function fromBox() { var v = parseFloat(inp.value); if (isFinite(v)) { r.value = v; setFill(r); } }
+      fromBox();
+      inp.addEventListener('input', fromBox);
+      inp.addEventListener('change', fromBox);
+      r.addEventListener('input', function (e) {
+        e.stopPropagation();
+        var st = parseFloat(p[2]), dp = (String(p[2]).split('.')[1] || '').length;
+        inp.value = (+r.value).toFixed(dp);
+        setFill(r);
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+  }
+  function syncSliders(root) {
+    root.querySelectorAll('input[data-range]').forEach(function (inp) {
+      if (!inp._rng) return;
+      var v = parseFloat(inp.value);
+      if (isFinite(v)) { inp._rng.value = v; setFill(inp._rng); }
+    });
+  }
+
+  // ---------------------------------------------------------- shareable links
+  function fields(root) { return root.querySelectorAll('input[id], select[id], input[type=radio][name]'); }
+  function readQuery() {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    if (location.search.length < 2) return;
+    document.querySelectorAll('form.calc').forEach(function (form) {
+      fields(form).forEach(function (el) {
+        if (el.type === 'radio') { if (q.has(el.name)) el.checked = q.get(el.name) === el.value; return; }
+        if (!q.has(el.id)) return;
+        if (el.type === 'checkbox') el.checked = q.get(el.id) === '1';
+        else el.value = q.get(el.id);
+      });
+    });
+  }
+  function queryString() {
+    var parts = [], seen = {};
+    document.querySelectorAll('form.calc').forEach(function (form) {
+      fields(form).forEach(function (el) {
+        if (el.type === 'radio') {
+          if (el.checked && !el.defaultChecked && !seen[el.name]) { seen[el.name] = 1; parts.push(el.name + '=' + encodeURIComponent(el.value)); }
+          return;
+        }
+        if (el.type === 'checkbox') { if (el.checked !== el.defaultChecked) parts.push(el.id + '=' + (el.checked ? 1 : 0)); return; }
+        var def = el.tagName === 'SELECT' ? (el.querySelector('option[selected]') || el.options[0] || {}).value : el.defaultValue;
+        if (el.value !== def) parts.push(el.id + '=' + encodeURIComponent(el.value));
+      });
+    });
+    return parts.join('&');
+  }
+  var qTimer;
+  function writeQuery() {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () {
+      try { var qs = queryString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) { /* sandboxed */ }
+    }, 400);
+  }
+  function actions(form) {
+    if (form.classList.contains('inline') || form.querySelector('.tool-actions')) return;
+    var bar = document.createElement('div');
+    bar.className = 'tool-actions';
+    bar.innerHTML = '<button type="button" class="ghost" data-act="reset">Reset</button>' +
+      '<button type="button" class="ghost" data-act="share"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button>';
+    form.appendChild(bar);
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.getAttribute('data-act') === 'reset') {
+        fields(form).forEach(function (el) {
+          if (el.type === 'radio' || el.type === 'checkbox') el.checked = el.defaultChecked;
+          else if (el.tagName === 'SELECT') { var o = el.querySelector('option[selected]') || el.options[0]; if (o) el.value = o.value; }
+          else el.value = el.defaultValue;
+        });
+        syncSliders(form);
+        run(form);
+        writeQuery();
+      } else {
+        var url = location.href.split('?')[0].split('#')[0], qs = queryString();
+        url += qs ? '?' + qs : '';
+        var label = b.querySelector('span');
+        function done(ok) { label.textContent = ok ? 'Link copied' : 'Copy failed'; setTimeout(function () { label.textContent = 'Copy link'; }, 1800); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
+        else done(false);
+      }
+    });
+  }
+
+  // --------------------------------------------- result peek bar on phones
+  var peek, peekOut, outSeen = true, formSeen = false;
+  function setupPeek(form, out) {
+    if (!window.IntersectionObserver || peek) return;
+    peek = document.createElement('button');
+    peek.type = 'button';
+    peek.className = 'peek';
+    peek.hidden = true;
+    peek.innerHTML = '<span class="pk-l"></span><b class="pk-v"></b><span class="pk-go">See result ↓</span>';
+    document.body.appendChild(peek);
+    peekOut = out;
+    peek.addEventListener('click', function () { out.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    new IntersectionObserver(function (es) { outSeen = es[0].isIntersecting; togglePeek(); }, { rootMargin: '0px 0px -60px 0px' }).observe(out);
+    new IntersectionObserver(function (es) { formSeen = es[0].isIntersecting; togglePeek(); }).observe(form);
+  }
+  function togglePeek() {
+    if (!peek) return;
+    var st = peekOut.querySelector('.stat'), l = st && st.querySelector('.stat-label'), v = st && st.querySelector('.stat-value');
+    if (l && v) {
+      peek.querySelector('.pk-l').textContent = l.textContent;
+      peek.querySelector('.pk-v').textContent = v.textContent;
+    }
+    peek.hidden = !(formSeen && !outSeen && l && v);
+  }
+  function updatePeek(out) {
+    if (out === peekOut) togglePeek();
+  }
+
+  // ---------------------------------------------------------------- run
+  var handlers = {};
+  function register(map) {
+    for (var k in map) handlers[k] = map[k];
+  }
+  function run(form) {
+    var fn = handlers[form.getAttribute('data-calc')];
+    if (!fn) return;
+    var out = document.getElementById(form.getAttribute('data-out'));
+    pending = [];
+    try { fn(form); } catch (e) {
+      if (out) err(out, 'Something went wrong with those numbers. Please check them and try again.');
+    }
+    drawPending();
+    moneyWords();
+    if (out) updatePeek(out);
+  }
+  function start() {
+    readQuery();
+    var first = true;
+    document.querySelectorAll('form.calc').forEach(function (form) {
+      sliders(form);
+      actions(form);
+      form.addEventListener('input', function () { run(form); writeQuery(); });
+      form.addEventListener('change', function () { run(form); writeQuery(); });
+      form.addEventListener('submit', function (e) { e.preventDefault(); run(form); });
+      run(form);
+      if (first && !form.classList.contains('inline')) {
+        first = false;
+        var out = document.getElementById(form.getAttribute('data-out'));
+        if (out && form.closest('.tool')) setupPeek(form, out);
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------- search
+  var IDX = window.CALC_INDEX || [], CATN = window.CALC_CATS || {};
+  function norm(s) { return String(s).toLowerCase().replace(/[^a-z0-9₹% ]+/g, ' '); }
+  // Most-used calculators win ties.
+  var TOP = ['emi-calculator.html', 'sip-calculator.html', 'calculator.html', 'percentage-calculator.html', 'bmi-calculator.html', 'age-calculator.html', 'gst-calculator.html', 'fd-calculator.html'];
+  function find(q) {
+    q = norm(q).trim();
+    if (!q) return [];
+    var words = q.split(/\s+/);
+    return IDX.map(function (c) {
+      var name = norm(c.n), hay = name + ' ' + norm(c.b) + ' ' + c.k, sc = 0;
+      if (name.indexOf(q) === 0) sc += 100; else if (name.indexOf(q) >= 0) sc += 60;
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        if (hay.indexOf(w) < 0) return null;
+        if (name.indexOf(w) >= 0) sc += 10; else sc += 2;
+      }
+      var pop = TOP.indexOf(c.f);
+      if (pop >= 0) sc += 3 - pop * 0.2;
+      return [sc, c];
+    }).filter(Boolean).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 8).map(function (x) { return x[1]; });
+  }
+  function combo(input, list, onEmpty) {
+    var items = [], act = -1;
+    function render() {
+      var q = input.value;
+      items = q.trim() ? find(q) : (onEmpty ? onEmpty() : []);
+      act = items.length ? 0 : -1;
+      if (!q.trim() && !items.length) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
+      list.innerHTML = items.length ? items.map(function (c, i) {
+        return '<li role="option" id="' + list.id + '-' + i + '"' + (i === act ? ' aria-selected="true"' : '') + '><a href="' + c.f + '"><b>' + esc(c.n) +
+          '</b><span class="s-cat c-' + c.c + '">' + esc(CATN[c.c] || '') + '</span><small>' + esc(c.b) + '</small></a></li>';
+      }).join('') : '<li class="s-none">No calculator matches that. Try fewer words, or <a href="index.html#everyday">browse them all</a>.</li>';
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      mark();
+    }
+    function mark() {
+      [].forEach.call(list.querySelectorAll('li[role=option]'), function (li, i) {
+        li.setAttribute('aria-selected', i === act ? 'true' : 'false');
+      });
+      if (act >= 0) input.setAttribute('aria-activedescendant', list.id + '-' + act); else input.removeAttribute('aria-activedescendant');
+    }
+    input.addEventListener('input', render);
+    input.addEventListener('focus', render);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!items.length) return;
+        e.preventDefault();
+        act = (act + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        mark();
+      } else if (e.key === 'Enter' && act >= 0 && items[act]) {
+        e.preventDefault();
+        location.href = items[act].f;
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target !== input && !list.contains(e.target)) list.hidden = true;
+    });
+    return render;
+  }
+  var dlg;
+  function openSearch() {
+    if (!dlg) {
+      dlg = document.createElement('div');
+      dlg.className = 'search-dlg';
+      dlg.setAttribute('role', 'dialog');
+      dlg.setAttribute('aria-modal', 'true');
+      dlg.setAttribute('aria-label', 'Search calculators');
+      dlg.innerHTML = '<div class="sd-panel"><div class="hs-box"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
+        '<input id="dlgQ" type="search" placeholder="Search calculators" autocomplete="off" spellcheck="false" role="combobox" aria-controls="dlgList" aria-expanded="false">' +
+        '<button type="button" class="sd-close" aria-label="Close search">Esc</button></div><ul id="dlgList" class="s-list" role="listbox" hidden></ul></div>';
+      document.body.appendChild(dlg);
+      var inp = dlg.querySelector('input'), lst = dlg.querySelector('ul');
+      combo(inp, lst, function () {
+        return ['emi-calculator.html', 'sip-calculator.html', 'calculator.html', 'percentage-calculator.html', 'bmi-calculator.html', 'age-calculator.html']
+          .map(function (f) { return IDX.filter(function (c) { return c.f === f; })[0]; }).filter(Boolean);
+      });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('.sd-close')) closeSearch(); });
+      dlg.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSearch(); });
+    }
+    dlg.hidden = false;
+    document.documentElement.classList.add('noscroll');
+    var i = dlg.querySelector('input');
+    i.value = '';
+    i.focus();
+    i.dispatchEvent(new Event('input'));
+  }
+  function closeSearch() {
+    if (!dlg) return;
+    dlg.hidden = true;
+    document.documentElement.classList.remove('noscroll');
+    var b = document.querySelector('.search-btn');
+    if (b) b.focus();
+  }
+  var mb = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
+  if (mb && nav) mb.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  var sb = document.querySelector('.search-btn');
+  if (sb) sb.addEventListener('click', openSearch);
+  document.addEventListener('keydown', function (e) {
+    var t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+    if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !document.getElementById('calcBox')) { e.preventDefault(); openSearch(); }
+  });
+  var hq = document.getElementById('heroQ');
+  if (hq) combo(hq, document.getElementById('heroList'));
+
+  window.UI = { num: num, val: val, radio: radio, months: months, inr: inr, big: big, fmt: fmt, dur: dur, esc: esc,
+    stat: stat, stats: stats, verdict: verdict, err: err, valid: valid, table: table, split: split, today: today,
+    showWhen: showWhen, register: register, start: start, chart: chart, short: short, years: years };
+})();

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>Age Calculator: Exact Age in Years, Months and Days</title>
+<meta name="description" content="Calculate exact age from date of birth in years, months and days, on today or any cut-off date, with days to the next birthday.">
+<link rel="canonical" href="https://ajithmenezes14.github.io/sahicalc/age-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Age calculator", "description": "Exact age from date of birth.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is age worked out exactly?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator counts whole years, then whole months, then the days left over. It handles leap years and months of different lengths, so someone born on 31 January turns one month old on the last day of February."}}, {"@type": "Question", "name": "What about a birthday on 29 February?", "acceptedAnswer": {"@type": "Answer", "text": "In years without 29 February, the calculator treats 28 February as the birthday. Some people celebrate on 1 March instead. Legal rules on this vary by country."}}, {"@type": "Question", "name": "Can I find my age on a past or future date?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Change the \"Age on\" date. This is useful for forms and exams that ask your age on a cut-off date, such as 1 January or 1 August."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajithmenezes14.github.io/sahicalc/"}, {"@type": "ListItem", "position": 2, "name": "Everyday", "item": "https://ajithmenezes14.github.io/sahicalc/everyday.html"}, {"@type": "ListItem", "position": 3, "name": "Age calculator", "item": "https://ajithmenezes14.github.io/sahicalc/age-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html" aria-current="page">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="everyday.html">Everyday</a> <span aria-hidden="true">›</span> <span aria-current="page">Age calculator</span></nav>
+
+<div class="page-head c-everyday"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 0"/><path d="M12 11V7"/><path d="M12 3.5c.8.8.8 1.8 0 2.5-.8-.7-.8-1.7 0-2.5z"/></svg></span><div><h1>Age calculator</h1>
+<p class="lede">Find exact age in years, months and days, total days lived and the days until the next birthday.</p></div></div>
+<div class="tool"><form class="calc" data-calc="age" data-out="agOut" onsubmit="return false">
+<label class="field" for="agDob"><span>Date of birth</span><input id="agDob" type="date" value="1990-08-15"></label><label class="field" for="agOn"><span>Age on</span><input id="agOn" type="date"><small>Leave as today, or pick a cut-off date</small></label>
+</form>
+<section class="results" id="agOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>A worked example</h2>
+<p>Someone born on 15 August 1990 is 36 years, 4 months and 11 days old on 26 December 2026. That is 13,282 days. Their next birthday is 15 August 2027.</p>
+<h2>Age on a cut-off date</h2>
+<p>Government exams, school admissions and sports trials often set an age limit on a fixed date. Enter that date in "Age on" to check eligibility. Read the notice carefully: "not more than 30 years" and "below 30 years" can mean different cut-off days.</p>
+<h2>Why exact age gets confusing</h2>
+<p>Months have 28 to 31 days, so "one month" is not a fixed number of days. This calculator counts full calendar months first, then the leftover days, the way people and most forms count age. If you count in days only, use the total days figure instead.</p>
+<p>Total days lived is also handy for fun milestones. Someone born on 15 August 1990 reached 10,000 days on 31 December 2017 and will reach 15,000 days on 9 September 2031.</p>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>How is age worked out exactly?</summary><p>The calculator counts whole years, then whole months, then the days left over. It handles leap years and months of different lengths, so someone born on 31 January turns one month old on the last day of February.</p></details>
+<details><summary>What about a birthday on 29 February?</summary><p>In years without 29 February, the calculator treats 28 February as the birthday. Some people celebrate on 1 March instead. Legal rules on this vary by country.</p></details>
+<details><summary>Can I find my age on a past or future date?</summary><p>Yes. Change the "Age on" date. This is useful for forms and exams that ask your age on a cut-off date, such as 1 January or 1 August.</p></details>
+</section>
+<section class="related"><h2>More everyday calculators</h2><ul><li><a href="calculator.html">Online calculator</a>: Basic and scientific calculator with history.</li><li><a href="percentage-calculator.html">Percentage calculator</a>: Percent of a number, percent of a total, percent change.</li><li><a href="date-calculator.html">Date calculator</a>: Days between dates, and adding days to a date.</li><li><a href="discount-calculator.html">Discount calculator</a>: Sale price, savings and stacked discounts.</li><li><a href="split-bill-calculator.html">Split bill calculator</a>: Tip and an even split between friends.</li><li><a href="unit-converter.html">Unit converter</a>: Length, weight, area (sq ft, guntha, acre), temperature and more.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="money.html">Money</a><a href="health.html">Health</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>&copy; 2026 SahiCalc. Last updated 26 December 2026.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/everydaymath.js"></script>
+<script src="js/ui-everyday.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

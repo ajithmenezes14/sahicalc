@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>Calorie Calculator: Daily Calories to Lose or Gain Weight</title>
+<meta name="description" content="Estimate the calories you burn each day and how much to eat to keep, lose or gain weight, using the Mifflin-St Jeor equation.">
+<link rel="canonical" href="https://ajithmenezes14.github.io/sahicalc/calorie-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calorie calculator", "description": "Daily calorie needs for weight goals.", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is this calorie estimate?", "acceptedAnswer": {"@type": "Answer", "text": "The Mifflin-St Jeor equation is one of the most accurate simple formulas for resting calories, but any formula can be off by about 10% for a given person. Track your weight for two or three weeks and adjust by 100 to 200 calories if it moves differently from what you expect."}}, {"@type": "Question", "name": "How fast can I safely lose weight?", "acceptedAnswer": {"@type": "Answer", "text": "Around 0.25 to 0.5 kg a week is a common, sustainable pace for most adults. A deficit of about 550 calories a day gives roughly 0.5 kg a week. Faster loss tends to cost muscle and is harder to keep up."}}, {"@type": "Question", "name": "Which activity level should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "Most office workers who exercise two or three times a week fit \"lightly active\". Pick \"moderately active\" only if you train most days. People often overestimate this, so if you are unsure, choose the lower level."}}, {"@type": "Question", "name": "Why is there a minimum?", "acceptedAnswer": {"@type": "Answer", "text": "Eating below about 1,200 calories a day for women or 1,500 for men makes it hard to get enough nutrients, so the calculator flags targets below that. Very low calorie diets should only be followed with medical supervision."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajithmenezes14.github.io/sahicalc/"}, {"@type": "ListItem", "position": 2, "name": "Health", "item": "https://ajithmenezes14.github.io/sahicalc/health.html"}, {"@type": "ListItem", "position": 3, "name": "Calorie calculator", "item": "https://ajithmenezes14.github.io/sahicalc/calorie-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html" aria-current="page">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="health.html">Health</a> <span aria-hidden="true">›</span> <span aria-current="page">Calorie calculator</span></nav>
+
+<div class="page-head c-health"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4 0-7-2.8-7-6.5 0-4 3-6.5 4-10 2 2 3 4 3 6 1-1 2-2 2-4 3 2.5 5 5.5 5 8.5 0 3.7-3 6-7 6z"/></svg></span><div><h1>Calorie calculator</h1>
+<p class="lede">Estimate how many calories you burn in a day and how much to eat to keep, lose or gain weight.</p></div></div>
+<div class="tool"><form class="calc" data-calc="calorie" data-out="caOut" onsubmit="return false">
+<fieldset class="field"><legend>Sex</legend><span class="radio-row"><label><input type="radio" name="casex" value="male" checked> Male</label><label><input type="radio" name="casex" value="female"> Female</label></span></fieldset><label class="field" for="caAge"><span>Age</span><span class="input-row"><input id="caAge" type="number" inputmode="numeric"  min="15" max="90" step="1" value="30" data-range="15,90,1"><span class="suffix">years</span></span></label><fieldset class="field"><legend>Height in</legend><span class="radio-row"><label><input type="radio" name="caunit" value="cm" checked> centimetres</label><label><input type="radio" name="caunit" value="ftin"> feet and inches</label></span></fieldset><div data-show-caunit="cm"><label class="field" for="caCm"><span>Height</span><span class="input-row"><input id="caCm" type="number" inputmode="decimal"  min="50" max="260" step="0.5" value="175" data-range="120,220,1"><span class="suffix">cm</span></span></label></div><div data-show-caunit="ftin" hidden><fieldset class="field tenure"><legend>Height</legend><span class="input-row"><input id="caFt" type="number" inputmode="numeric" min="1" max="8" step="1" value="5" aria-label="Feet"><span class="suffix">ft</span><input id="caIn" type="number" inputmode="decimal" min="0" max="11.9" step="0.5" value="9" aria-label="Inches"><span class="suffix">in</span></span></fieldset></div><label class="field" for="caKg"><span>Weight</span><span class="input-row"><input id="caKg" type="number" inputmode="decimal"  min="30" max="300" step="0.5" value="75" data-range="30,200,0.5"><span class="suffix">kg</span></span></label><label class="field" for="caAct"><span>Activity</span><select id="caAct"><option value="sedentary">Sedentary: little or no exercise</option><option value="light" selected>Lightly active: exercise 1 to 3 days a week</option><option value="moderate">Moderately active: exercise 3 to 5 days a week</option><option value="active">Very active: hard exercise 6 to 7 days a week</option><option value="very">Extra active: physical job plus training</option></select></label>
+</form>
+<section class="results" id="caOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>How it works</h2>
+<p>First the calculator estimates your basal metabolic rate (BMR), the calories your body uses at rest, with the Mifflin-St Jeor equation:</p>
+<p class="formula">Men: 10 × kg + 6.25 × cm − 5 × age + 5<br>Women: 10 × kg + 6.25 × cm − 5 × age − 161</p>
+<p>Then it multiplies BMR by an activity factor, from 1.2 for sedentary to 1.9 for extra active, to get the calories you burn in a day. Eating that many keeps your weight steady.</p>
+<h2>A worked example</h2>
+<p>A 30-year-old man, 175 cm and 75 kg, has a BMR of about 1,700 calories. If he exercises 3 to 5 days a week, he burns about 2,630 a day. To lose about 0.5 kg a week he would eat around 2,080.</p>
+<p>A 30-year-old woman, 160 cm and 60 kg, has a BMR of about 1,290 and burns about 1,770 a day when lightly active. A 0.5 kg a week target would take her to about 1,220, close to the floor, so a slower 0.25 kg a week at about 1,500 is the safer plan.</p>
+<h2>Making it work</h2>
+<ul>
+<li>Protein and fibre keep you full on fewer calories. Dal, eggs, paneer, curd and vegetables help.</li>
+<li>Weigh yourself at the same time each day and watch the weekly average.</li>
+<li>Recalculate after every 4 to 5 kg of change, because a lighter body burns less.</li>
+</ul>
+<p class="note">This is a general estimate, not medical advice. If you have a health condition, are pregnant, or are planning a big change to your diet or exercise, talk to a doctor first.</p>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>How accurate is this calorie estimate?</summary><p>The Mifflin-St Jeor equation is one of the most accurate simple formulas for resting calories, but any formula can be off by about 10% for a given person. Track your weight for two or three weeks and adjust by 100 to 200 calories if it moves differently from what you expect.</p></details>
+<details><summary>How fast can I safely lose weight?</summary><p>Around 0.25 to 0.5 kg a week is a common, sustainable pace for most adults. A deficit of about 550 calories a day gives roughly 0.5 kg a week. Faster loss tends to cost muscle and is harder to keep up.</p></details>
+<details><summary>Which activity level should I pick?</summary><p>Most office workers who exercise two or three times a week fit "lightly active". Pick "moderately active" only if you train most days. People often overestimate this, so if you are unsure, choose the lower level.</p></details>
+<details><summary>Why is there a minimum?</summary><p>Eating below about 1,200 calories a day for women or 1,500 for men makes it hard to get enough nutrients, so the calculator flags targets below that. Very low calorie diets should only be followed with medical supervision.</p></details>
+</section>
+<section class="related"><h2>More health calculators</h2><ul><li><a href="bmi-calculator.html">BMI calculator</a>: BMI with both WHO and Indian ranges, in cm or feet.</li><li><a href="sleep-calculator.html">Sleep calculator</a>: Best bedtime or alarm time by 90-minute cycles.</li><li><a href="body-fat-calculator.html">Body fat calculator</a>: Body fat percentage with a measuring tape.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="money.html">Money</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>&copy; 2026 SahiCalc. Last updated 26 December 2026.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/healthmath.js"></script>
+<script src="js/ui-health.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

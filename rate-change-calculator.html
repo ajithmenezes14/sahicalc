@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>Home Loan Rate Change Calculator: Higher EMI or Longer Tenure?</title>
+<meta name="description" content="Your home loan rate went up or down. Compare a higher EMI with a longer tenure: new EMI, extra months and total interest under each option.">
+<link rel="canonical" href="https://ajithmenezes14.github.io/sahicalc/rate-change-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Home loan rate change calculator", "description": "Compare a higher EMI with a longer tenure after a floating rate change.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "My bank raised my rate. Will it raise my EMI or my tenure?", "acceptedAnswer": {"@type": "Answer", "text": "Most banks extend the tenure first and keep the EMI the same, because that is the quiet option. RBI rules from August 2023 say the bank must give you the choice: a higher EMI, a longer tenure, or a mix of both. You can ask for the higher EMI in writing or through net banking."}}, {"@type": "Question", "name": "Why does keeping the same EMI cost so much more interest?", "acceptedAnswer": {"@type": "Answer", "text": "In the early years most of your EMI goes to interest. When the rate rises and the EMI stays put, even less goes to principal, so the balance falls slowly and you pay interest on it for more years. A small rate rise can add several years to a long loan."}}, {"@type": "Question", "name": "Can the tenure keep growing forever?", "acceptedAnswer": {"@type": "Answer", "text": "No. RBI does not allow a tenure extension that leaves your EMI below the monthly interest, because the loan would grow instead of shrink. Banks also cap tenure by your age, often around 70 to 75 at the end of the loan. If you hit either limit, the bank will raise your EMI."}}, {"@type": "Question", "name": "What if the rate falls?", "acceptedAnswer": {"@type": "Answer", "text": "The same choice applies in reverse. Keeping your EMI and letting the tenure shrink saves the most interest. A lower EMI frees up cash each month but saves less."}}, {"@type": "Question", "name": "Does this match my bank statement exactly?", "acceptedAnswer": {"@type": "Answer", "text": "It will be close, not exact. Banks round EMIs, may charge interest on a daily balance and may apply a rate change partway through a month. Use your latest loan statement for the outstanding amount and the tenure left."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajithmenezes14.github.io/sahicalc/"}, {"@type": "ListItem", "position": 2, "name": "Loans", "item": "https://ajithmenezes14.github.io/sahicalc/loans.html"}, {"@type": "ListItem", "position": 3, "name": "Rate change calculator", "item": "https://ajithmenezes14.github.io/sahicalc/rate-change-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="loans.html" aria-current="page">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="loans.html">Loans</a> <span aria-hidden="true">›</span> <span aria-current="page">Rate change calculator</span></nav>
+
+<div class="page-head c-loans"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4"/><path d="m3 8 4-4 4 4"/><path d="M17 4v16"/><path d="m13 16 4 4 4-4"/></svg></span><div><h1>Home loan rate change calculator</h1>
+<p class="lede">Your floating rate has gone up or down. See what happens if you keep your EMI and let the tenure move, or keep the end date and let the EMI move.</p></div></div>
+
+<div class="tool"><form class="calc" data-calc="rate" data-out="rcOut" onsubmit="return false">
+<label class="field" for="rcP"><span>Loan outstanding today</span><span class="input-row money"><span class="prefix">₹</span><input id="rcP" type="number" inputmode="decimal"  min="0" step="1000" value="5000000" data-money data-range="100000,20000000,50000"></span><small id="rcPW" class="words" aria-live="polite"></small><small>From your latest loan statement</small></label>
+<label class="field" for="rcOld"><span>Current interest rate</span><span class="input-row"><input id="rcOld" type="number" inputmode="decimal"  min="0" step="0.01" value="8.5" data-range="5,15,0.05"><span class="suffix">% a year</span></span></label>
+<label class="field" for="rcNew"><span>New interest rate</span><span class="input-row"><input id="rcNew" type="number" inputmode="decimal"  min="0" step="0.01" value="9.25" data-range="5,15,0.05"><span class="suffix">% a year</span></span></label>
+<fieldset class="field"><legend>I know my</legend>
+<span class="radio-row"><label><input type="radio" name="rcknow" value="tenure" checked> tenure left</label>
+<label><input type="radio" name="rcknow" value="emi"> current EMI</label></span></fieldset>
+<div data-show-rcknow="tenure"><fieldset class="field tenure"><legend>Remaining tenure</legend><span class="input-row"><input id="rcTY" type="number" inputmode="numeric" min="0" step="1" value="20" aria-label="Years" data-range="1,30,1"><span class="suffix">years</span><input id="rcTM" type="number" inputmode="numeric" min="0" max="11" step="1" value="0" aria-label="Months"><span class="suffix">months</span></span></fieldset></div>
+<div data-show-rcknow="emi" hidden><label class="field" for="rcE"><span>Current EMI</span><span class="input-row money"><span class="prefix">₹</span><input id="rcE" type="number" inputmode="decimal"  min="0" step="1" value="43391" data-money data-range="1000,300000,500"></span><small id="rcEW" class="words" aria-live="polite"></small></label></div>
+</form>
+
+<section class="results" id="rcOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+
+<article class="content">
+<h2>How the two options compare</h2>
+<p>When a floating rate changes, the bank has to settle the loan at the new rate. There are only two levers: the EMI and the number of EMIs left. This calculator works out both.</p>
+<p><strong>Higher EMI, same end date.</strong> The new EMI is the standard EMI formula on your outstanding balance, at the new rate, over the months you have left.</p>
+<p><strong>Same EMI, longer tenure.</strong> Your EMI stays as it is. The calculator runs the loan month by month at the new rate until the balance reaches zero, which tells you how many EMIs you now owe and how much interest they carry.</p>
+
+<h2>A worked example</h2>
+<p>Take a loan with ₹50 lakh outstanding, 20 years left, at 8.5%. The EMI is ₹43,391. The bank raises the rate to 9.25%.</p>
+<table class="example">
+<thead><tr><th></th><th>Higher EMI</th><th>Same EMI</th></tr></thead>
+<tbody>
+<tr><td>EMI</td><td>₹45,793</td><td>₹43,391</td></tr>
+<tr><td>EMIs left</td><td>240</td><td>286</td></tr>
+<tr><td>Interest from here</td><td>₹59.90 lakh</td><td>₹73.83 lakh</td></tr>
+</tbody></table>
+<p>Paying ₹2,402 more each month keeps the loan on schedule. Keeping the old EMI looks painless but adds 46 EMIs, close to four years, and about ₹13.9 lakh of extra interest.</p>
+<p>The rate cut case works the other way. If the same loan drops from 8.5% to 8%, keeping the ₹43,391 EMI finishes the loan in 221 EMIs instead of 240, and saves about ₹4.9 lakh more interest than taking the lower EMI of ₹41,822.</p>
+
+<h2>What to do with the result</h2>
+<ul>
+<li>If you can afford the higher EMI, ask your bank for it. You pay less interest and your end date stays where you planned it.</li>
+<li>If the higher EMI strains your budget, a mix works: take part of the increase as EMI and part as tenure. You can also keep the EMI and make a part prepayment each year. Our <a href="prepayment-calculator.html">prepayment calculator</a> shows what a yearly top-up does.</li>
+<li>Check your end date against your age. A loan that now ends after you retire is a cost many people only notice late.</li>
+<li>If your rate is well above what new borrowers are being offered, compare a <a href="balance-transfer-calculator.html">balance transfer</a>.</li>
+</ul>
+
+<h2>Your rights at a rate reset</h2>
+<p>RBI's circular of 18 August 2023 on floating rate resets, as updated in October 2025, requires lenders to tell you when your rate changes and to let you choose between a higher EMI, a longer tenure, or both. It also bars a tenure extension that would leave your EMI below the monthly interest. Lenders must share a simple statement each quarter with the principal and interest paid so far, the EMI and the number of EMIs left. Read your own sanction letter too, since charges for switching options vary by lender.</p>
+
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>My bank raised my rate. Will it raise my EMI or my tenure?</summary><p>Most banks extend the tenure first and keep the EMI the same, because that is the quiet option. RBI rules from August 2023 say the bank must give you the choice: a higher EMI, a longer tenure, or a mix of both. You can ask for the higher EMI in writing or through net banking.</p></details>
+<details><summary>Why does keeping the same EMI cost so much more interest?</summary><p>In the early years most of your EMI goes to interest. When the rate rises and the EMI stays put, even less goes to principal, so the balance falls slowly and you pay interest on it for more years. A small rate rise can add several years to a long loan.</p></details>
+<details><summary>Can the tenure keep growing forever?</summary><p>No. RBI does not allow a tenure extension that leaves your EMI below the monthly interest, because the loan would grow instead of shrink. Banks also cap tenure by your age, often around 70 to 75 at the end of the loan. If you hit either limit, the bank will raise your EMI.</p></details>
+<details><summary>What if the rate falls?</summary><p>The same choice applies in reverse. Keeping your EMI and letting the tenure shrink saves the most interest. A lower EMI frees up cash each month but saves less.</p></details>
+<details><summary>Does this match my bank statement exactly?</summary><p>It will be close, not exact. Banks round EMIs, may charge interest on a daily balance and may apply a rate change partway through a month. Use your latest loan statement for the outstanding amount and the tenure left.</p></details>
+</section>
+<section class="related"><h2>More loans calculators</h2><ul><li><a href="prepayment-calculator.html">Prepayment calculator</a>: The interest a lump sum or yearly top-up saves, and whether to cut EMI or tenure.</li><li><a href="balance-transfer-calculator.html">Balance transfer calculator</a>: Is moving to a lower rate worth it after fees?</li><li><a href="emi-calculator.html">EMI calculator</a>: EMI, total interest and a year-by-year schedule.</li><li><a href="loan-affordability-calculator.html">Affordability calculator</a>: The largest loan your monthly budget supports.</li></ul><p class="other-cats">Other calculators: <a href="money.html">Money</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>&copy; 2026 SahiCalc. Last updated 26 December 2026.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/loanmath.js"></script>
+<script src="js/ui-loans.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

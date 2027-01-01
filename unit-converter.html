@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>Unit Converter: Sq Ft to Sq M, Acre to Guntha, Kg to Lb</title>
+<meta name="description" content="Convert length, weight, area, volume, speed and temperature, including square feet, guntha, cent, acre and tola.">
+<link rel="canonical" href="https://ajithmenezes14.github.io/sahicalc/unit-converter.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Unit converter", "description": "Convert common and Indian units.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many square feet are in a square metre?", "acceptedAnswer": {"@type": "Answer", "text": "One square metre is about 10.764 square feet. One square foot is 0.0929 square metres, so 1,000 sq ft is about 92.9 sq m."}}, {"@type": "Question", "name": "How big are a guntha, a cent and a gaj?", "acceptedAnswer": {"@type": "Answer", "text": "A guntha is 1/40 of an acre, about 101.17 square metres or 1,089 sq ft. A cent is 1/100 of an acre, about 40.47 square metres or 435.6 sq ft. A gaj usually means a square yard, which is 9 sq ft."}}, {"@type": "Question", "name": "Why is bigha not included?", "acceptedAnswer": {"@type": "Answer", "text": "A bigha has no single size. It differs from state to state, and sometimes between districts, from under 1,000 to over 2,500 square metres. Check the local value with your land record office."}}, {"@type": "Question", "name": "How much does a tola weigh?", "acceptedAnswer": {"@type": "Answer", "text": "The standard tola is 11.66 grams. Jewellers often round it to 10 grams in everyday talk, so confirm which one a quote uses."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajithmenezes14.github.io/sahicalc/"}, {"@type": "ListItem", "position": 2, "name": "Everyday", "item": "https://ajithmenezes14.github.io/sahicalc/everyday.html"}, {"@type": "ListItem", "position": 3, "name": "Unit converter", "item": "https://ajithmenezes14.github.io/sahicalc/unit-converter.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html" aria-current="page">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="everyday.html">Everyday</a> <span aria-hidden="true">›</span> <span aria-current="page">Unit converter</span></nav>
+
+<div class="page-head c-everyday"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><div><h1>Unit converter</h1>
+<p class="lede">Convert length, weight, area, volume, speed and temperature, including Indian land and gold units.</p></div></div>
+<div class="tool"><form class="calc" data-calc="units" data-out="ucOut" onsubmit="return false">
+<label class="field" for="ucK"><span>Convert</span><select id="ucK"><option value="length">Length</option><option value="weight">Weight</option><option value="area" selected>Area</option><option value="volume">Volume</option><option value="speed">Speed</option><option value="temperature">Temperature</option></select></label><label class="field" for="ucV"><span>Value</span><span class="input-row"><input id="ucV" type="number" inputmode="decimal"  step="any" value="1000"></span></label><div class="unit-pair"><label class="field" for="ucF"><span>From</span><select id="ucF"></select></label><button type="button" id="ucSwap" class="swap" aria-label="Swap units">⇄</button><label class="field" for="ucT"><span>To</span><select id="ucT"></select></label></div>
+</form>
+<section class="results" id="ucOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>Common conversions</h2>
+<table class="example"><thead><tr><th>From</th><th>To</th></tr></thead><tbody>
+<tr><td>1 square metre</td><td>10.764 sq ft</td></tr>
+<tr><td>1 square yard (gaj)</td><td>9 sq ft</td></tr>
+<tr><td>1 acre</td><td>40 guntha or 100 cents</td></tr>
+<tr><td>1 hectare</td><td>2.471 acres</td></tr>
+<tr><td>1 tola</td><td>11.66 g</td></tr>
+<tr><td>1 inch</td><td>2.54 cm</td></tr>
+<tr><td>1 kg</td><td>2.2046 lb</td></tr>
+<tr><td>37 °C</td><td>98.6 °F</td></tr>
+</tbody></table>
+<h2>Flat sizes</h2>
+<p>Builders in India quote carpet area, built-up area and super built-up area. These are different measures of the same flat, and super built-up can be 25 to 40% more than carpet area. RERA requires builders to state the carpet area, so convert and compare that figure.</p>
+<h2>Land measures in India</h2>
+<p>Land records and sale deeds in different states use different units. Karnataka and Telangana often use guntha and acre, Kerala uses cent and are, and north India uses bigha, biswa and marla, whose sizes vary. Before you compare prices per unit across listings, convert them all to square feet or square metres.</p>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>How many square feet are in a square metre?</summary><p>One square metre is about 10.764 square feet. One square foot is 0.0929 square metres, so 1,000 sq ft is about 92.9 sq m.</p></details>
+<details><summary>How big are a guntha, a cent and a gaj?</summary><p>A guntha is 1/40 of an acre, about 101.17 square metres or 1,089 sq ft. A cent is 1/100 of an acre, about 40.47 square metres or 435.6 sq ft. A gaj usually means a square yard, which is 9 sq ft.</p></details>
+<details><summary>Why is bigha not included?</summary><p>A bigha has no single size. It differs from state to state, and sometimes between districts, from under 1,000 to over 2,500 square metres. Check the local value with your land record office.</p></details>
+<details><summary>How much does a tola weigh?</summary><p>The standard tola is 11.66 grams. Jewellers often round it to 10 grams in everyday talk, so confirm which one a quote uses.</p></details>
+</section>
+<section class="related"><h2>More everyday calculators</h2><ul><li><a href="calculator.html">Online calculator</a>: Basic and scientific calculator with history.</li><li><a href="percentage-calculator.html">Percentage calculator</a>: Percent of a number, percent of a total, percent change.</li><li><a href="age-calculator.html">Age calculator</a>: Exact age in years, months and days.</li><li><a href="date-calculator.html">Date calculator</a>: Days between dates, and adding days to a date.</li><li><a href="discount-calculator.html">Discount calculator</a>: Sale price, savings and stacked discounts.</li><li><a href="split-bill-calculator.html">Split bill calculator</a>: Tip and an even split between friends.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="money.html">Money</a><a href="health.html">Health</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>&copy; 2026 SahiCalc. Last updated 26 December 2026.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/everydaymath.js"></script>
+<script src="js/ui-everyday.js"></script>
+<script>UI.start();</script>
+</body>
+</html>
