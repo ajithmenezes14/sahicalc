@@ -125,9 +125,16 @@
   };
 
   function portions(d, kcal) { return Math.max(d.lo, Math.min(d.hi, Math.round((kcal - d.f) / d.u))); }
-  function pick(key, o, n) {
+  // target: the slot's calories. For big eaters, keep to dishes whose largest portion can reach it, so the day isn't left short.
+  function pick(key, o, n, target) {
     var list = DISHES[key].filter(function (d) { return allowed(d, o); });
-    return list.length ? { d: list[n % list.length], fb: false } : { d: FALLBACK[key], fb: true };
+    if (!list.length) return { d: FALLBACK[key], fb: true };
+    if (target) {
+      var big = list.filter(function (d) { return d.f + d.hi * d.u >= target * 0.75; });
+      if (big.length) list = big;
+      else list = [list.reduce(function (a, d) { return d.f + d.hi * d.u > a.f + a.hi * a.u ? d : a; })];
+    }
+    return { d: list[n % list.length], fb: false };
   }
   function nudge(meals, kcal) {
     var order = meals.map(function (m, i) { return i; }).sort(function (a, b) { return meals[b].d.u - meals[a].d.u; });
@@ -146,16 +153,19 @@
   // One day's meals for a calorie target. day 0 to 6 rotates the dishes.
   function day(kcal, o, dayNo) {
     var meals = slotsFor(kcal).map(function (s, si) {
-      var p = pick(s[0], o, dayNo * (si + 2) + si);
+      var p = pick(s[0], o, dayNo * (si + 2) + si, kcal * s[2]);
       return { slot: s[1], d: p.d, n: portions(p.d, kcal * s[2]), fallback: p.fb };
     });
     nudge(meals, kcal);
-    // Still short: add the small extra meal if the day doesn't have one yet.
-    var gap = kcal - total(meals);
-    if (gap > kcal * 0.06 && meals.length === 5) {
-      var p = pick('X', o, dayNo);
-      meals.push({ slot: 'After workout or at bedtime', d: p.d, n: portions(p.d, gap), fallback: p.fb });
+    // Still short: add small extra meals, up to seven in the day, so very active people get enough food.
+    var gap = kcal - total(meals), used = meals.length === 6 ? 1 : 0;
+    while (gap > kcal * 0.05 && meals.length < 7) {
+      var p = pick('X', o, dayNo + used * 3);
+      if (used && meals.some(function (m) { return m.d === p.d; })) p = pick('X', o, dayNo + used * 3 + 1);
+      meals.push({ slot: used ? 'Extra snack, any time' : 'After workout or at bedtime', d: p.d, n: portions(p.d, gap), fallback: p.fb });
+      used++;
       nudge(meals, kcal);
+      gap = kcal - total(meals);
     }
     meals.forEach(function (m) { m.kcal = m.d.f + m.n * m.d.u; m.text = m.d.txt.replace('{n}', m.n).replace('{s}', m.n === 1 ? '' : 's').replace('{es}', m.n === 1 ? '' : 'es'); });
     var t = total(meals);
@@ -198,7 +208,8 @@
     }
     res.tdee = r10(tdee); res.kcal = r10(kcal); res.floor = floor;
     var ref = goal === 'lose' ? Math.min(o.kg, res.highKg) : o.kg;
-    res.protein = o.cond.kidney ? null : [Math.round(ref * 0.8), Math.round(ref * (goal === 'keep' ? 1.0 : 1.2))];
+    var pTop = (goal === 'keep' ? 1.0 : 1.2) + ({ active: 0.2, very: 0.4 }[o.act] || 0);
+    res.protein = o.cond.kidney ? null : [Math.round(ref * (o.act === 'active' || o.act === 'very' ? 1.0 : 0.8)), Math.round(ref * pTop)];
     if (bmi < 16) res.doctor.push('Your BMI is very low. Please see a doctor before changing how you eat, to rule out a health cause.');
     if (bmi >= 32.5) res.doctor.push('At a BMI of ' + bmi.toFixed(1) + ', a doctor can check your blood sugar, blood pressure and joints, and tell you which exercise is safe to start with.');
     if (o.cond.diabetes) res.doctor.push('With diabetes, eating less or exercising more can drop your blood sugar, especially with insulin or sugar tablets. Ask your doctor before you start.');
@@ -216,49 +227,204 @@
   }
 
   // ---------------------------------------------------------------- workouts
-  // reps per week 1 to 4. avoid: injuries that should skip the move. swap: the move to do instead.
-  var MOVES = [
-    { id: 'sit', n: 'Sit-to-stand from a chair', how: 'Sit, then stand up without using your hands, and sit back down slowly.', reps: ['8', '10', '12', '12'], avoid: ['knee'], swap: 'slr' },
-    { id: 'wall', n: 'Wall push-up', how: 'Hands on a wall at chest height, bend your elbows to bring your chest close, then push back.', reps: ['8', '10', '12', '15'], avoid: ['shoulder', 'wrist'], swap: null },
-    { id: 'bridge', n: 'Glute bridge', how: 'Lie on your back, knees bent, and lift your hips until your body is straight from knees to shoulders.', reps: ['10', '12', '15', '15'], avoid: [], swap: null },
-    { id: 'bird', n: 'Bird-dog', how: 'On hands and knees, reach one arm forward and the opposite leg back, hold 2 seconds, then switch.', reps: ['6 each side', '8 each side', '10 each side', '10 each side'], avoid: ['wrist', 'knee', 'shoulder'], swap: 'bug' },
-    { id: 'plank', n: 'Plank on your knees', how: 'Forearms on the floor, body straight from knees to head. Breathe normally.', reps: ['15 seconds', '20 seconds', '30 seconds', '30 seconds'], avoid: ['back', 'shoulder', 'wrist', 'neck', 'knee'], swap: 'bug' },
-    { id: 'calf', n: 'Calf raise', how: 'Hold a wall or chair, rise up on your toes, then lower slowly.', reps: ['10', '12', '15', '15'], avoid: ['ankle'], swap: null },
-    { id: 'side', n: 'Side-lying leg raise', how: 'Lie on your side and lift your top leg a little, toes pointing forward, then lower.', reps: ['8 each side', '10 each side', '12 each side', '12 each side'], avoid: [], swap: null }
-  ];
-  var SWAPS = {
-    slr: { n: 'Straight leg raise', how: 'Lie on your back, one knee bent. Lift the straight leg to the height of the bent knee, then lower slowly.', reps: ['8 each side', '10 each side', '12 each side', '12 each side'] },
-    bug: { n: 'Dead bug', how: 'Lie on your back with knees bent above your hips. Slowly lower one heel to the floor and back, keeping your lower back flat.', reps: ['6 each side', '8 each side', '10 each side', '10 each side'] }
+  // Moves by id. avoid: injuries that should skip the move. swap: the gentler move to do instead.
+  var LIB = {
+    sit: { n: 'Sit-to-stand from a chair', how: 'Sit, then stand up without using your hands, and sit back down slowly.', avoid: ['knee'], swap: 'slr' },
+    chairsq: { n: 'Squat to a chair', how: 'Feet hip-width apart, sit your hips back until you just touch the chair, then stand up again without sitting down.', avoid: ['knee'], swap: 'slr' },
+    squat: { n: 'Bodyweight squat', how: 'Feet shoulder-width apart, sit your hips back and down as far as feels comfortable, chest up, then stand.', avoid: ['knee'], swap: 'slr' },
+    psquat: { n: 'Pause squat', how: 'Squat down, hold still for 2 seconds at the bottom, then stand up with control.', avoid: ['knee'], swap: 'slr' },
+    lunge: { n: 'Reverse lunge', how: 'Step one foot back and lower until both knees bend close to a right angle, then push back up. Hold a wall if you wobble.', avoid: ['knee', 'ankle'], swap: 'clam' },
+    wall: { n: 'Wall push-up', how: 'Hands on a wall at chest height, bend your elbows to bring your chest close, then push back.', avoid: ['shoulder', 'wrist'], swap: null },
+    incline: { n: 'Incline push-up', how: 'Hands on a sturdy table or kitchen counter, body straight, lower your chest towards it, then push back.', avoid: ['shoulder', 'wrist'], swap: null },
+    kneepu: { n: 'Push-up on your knees', how: 'Hands under your shoulders, knees on a folded towel, body straight from knees to head. Lower your chest, then push up.', avoid: ['shoulder', 'wrist'], swap: null },
+    pushup: { n: 'Push-up', how: 'Hands under your shoulders, body straight from heels to head. Lower your chest close to the floor, then push up. Drop to your knees once your hips sag.', avoid: ['shoulder', 'wrist'], swap: null },
+    bridge: { n: 'Glute bridge', how: 'Lie on your back, knees bent, and lift your hips until your body is straight from knees to shoulders.', avoid: [], swap: null },
+    mbridge: { n: 'Glute bridge march', how: 'Hold a glute bridge, then lift one foot a few centimetres and put it down, then the other, keeping your hips level.', avoid: [], swap: null },
+    sbridge: { n: 'Single-leg glute bridge', how: 'Lie on your back with one foot on the floor and the other leg straight. Lift your hips using the bent leg, then lower slowly.', avoid: [], swap: null },
+    bird: { n: 'Bird-dog', how: 'On hands and knees, reach one arm forward and the opposite leg back, hold 2 seconds, then switch.', avoid: ['wrist', 'knee', 'shoulder'], swap: 'bug' },
+    kplank: { n: 'Plank on your knees', how: 'Forearms on the floor, body straight from knees to head. Breathe normally.', avoid: ['back', 'shoulder', 'wrist', 'neck', 'knee'], swap: 'bug' },
+    plank: { n: 'Forearm plank', how: 'Forearms on the floor, body straight from heels to head, tummy tight. Breathe normally.', avoid: ['back', 'shoulder', 'wrist', 'neck'], swap: 'bug' },
+    kside: { n: 'Side plank on your knees', how: 'Lie on your side on one forearm, knees bent, and lift your hips so your body is straight from knees to head.', avoid: ['back', 'shoulder', 'neck', 'knee'], swap: 'bug' },
+    side2: { n: 'Side plank', how: 'Lie on your side on one forearm, legs straight, and lift your hips so your body is straight from feet to head.', avoid: ['back', 'shoulder', 'neck', 'wrist'], swap: 'bug' },
+    climb: { n: 'Slow mountain climber', how: 'In a high plank, bring one knee towards your chest, put it back, then the other. Keep it slow and your hips low.', avoid: ['back', 'shoulder', 'wrist', 'knee'], swap: 'march' },
+    calf: { n: 'Calf raise', how: 'Hold a wall or chair, rise up on your toes, then lower slowly.', avoid: ['ankle'], swap: null },
+    scalf: { n: 'Single-leg calf raise', how: 'Hold a wall, stand on one foot, rise up on your toes, then lower slowly.', avoid: ['ankle'], swap: null },
+    side: { n: 'Side-lying leg raise', how: 'Lie on your side and lift your top leg a little, toes pointing forward, then lower.', avoid: [], swap: null },
+    // gym
+    glegp: { n: 'Leg press machine', how: 'Feet hip-width on the plate. Lower until your knees bend to about a right angle, then press away without locking your knees.', avoid: ['knee'], swap: 'gabd' },
+    gchest: { n: 'Chest press machine', how: 'Sit with the handles at chest height. Press forward until your arms are almost straight, then return slowly.', avoid: ['shoulder', 'wrist'], swap: null },
+    gpull: { n: 'Lat pulldown', how: 'Sit tall, grip the bar a little wider than your shoulders and pull it to your upper chest, then let it rise slowly.', avoid: ['shoulder', 'neck'], swap: 'grow' },
+    grow: { n: 'Seated cable row', how: 'Sit tall, pull the handle to your belly and squeeze your shoulder blades together, then return slowly.', avoid: ['shoulder'], swap: null },
+    gbridge: { n: 'Hip thrust machine or glute bridge', how: 'Upper back on the bench or floor, drive your hips up until your body is straight from knees to shoulders, then lower slowly.', avoid: [], swap: null },
+    gcurl: { n: 'Leg curl machine', how: 'Pad just above your heels. Curl your heels towards you, then lower slowly.', avoid: ['knee'], swap: 'gabd' },
+    gabd: { n: 'Hip abduction machine', how: 'Sit tall and push your knees out against the pads, then return slowly.', avoid: [], swap: null },
+    gcalf: { n: 'Calf raise machine', how: 'Rise up onto your toes as high as you can, pause, then lower slowly.', avoid: ['ankle'], swap: null },
+    ggob: { n: 'Goblet squat', how: 'Hold one dumbbell against your chest. Sit your hips back and down with your chest up, then stand.', avoid: ['knee'], swap: 'glegp' },
+    gdbp: { n: 'Dumbbell bench press', how: 'Lie on a flat bench, dumbbells over your chest. Lower them to the sides of your chest, then press up.', avoid: ['shoulder', 'wrist'], swap: 'gchest' },
+    gdbrow: { n: 'One-arm dumbbell row', how: 'One hand and knee on a bench, back flat. Pull the dumbbell to your hip, then lower slowly.', avoid: ['shoulder'], swap: null },
+    grdl: { n: 'Dumbbell Romanian deadlift', how: 'Soft knees, back flat. Push your hips back and slide the dumbbells down your thighs to just below the knee, then stand.', avoid: ['back'], swap: 'gcurl' },
+    gohp: { n: 'Seated dumbbell shoulder press', how: 'Sit with back support, dumbbells at shoulder height. Press up until your arms are almost straight, then lower.', avoid: ['shoulder', 'neck'], swap: null },
+    glunge: { n: 'Dumbbell walking lunge', how: 'Hold a dumbbell in each hand and step forward into a lunge, then bring the back foot through into the next step.', avoid: ['knee', 'ankle'], swap: 'gabd' },
+    gbsq: { n: 'Barbell back squat', how: 'Bar on your upper back, not your neck. Sit down between your heels with a flat back, then stand. Learn it with an empty bar first.', avoid: ['knee', 'back', 'neck', 'shoulder'], swap: 'glegp' },
+    gbench: { n: 'Barbell bench press', how: 'Eyes under the bar, feet flat. Lower the bar to your lower chest, then press up. Use a spotter or safety bars.', avoid: ['shoulder', 'wrist'], swap: 'gchest' },
+    gapull: { n: 'Assisted pull-up', how: 'Use the assisted pull-up machine or a band. Pull your chin over the bar, then lower slowly.', avoid: ['shoulder', 'neck', 'wrist'], swap: 'grow' },
+    gpullup: { n: 'Pull-up', how: 'Hang from the bar, pull your chin over it, then lower all the way with control. Use a band if you can\u2019t do the reps.', avoid: ['shoulder', 'neck', 'wrist'], swap: 'grow' },
+    gknee: { n: 'Hanging knee raise', how: 'Hang from a bar and bring your knees up towards your chest without swinging, then lower slowly.', avoid: ['shoulder', 'back', 'wrist'], swap: 'bug' },
+    // yoga
+    ybreath: { n: 'Slow belly breathing', how: 'Sit tall. Breathe in through your nose for 4 counts, let your belly rise, then breathe out for 6 counts.', avoid: [], swap: null },
+    ymount: { n: 'Mountain pose with arm raise (Tadasana)', how: 'Stand tall, feet together. Breathe in and raise your arms overhead, breathe out and lower them.', avoid: [], swap: null },
+    ycatcow: { n: 'Cat-cow', how: 'On hands and knees, breathe in and let your belly drop, breathe out and round your back up.', avoid: ['wrist', 'knee'], swap: 'yseatcc' },
+    yseatcc: { n: 'Seated cat-cow on a chair', how: 'Sit on a chair, hands on your knees. Breathe in and lift your chest, breathe out and round your back.', avoid: [], swap: null },
+    ywar2: { n: 'Warrior II (Virabhadrasana II)', how: 'Feet wide, front knee bent over the ankle, arms out at shoulder height. Look over your front hand.', avoid: ['knee'], swap: 'yside' },
+    yside: { n: 'Standing side stretch', how: 'Stand tall, raise one arm and lean gently to the other side, then switch.', avoid: [], swap: null },
+    ytree: { n: 'Tree pose with a hand on the wall (Vrikshasana)', how: 'Stand on one leg and rest the other foot on your calf or inner thigh, never on the knee. Switch sides.', avoid: ['ankle', 'knee'], swap: null },
+    ybridge: { n: 'Bridge pose (Setu bandhasana)', how: 'Lie on your back, knees bent, and lift your hips. Keep your head still and your weight off your neck.', avoid: ['neck'], swap: 'ylegs' },
+    ylegs: { n: 'Legs up the wall', how: 'Lie on your back with your legs resting up a wall. Breathe slowly.', avoid: [], swap: null },
+    ychild: { n: 'Child\u2019s pose (Balasana)', how: 'Kneel, sit back on your heels and fold forward, arms stretched ahead. Breathe into your back.', avoid: ['knee'], swap: 'yknees' },
+    yknees: { n: 'Knees to chest', how: 'Lie on your back and hug both knees gently towards your chest.', avoid: [], swap: null },
+    ytwist: { n: 'Lying twist', how: 'Lie on your back, knees bent, and let both knees fall gently to one side, then the other.', avoid: ['back'], swap: 'yknees' },
+    ycobra: { n: 'Low cobra (Bhujangasana)', how: 'Lie on your front, hands under your shoulders. Lift your chest a little using your back, not your arms.', avoid: ['back', 'neck'], swap: 'ypelvic' },
+    ypelvic: { n: 'Pelvic tilt', how: 'Lie on your back, knees bent. Gently press your lower back into the floor, then release.', avoid: [], swap: null },
+    ysun: { n: 'Slow sun salutation (Surya namaskar)', how: 'Move through the 12 steps slowly, one breath a step. Bend your knees in the forward folds.', avoid: ['wrist', 'shoulder', 'back', 'knee'], swap: 'yhalfsun' },
+    ysunb: { n: 'Sun salutation with chair pose and warrior I', how: 'A longer sun salutation: add chair pose at the start and warrior I on each side. One breath a movement.', avoid: ['wrist', 'shoulder', 'back', 'knee'], swap: 'yhalfsun' },
+    yhalfsun: { n: 'Standing half sun salutation', how: 'Reach up, hinge forward with a flat back to rest your hands on your thighs, then rise. No floor work.', avoid: [], swap: null },
+    ytri: { n: 'Triangle pose (Trikonasana)', how: 'Feet wide, front toes out. Reach forward, then tip your hand down to your shin and your other arm up.', avoid: [], swap: null },
+    yboat: { n: 'Boat pose with knees bent (Navasana)', how: 'Sit, lean back a little with a straight back and lift your feet, knees bent. Hold the back of your thighs if needed.', avoid: ['back', 'neck'], swap: 'bug' },
+    ychair: { n: 'Chair pose (Utkatasana)', how: 'Feet together, bend your knees as if sitting back in a chair, arms up beside your ears.', avoid: ['knee'], swap: null },
+    ywar3: { n: 'Warrior III with hands on a wall', how: 'Hands on a wall, hinge forward and lift one leg back until your body makes a T. Switch sides.', avoid: ['ankle', 'back'], swap: null },
+    ydog: { n: 'Downward dog (Adho mukha svanasana)', how: 'Hands and feet on the floor, hips high, knees soft. Press the floor away and lengthen your back.', avoid: ['wrist', 'shoulder', 'bp'], swap: 'ywalldog' },
+    ywalldog: { n: 'Wall dog', how: 'Hands on a wall at hip height, walk back and hinge until your back is flat and arms are straight.', avoid: ['shoulder'], swap: null },
+    ypigeon: { n: 'Pigeon pose (Kapotasana prep)', how: 'Front shin across the mat, back leg straight behind. Stay upright or fold forward gently.', avoid: ['knee'], swap: 'yfig4' },
+    yfig4: { n: 'Figure-four stretch on your back', how: 'Lie on your back, cross one ankle over the other knee and pull the legs gently towards you.', avoid: [], swap: null },
+    ycres: { n: 'Crescent lunge (Anjaneyasana)', how: 'Step into a lunge, back heel up, and raise your arms overhead. Keep the front knee over the ankle.', avoid: ['knee', 'ankle'], swap: 'yfig4' },
+    yrest: { n: 'Final rest (Shavasana)', how: 'Lie on your back, arms by your sides, and breathe slowly. Let your body go heavy.', avoid: [], swap: null }
   };
+  // Gentler moves used only as swaps, with their own reps.
+  var SWAPS = {
+    slr: { n: 'Straight leg raise', how: 'Lie on your back, one knee bent. Lift the straight leg to the height of the bent knee, then lower slowly.', reps: ['8 each side', '10 each side', '12 each side', '12 each side'], avoid: ['back'] },
+    bug: { n: 'Dead bug', how: 'Lie on your back with knees bent above your hips. Slowly lower one heel to the floor and back, keeping your lower back flat.', reps: ['6 each side', '8 each side', '10 each side', '10 each side'], avoid: [] },
+    clam: { n: 'Clamshell', how: 'Lie on your side, knees bent and together. Keep your feet touching and open the top knee, then lower it slowly.', reps: ['10 each side', '12 each side', '15 each side', '15 each side'], avoid: [] },
+    march: { n: 'Standing knee march', how: 'March on the spot, lifting each knee to hip height and swinging your arms.', reps: ['30 seconds', '40 seconds', '45 seconds', '60 seconds'], avoid: [] }
+  };
+  function e(a) { return a.map(function (x) { return x + ' each side'; }); }
+  function s(a) { return a.map(function (x) { return x + ' seconds'; }); }
+  function es(a) { return a.map(function (x) { return x + ' seconds each side'; }); }
+  function st(a) { return a.map(String); }
+  function b(a) { return a.map(function (x) { return x + ' breaths'; }); }
+  function be(a) { return a.map(function (x) { return x + ' breaths each side'; }); }
+  function sr(a) { return a.map(function (x) { return x + ' slow rounds'; }); }
+  function rp(a) { return a.map(function (x) { return x + ' reps'; }); }
+  // One plan per type and starting level. walk: cardio minutes a session for weeks 1 to 4.
+  // work: rounds (home), sets (gym) or minutes a session (yoga) for weeks 1 to 4. moves: [id, reps for weeks 1 to 4].
+  var TYPES = {
+    home: [
+      { name: 'Starter', fit: 'someone who mostly sits', walk: [15, 20, 25, 30], work: [2, 2, 3, 3], days: 2, moves: [
+        ['sit', st([8, 10, 12, 12])], ['wall', st([8, 10, 12, 15])], ['bridge', st([10, 12, 15, 15])], ['bird', e([6, 8, 10, 10])],
+        ['kplank', s([15, 20, 30, 30])], ['calf', st([10, 12, 15, 15])], ['side', e([8, 10, 12, 12])]] },
+      { name: 'Building', fit: 'someone who exercises 1 to 3 days a week', walk: [20, 25, 30, 30], work: [2, 3, 3, 3], days: 2, moves: [
+        ['chairsq', st([10, 12, 12, 15])], ['incline', st([8, 10, 12, 12])], ['bridge', st([12, 15, 15, 20])], ['bird', e([8, 10, 10, 12])],
+        ['kplank', s([20, 30, 40, 45])], ['calf', st([12, 15, 15, 20])], ['side', e([10, 12, 12, 15])]] },
+      { name: 'Moderate', fit: 'someone who exercises 3 to 5 days a week', walk: [30, 35, 40, 45], work: [3, 3, 3, 4], days: 3, moves: [
+        ['squat', st([10, 12, 15, 15])], ['kneepu', st([6, 8, 10, 12])], ['lunge', e([6, 8, 8, 10])], ['mbridge', e([6, 8, 10, 10])],
+        ['plank', s([20, 30, 40, 45])], ['kside', es([15, 20, 25, 30])], ['calf', st([15, 15, 20, 20])]] },
+      { name: 'Active', fit: 'someone who trains hard most days', walk: [35, 40, 45, 45], work: [3, 3, 4, 4], days: 3, intervals: 'walk very fast or jog for 1 minute, then walk easy for 2 minutes, and repeat', hiit: 6, moves: [
+        ['squat', st([15, 15, 20, 20])], ['pushup', st([8, 10, 12, 12])], ['lunge', e([10, 10, 12, 12])], ['sbridge', e([8, 10, 10, 12])],
+        ['plank', s([30, 40, 45, 60])], ['side2', es([20, 25, 30, 30])], ['climb', e([10, 12, 14, 16])]] },
+      { name: 'Advanced', fit: 'someone with a physical job who also trains', walk: [40, 45, 50, 50], work: [3, 4, 4, 4], days: 3, intervals: 'jog for 2 minutes, then walk for 1 minute, and repeat', hiit: 8, moves: [
+        ['psquat', st([12, 15, 15, 20])], ['pushup', st([12, 15, 15, 20])], ['lunge', e([12, 12, 15, 15])], ['sbridge', e([12, 12, 15, 15])],
+        ['plank', s([45, 60, 60, 75])], ['side2', es([30, 40, 45, 45])], ['climb', e([16, 20, 20, 24])], ['scalf', e([10, 12, 15, 15])]] }
+    ],
+    gym: [
+      { name: 'Starter', fit: 'someone new to the gym who mostly sits', walk: [15, 20, 25, 30], work: [1, 2, 2, 2], days: 2, moves: [
+        ['glegp', rp([12, 12, 12, 12])], ['gchest', rp([12, 12, 12, 12])], ['gpull', rp([12, 12, 12, 12])], ['gbridge', rp([12, 12, 15, 15])],
+        ['gcurl', rp([12, 12, 12, 12])], ['gcalf', rp([12, 15, 15, 15])], ['kplank', s([15, 20, 30, 30])]] },
+      { name: 'Building', fit: 'someone who exercises 1 to 3 days a week', walk: [20, 25, 30, 30], work: [2, 2, 3, 3], days: 2, moves: [
+        ['ggob', rp([10, 12, 12, 12])], ['gchest', rp([10, 12, 12, 12])], ['gpull', rp([10, 12, 12, 12])], ['grow', rp([10, 12, 12, 12])],
+        ['grdl', rp([10, 10, 12, 12])], ['gcalf', rp([12, 15, 15, 15])], ['plank', s([20, 30, 40, 45])]] },
+      { name: 'Moderate', fit: 'someone who exercises 3 to 5 days a week', walk: [20, 25, 25, 30], work: [3, 3, 3, 3], days: 3, moves: [
+        ['ggob', rp([10, 10, 12, 12])], ['gdbp', rp([8, 10, 10, 12])], ['gpull', rp([8, 10, 10, 12])], ['gdbrow', e([10, 10, 12, 12])],
+        ['grdl', rp([8, 10, 10, 12])], ['glunge', e([8, 8, 10, 10])], ['plank', s([30, 40, 45, 45])]] },
+      { name: 'Active', fit: 'someone who trains hard most days', walk: [25, 25, 30, 30], work: [3, 3, 4, 4], days: 3, intervals: 'go hard on the bike or cross-trainer for 1 minute, then easy for 2 minutes, and repeat', moves: [
+        ['gbsq', rp([8, 8, 10, 10])], ['gdbp', rp([8, 10, 10, 12])], ['gapull', rp([6, 8, 8, 10])], ['gdbrow', e([8, 10, 10, 12])],
+        ['grdl', rp([8, 8, 10, 10])], ['gohp', rp([8, 10, 10, 12])], ['side2', es([20, 25, 30, 30])]] },
+      { name: 'Advanced', fit: 'someone with a physical job who also trains', walk: [25, 30, 30, 30], work: [3, 4, 4, 4], days: 4, intervals: 'go hard on the bike or cross-trainer for 1 minute, then easy for 1 minute, and repeat', moves: [
+        ['gbsq', rp([6, 8, 8, 8])], ['gbench', rp([6, 8, 8, 8])], ['gpullup', rp([5, 6, 8, 8])], ['grdl', rp([8, 8, 10, 10])],
+        ['gohp', rp([6, 8, 8, 10])], ['glunge', e([10, 10, 12, 12])], ['gknee', rp([8, 10, 12, 12])]] }
+    ],
+    yoga: [
+      { name: 'Starter', fit: 'someone who mostly sits and is new to yoga', walk: [15, 20, 25, 30], work: [15, 15, 20, 20], days: 3, moves: [
+        ['ybreath', ['2 minutes', '2 minutes', '3 minutes', '3 minutes']], ['ymount', b([5, 5, 6, 8])], ['ycatcow', b([5, 6, 8, 8])], ['ybridge', b([3, 3, 4, 5])],
+        ['ychild', b([5, 5, 6, 8])], ['ytwist', be([3, 4, 5, 5])], ['yrest', ['3 minutes', '3 minutes', '5 minutes', '5 minutes']]] },
+      { name: 'Building', fit: 'someone who exercises 1 to 3 days a week', walk: [20, 25, 30, 30], work: [20, 20, 25, 25], days: 3, moves: [
+        ['ybreath', ['2 minutes', '3 minutes', '3 minutes', '3 minutes']], ['ycatcow', b([6, 8, 8, 10])], ['ywar2', be([3, 4, 5, 5])], ['ytree', be([3, 4, 5, 6])],
+        ['ybridge', b([4, 5, 5, 6])], ['ycobra', b([3, 4, 4, 5])], ['ychild', b([6, 6, 8, 8])]] },
+      { name: 'Moderate', fit: 'someone who exercises 3 to 5 days a week', walk: [30, 35, 40, 45], work: [25, 30, 30, 35], days: 3, moves: [
+        ['ysun', sr([3, 4, 5, 6])], ['ywar2', be([5, 5, 6, 8])], ['ytri', be([4, 5, 5, 6])], ['ytree', be([5, 6, 8, 8])],
+        ['ybridge', b([5, 6, 6, 8])], ['yboat', b([3, 4, 5, 5])], ['ychild', b([6, 8, 8, 8])]] },
+      { name: 'Active', fit: 'someone who trains hard most days', walk: [35, 40, 45, 45], work: [30, 35, 40, 40], days: 4, intervals: 'walk very fast or jog for 1 minute, then walk easy for 2 minutes, and repeat', moves: [
+        ['ysun', sr([6, 8, 8, 10])], ['ychair', b([5, 6, 6, 8])], ['ywar3', be([3, 4, 5, 5])], ['ydog', b([5, 6, 8, 8])],
+        ['kside', be([3, 4, 5, 5])], ['yboat', b([5, 6, 6, 8])], ['ypigeon', be([6, 8, 8, 10])]] },
+      { name: 'Advanced', fit: 'someone with a physical job who also trains', walk: [40, 45, 50, 50], work: [40, 45, 45, 50], days: 4, intervals: 'jog for 2 minutes, then walk for 1 minute, and repeat', moves: [
+        ['ysunb', sr([5, 6, 8, 8])], ['ywar3', be([5, 6, 6, 8])], ['ycres', be([5, 6, 8, 8])], ['side2', be([5, 6, 6, 8])],
+        ['yboat', b([6, 8, 8, 10])], ['ypigeon', be([8, 10, 10, 12])], ['yrest', ['5 minutes', '5 minutes', '5 minutes', '5 minutes']]] }
+    ]
+  };
+  var LEVELS = TYPES.home;
+  var LVL = { sedentary: 0, light: 1, moderate: 2, active: 3, very: 4 };
   var INJ = { back: 'lower back', knee: 'knee', shoulder: 'shoulder', neck: 'neck', wrist: 'wrist', ankle: 'ankle or foot' };
 
   function workout(o, goal, bmi) {
     var inj = o.inj, hurt = Object.keys(INJ).filter(function (k) { return inj[k]; });
-    var w = { hurt: hurt.map(function (k) { return INJ[k]; }), pain: !!o.pain };
-    var base = o.act === 'sedentary' || bmi >= 32.5 ? [15, 20, 25, 30] : o.act === 'light' ? [20, 25, 30, 30] : [30, 35, 40, 45];
-    if (goal === 'gain') base = base.map(function (x) { return Math.min(x, 25); });
+    var type = TYPES[o.where] ? o.where : 'home';
+    var w = { type: type, hurt: hurt.map(function (k) { return INJ[k]; }), pain: !!o.pain, notes: [] };
+    var lv = LVL[o.act] || 0;
+    if (bmi >= 32.5 && lv > 1) { lv = 1; w.notes.push('At a BMI of ' + bmi.toFixed(1) + ', this plan starts one step gentler on your knees and back, even though you\u2019re active. Move up once walking and these moves feel easy.'); }
+    else if (o.age >= 60 && lv > 2) { lv = 2; w.notes.push('After 60, this plan keeps to the Moderate level with no jogging. Move up once your doctor is happy and these moves feel easy.'); }
+    var L = TYPES[type][lv];
+    w.level = lv; w.levelName = L.name; w.fit = L.fit;
     w.walkDays = 5;
-    w.walk = base;
-    w.cardio = inj.knee || inj.ankle ? 'Cycling (stationary or outdoors), swimming, or walking on flat ground if it stays pain-free' : 'Brisk walking, fast enough that you can talk but not sing';
-    if (o.pain) { w.moves = []; w.strengthDays = 0; return w; }
-    var done = {};
+    w.walk = goal === 'gain' ? L.walk.map(function (x) { return Math.min(x, 25); }) : L.walk.slice();
+    var lowImpact = inj.knee || inj.ankle;
+    w.cardio = type === 'gym' ? (lowImpact ? 'Stationary bike, cross-trainer or swimming' : 'Treadmill walk on a slight slope, cross-trainer or cycle, at a pace where you can talk but not sing') :
+      lowImpact ? 'Cycling (stationary or outdoors), swimming, or walking on flat ground if it stays pain-free' : 'Brisk walking, fast enough that you can talk but not sing';
+    w.intervals = L.intervals && goal !== 'gain' ? (lowImpact && type !== 'gym' ? 'pedal or swim hard for 1 minute, then easy for 2 minutes, and repeat' : L.intervals) : null;
+    // HIIT: the hardest end of Home only. Never below Active, never with a knee, ankle or back injury or a heart condition.
+    w.hiit = type === 'home' && L.hiit && goal !== 'gain' && !inj.knee && !inj.ankle && !inj.back && !(o.cond && o.cond.heart) ? L.hiit : 0;
+    if (o.pain) { w.moves = []; w.strengthDays = 0; w.hiit = 0; return w; }
+    var flags = {}; Object.keys(inj).forEach(function (k) { flags[k] = inj[k]; });
+    if (o.cond && o.cond.bp) flags.bp = true;
+    var used = {};
+    function okMove(m) { return !(m.avoid || []).some(function (a) { return flags[a]; }); }
     w.moves = [];
-    MOVES.forEach(function (mv) {
-      var skip = mv.avoid.some(function (a) { return inj[a]; });
-      if (!skip) { w.moves.push({ n: mv.n, how: mv.how, reps: mv.reps }); return; }
-      if (mv.swap && !done[mv.swap]) {
-        var s = SWAPS[mv.swap], ok = !(mv.swap === 'slr' && inj.back);
-        if (ok) { done[mv.swap] = 1; w.moves.push({ n: s.n, how: s.how, reps: s.reps, swapFor: mv.n }); }
+    L.moves.forEach(function (pair) {
+      var mv = LIB[pair[0]];
+      if (okMove(mv) && !used[pair[0]]) { used[pair[0]] = 1; w.moves.push({ n: mv.n, how: mv.how, reps: pair[1] }); return; }
+      // follow the swap chain to the first move this person can do and doesn't already have
+      var id = mv.swap, hops = 0;
+      while (id && hops++ < 4) {
+        var sw = SWAPS[id] || LIB[id];
+        if (okMove(sw) && !used[id]) { used[id] = 1; w.moves.push({ n: sw.n, how: sw.how, reps: sw.reps || pair[1], swapFor: mv.n }); return; }
+        id = sw.swap;
       }
     });
-    if (o.age >= 60) w.moves.push({ n: 'Stand on one leg', how: 'Hold a chair or wall, lift one foot and balance, then switch.', reps: ['10 seconds each side', '15 seconds each side', '20 seconds each side', '20 seconds each side'] });
-    w.rounds = goal === 'gain' ? [2, 3, 3, 3] : [2, 2, 3, 3];
-    w.strengthDays = goal === 'gain' ? 3 : 2;
-    if (w.strengthDays === 2 && goal === 'lose') w.strengthDays = 3;
+    // Injuries can knock out several moves. Top up with safe ones so every plan keeps at least 5.
+    var FILL = { home: [['bridge', st([10, 12, 15, 15])], ['side', e([8, 10, 12, 12])], ['bug', null], ['clam', null], ['calf', st([10, 12, 15, 15])]],
+      gym: [['gabd', rp([12, 12, 15, 15])], ['gbridge', rp([12, 12, 15, 15])], ['gcalf', rp([12, 15, 15, 15])], ['bug', null], ['gcurl', rp([12, 12, 12, 12])], ['clam', null]],
+      yoga: [['ybreath', ['2 minutes', '3 minutes', '3 minutes', '3 minutes']], ['yknees', b([5, 6, 8, 8])], ['ypelvic', b([6, 8, 8, 10])], ['ylegs', ['2 minutes', '3 minutes', '3 minutes', '4 minutes']], ['yrest', ['3 minutes', '3 minutes', '5 minutes', '5 minutes']]] }[type];
+    FILL.forEach(function (f) {
+      if (w.moves.length >= 5 || used[f[0]]) return;
+      var m = LIB[f[0]] || SWAPS[f[0]];
+      if (okMove(m)) { used[f[0]] = 1; w.moves.push({ n: m.n, how: m.how, reps: f[1] || m.reps }); }
+    });
+    var hasBalance = w.moves.some(function (m) { return /Tree pose|Warrior III/.test(m.n); });
+    if (o.age >= 60 && !hasBalance) w.moves.push({ n: 'Stand on one leg', how: 'Hold a chair or wall, lift one foot and balance, then switch.', reps: ['10 seconds each side', '15 seconds each side', '20 seconds each side', '20 seconds each side'] });
+    w.work = type !== 'yoga' && goal === 'gain' ? L.work.map(function (r, i) { return Math.max(r, [2, 3, 3, 3][i]); }) : L.work.slice();
+    w.rounds = w.work;
+    w.strengthDays = type === 'yoga' ? L.days : Math.max(L.days, goal === 'gain' || goal === 'lose' ? 3 : 2);
     return w;
   }
 
-  var api = { plan: plan, day: day, allowed: allowed, DISHES: DISHES, workout: workout, indiaCat: indiaCat };
+  var api = { plan: plan, day: day, allowed: allowed, DISHES: DISHES, workout: workout, indiaCat: indiaCat, LEVELS: LEVELS, TYPES: TYPES, LIB: LIB, SWAPS: SWAPS };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   root.HealthPlan = api;
 
@@ -280,7 +446,7 @@
   function o_sex() { return U.radio('plsex'); }
   function read() {
     return {
-      sex: U.showWhen('plsex'), age: U.num('plAge'), cm: heightCm(), kg: U.num('plKg'), act: U.val('plAct'), goal: U.radio('plgoal') || 'auto',
+      sex: U.showWhen('plsex'), age: U.num('plAge'), cm: heightCm(), kg: U.num('plKg'), act: U.val('plAct'), where: U.radio('plwhere') || 'home', goal: U.radio('plgoal') || 'auto',
       diet: U.radio('pldiet') || 'veg', other: ($('plOther') || {}).value || '',
       avoid: { dairy: on('plAvDairy'), gluten: on('plAvGluten'), peanut: on('plAvPeanut'), treenut: on('plAvTree'), soy: on('plAvSoy'), egg: on('plAvEgg'), seafood: on('plAvSea') },
       inj: { back: on('plInBack'), knee: on('plInKnee'), shoulder: on('plInShoulder'), neck: on('plInNeck'), wrist: on('plInWrist'), ankle: on('plInAnkle') },
@@ -331,22 +497,34 @@
 
     // workout
     var w = p.workout;
-    h += '<h3 class="plan-h">Your 4-week home workout</h3>';
+    var T = { home: ['home workout', 'Strength', 'rounds', ' No gym or equipment needed.'], gym: ['gym plan', 'Weights', 'sets', ''], yoga: ['yoga plan', 'Yoga', 'min', ' All you need is a mat.'] }[w.type];
+    h += '<h3 class="plan-h">Your 4-week ' + T[0] + '</h3>';
     if (w.pain) {
-      h += '<div class="plan-doc"><b>See a doctor or physiotherapist first</b><p>You said your pain is recent, sharp or getting worse. Exercise can make that kind of injury worse, so this plan leaves out strength moves until someone has checked it. Gentle walking is fine if it doesn\u2019t hurt.</p></div>';
+      h += '<div class="plan-doc"><b>See a doctor or physiotherapist first</b><p>You said your pain is recent, sharp or getting worse. Exercise can make that kind of injury worse, so this plan leaves out strength work and yoga poses until someone has checked it. Gentle walking is fine if it doesn\u2019t hurt.</p></div>';
     }
-    h += '<p class="small">' + w.cardio + ', 5 days a week. No gym or equipment needed.' + (w.hurt.length ? ' Adjusted for your ' + w.hurt.join(', ') + '.' : '') + '</p>';
+    h += '<p class="plan-level"><b>' + w.levelName + ' level</b> Built for ' + w.fit + '.</p>';
+    w.notes.forEach(function (n) { h += '<p class="plan-note">' + n + '</p>'; });
+    h += '<p class="small">' + w.cardio + ', 5 days a week.' + (w.intervals ? ' On 2 of those days, ' + w.intervals + '.' : '') + T[3] + (w.hurt.length ? ' Adjusted for your ' + w.hurt.join(', ') + '.' : '') + '</p>';
     var rows = [0, 1, 2, 3].map(function (i) {
-      return ['Week\u00a0' + (i + 1), w.walk[i] + '\u00a0min \u00d7 5\u00a0days', w.strengthDays ? w.rounds[i] + '\u00a0rounds \u00d7 ' + w.strengthDays + '\u00a0days' : 'Walking only'];
+      return ['Week\u00a0' + (i + 1), w.walk[i] + '\u00a0min \u00d7 5\u00a0days', w.strengthDays ? w.work[i] + '\u00a0' + T[2] + ' \u00d7 ' + w.strengthDays + '\u00a0days' : 'Walking only'];
     });
-    h += U.table(['', 'Cardio', 'Strength'], rows, 'left-1');
+    h += U.table(['', 'Cardio', T[1]], rows, 'left-1');
     if (w.moves.length) {
       h += '<ol class="plan-moves">' + w.moves.map(function (mv) {
         return '<li><b>' + mv.n + '</b>' + (mv.swapFor ? ' <small>in place of ' + mv.swapFor.toLowerCase() + '</small>' : '') + '<span>' + mv.how + '</span><span class="pm-reps">Weeks 1 to 4: ' + mv.reps.join(', ') + '</span></li>';
       }).join('') + '</ol>';
-      h += '<p class="small">Do the moves one after another, rest a minute, then repeat for the number of rounds. Start with 5 minutes of marching on the spot, and end with gentle stretches. Stop any move that causes sharp pain; mild muscle ache the next day is normal.' +
-        (o.inj.neck ? ' Keep your head in line with your body, and skip any move that strains your neck.' : '') +
-        (o.inj.back ? ' Avoid sit-ups, toe touches and lifting heavy things with a bent back.' : '') + '</p>';
+      var how = {
+        home: 'Do the moves one after another, rest a minute, then repeat for the number of rounds. Start with 5 minutes of marching on the spot, and end with gentle stretches.',
+        gym: 'Do all the sets of one move, resting 1 to 2 minutes between sets, then move on. Pick a weight you can lift for the reps with 2 or 3 more left in you, and add a little once every set feels easy. Warm up with 5 minutes of cardio and one light set. Ask a trainer at your gym to check your form in the first week.',
+        yoga: 'Flow through the poses in order, holding each for the breaths shown, and repeat the sequence to fill the session. Breathe through your nose and never force a stretch; a pose should feel like effort, not pain.'
+      }[w.type];
+      h += '<p class="small">' + how + ' Stop anything that causes sharp pain; mild muscle ache the next day is normal.' +
+        (o.inj.neck ? ' Keep your head in line with your body, and skip anything that strains your neck.' : '') +
+        (o.inj.back ? ' Avoid sit-ups, toe touches and lifting heavy things with a bent back.' : '') +
+        (w.type === 'yoga' && o.cond.bp ? ' With high blood pressure, keep your head above your heart and don\u2019t hold your breath.' : '') + '</p>';
+    }
+    if (w.hiit) {
+      h += '<div class="plan-note"><b>HIIT finisher, once a week</b><br>Swap one walk for this. Do each move fast for 20 seconds, then march slowly for 40 seconds. Go round ' + w.hiit + ' times: fast squats, fast knee march, push-ups, slow mountain climbers. No jumping, so it stays kind to your joints. Skip it on days you feel run down.</div>';
     }
 
     // habits
