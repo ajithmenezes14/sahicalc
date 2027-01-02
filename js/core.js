@@ -627,6 +627,13 @@
   var root = document.documentElement, tbs = document.querySelectorAll('.theme-btn');
   var sysDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : !!(sysDark && sysDark.matches); }
+  // Switch colours in one step. Cards fade their background over 0.25s while text flips at once,
+  // so without this the tools show white text on white cards (or dark on dark) for a moment.
+  function instant(fn) {
+    root.classList.add('theme-switch'); fn();
+    void getComputedStyle(root).color;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('theme-switch'); }); });
+  }
   function paintTheme() {
     var d = isDark();
     [].forEach.call(tbs, function (tb) {
@@ -642,17 +649,21 @@
   }
   [].forEach.call(tbs, function (tb) { tb.addEventListener('click', function () {
     var want = isDark() ? 'light' : 'dark', sys = sysDark && sysDark.matches ? 'dark' : 'light';
-    // Back to the phone's own setting when the choice matches it, so nobody gets stuck on one look.
-    if (want === sys) { root.removeAttribute('data-theme'); try { localStorage.removeItem('tm-theme'); } catch (e) {} }
-    else { root.setAttribute('data-theme', want); try { localStorage.setItem('tm-theme', want); } catch (e) {} }
-    paintTheme();
+    instant(function () {
+      // Back to the phone's own setting when the choice matches it, so nobody gets stuck on one look.
+      if (want === sys) { root.removeAttribute('data-theme'); try { localStorage.removeItem('tm-theme'); } catch (e) {} }
+      else { root.setAttribute('data-theme', want); try { localStorage.setItem('tm-theme', want); } catch (e) {} }
+      paintTheme();
+    });
     root.dispatchEvent(new CustomEvent('themechange'));
   }); });
-  if (sysDark && sysDark.addEventListener) sysDark.addEventListener('change', paintTheme);
+  if (sysDark && sysDark.addEventListener) sysDark.addEventListener('change', function () { instant(paintTheme); });
   window.addEventListener('storage', function (e) {
     if (e.key !== 'tm-theme') return;
-    if (e.newValue === 'dark' || e.newValue === 'light') root.setAttribute('data-theme', e.newValue); else root.removeAttribute('data-theme');
-    paintTheme();
+    instant(function () {
+      if (e.newValue === 'dark' || e.newValue === 'light') root.setAttribute('data-theme', e.newValue); else root.removeAttribute('data-theme');
+      paintTheme();
+    });
   });
   paintTheme();
 

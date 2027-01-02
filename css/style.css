@@ -941,3 +941,6 @@ label.chip:has(input:checked)::before { content: "\2713"; font-weight: 700; }
   .site-nav .theme-row { display: flex; width: auto; height: auto; min-height: 42px; gap: 8px; padding: 8px 12px; border-radius: 10px; font: inherit; font-weight: 500; justify-content: flex-start; background: var(--fill); }
 }
 @media (max-width: 400px) { .head-btns { gap: 5px; } .head-btns > .theme-btn, .search-btn { width: 38px; height: 38px; } .menu-btn { height: 38px; padding: 0 11px; } .header-row { column-gap: 10px; } .brand { gap: 7px; } }
+
+/* Theme switch: every colour changes in the same frame (see instant() in core.js). */
+.theme-switch *, .theme-switch *::before, .theme-switch *::after { transition: none !important; }
