@@ -374,6 +374,10 @@
       ta2.style.fontStyle = it.italic && !(it.ff && it.ff.kind === 'pdf') ? 'italic' : 'normal';
       ta2.style.color = it.color;
       el.style.background = it.bg || 'transparent';
+      // Put the typed line on the same baseline the saved PDF uses, whatever the font's own spacing.
+      ta2.style.position = 'relative';
+      ta2.style.padding = '0 ' + 2 * s + 'px'; // the saved PDF starts the text 2 points in
+      ta2.style.top = (0.95 + (LH - 1) / 2 - baseAt(ta2.style.fontStyle + ' ' + ta2.style.fontWeight + ' 100px ' + ta2.style.fontFamily)) * it.size * s + 'px';
       grow(it, ta2, p);
     } else if (it.type === 'hl') {
       el.style.background = it.color;
@@ -389,6 +393,25 @@
     it.text.split('\n').forEach(function (l) { m = Math.max(m, mctx.measureText(l).width / 100 * it.size); });
     return m + 6;
   }
+  // Where the browser draws the first baseline inside a line of height LH, as a share of the font size.
+  var baseCache = {};
+  function baseAt(font) {
+    if (baseCache[font] !== undefined) return baseCache[font];
+    var d = document.createElement('div'), sp = document.createElement('span');
+    d.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;margin:0;padding:0;border:0';
+    d.style.font = font; d.style.lineHeight = String(LH);
+    sp.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    d.appendChild(document.createTextNode('Hg')); d.appendChild(sp);
+    document.body.appendChild(d);
+    var b = (sp.getBoundingClientRect().top - d.getBoundingClientRect().top) / 100;
+    d.remove();
+    if (!(b > 0 && b < LH)) b = 0.95 + (LH - 1) / 2;
+    try { if (document.fonts && document.fonts.check(font)) baseCache[font] = b; } catch (e) { }
+    return b;
+  }
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () {
+    S.items.forEach(function (it) { if (it.type === 'text' && it.el && it.el.isConnected) drawItem(it); });
+  });
   function grow(it, ta, p) {
     if (it.line) { it.w = Math.max(it.w0 || it.w, lineWidth(it)); it.el.style.width = it.w * p.scale + 'px'; }
     ta.style.height = 'auto';

@@ -25,7 +25,16 @@
     o.innerHTML = U.stats([stat('Your BMI', U.fmt(b, 1)), stat('WHO category', H.bmiWho(b)), stat('Asian Indian category', H.bmiIndia(b))]) +
       bmiScale(b) +
       '<p class="small">Healthy weight for your height: ' + U.fmt(lo, 1) + ' to ' + U.fmt(hiWho, 1) + ' kg by WHO ranges, or ' +
-      U.fmt(lo, 1) + ' to ' + U.fmt(hiIn, 1) + ' kg by the ranges used for Indian adults.</p>';
+      U.fmt(lo, 1) + ' to ' + U.fmt(hiIn, 1) + ' kg by the ranges used for Indian adults.</p>' +
+      planCta({ plCm: cm, plKg: kg }, b < 18.5 || b >= 23);
+  }
+  // Link to the diet and workout plan, carrying the numbers already entered.
+  function planCta(pre, strong) {
+    pre.plunit = 'cm';
+    if (pre.plCm) pre.plCm = Math.round(pre.plCm * 2) / 2;
+    return '<div class="plan-cta' + (strong ? ' strong' : '') + '"><p>' + (strong ? 'Want help getting to a healthy weight? Get a free Indian meal plan and a home workout plan made for you.' :
+      'Want to stay in shape? Get a free Indian meal plan and a home workout plan.') + '</p>' +
+      '<a class="btn' + (strong ? '' : ' ghost') + '" href="diet-and-workout-plan.html" data-plan-pre="' + U.esc(JSON.stringify(pre)) + '">Get my free plan</a></div>';
   }
   function bmiScale(b) {
     var pos = Math.max(0, Math.min(100, (b - 15) / (35 - 15) * 100));
@@ -54,7 +63,7 @@
       return [r[0], U.fmt(r[1], 0) + ' kcal' + (low ? ' <small>below ' + U.fmt(floor, 0) + ', see note</small>' : '')];
     }), 'left-2');
     if (t - 550 < floor) html += '<p class="small">Eating under about ' + U.fmt(floor, 0) + ' kcal a day is not advised without a doctor or dietitian. A slower pace is safer.</p>';
-    o.innerHTML = html;
+    o.innerHTML = html + planCta({ plsex: sex, plAge: age, plCm: cm, plKg: kg, plAct: act }, false);
   }
   function r10(x) { return Math.round(x / 10) * 10; }
 
@@ -90,7 +99,8 @@
     var bf = H.bodyFatNavy(sex, cm, neck, waist, hip);
     if (!isFinite(bf) || bf < (sex === 'female' ? 10 : 2) || bf > 60) return err(o, 'Those measurements give an unlikely result. Please measure again, keeping the tape level and snug.');
     o.innerHTML = U.stats([stat('Estimated body fat', U.fmt(bf, 1) + '%'), stat('Category', bfCat(sex, bf))]) +
-      '<p class="small">This tape method is usually within about 3 to 4 percentage points of a lab scan.</p>';
+      '<p class="small">This tape method is usually within about 3 to 4 percentage points of a lab scan.</p>' +
+      planCta(bf >= (sex === 'female' ? 32 : 25) ? { plsex: sex, plCm: cm, plBf: 1 } : { plsex: sex, plCm: cm }, bf >= (sex === 'female' ? 32 : 25));
   }
   function bfCat(sex, b) {
     var c = sex === 'female' ? [14, 21, 25, 32] : [6, 14, 18, 25];
@@ -102,4 +112,9 @@
   }
 
   U.register({ bmi: bmi, calorie: calorie, sleep: sleep, bodyfat: bodyfat });
+  // A button under a result opens the plan page with the same numbers, passed in this tab only.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-plan-pre]');
+    if (a) try { sessionStorage.setItem('tmPlan', a.getAttribute('data-plan-pre')); } catch (x) { /* private mode */ }
+  });
 })();

@@ -258,7 +258,7 @@
     var q;
     try { q = new URLSearchParams(location.search); } catch (e) { return; }
     if (location.search.length < 2) return;
-    document.querySelectorAll('form.calc').forEach(function (form) {
+    document.querySelectorAll('form.calc:not([data-noquery])').forEach(function (form) {
       fields(form).forEach(function (el) {
         if (el.type === 'radio') { if (q.has(el.name)) el.checked = q.get(el.name) === el.value; return; }
         if (!q.has(el.id)) return;
@@ -269,7 +269,7 @@
   }
   function queryString() {
     var parts = [], seen = {};
-    document.querySelectorAll('form.calc').forEach(function (form) {
+    document.querySelectorAll('form.calc:not([data-noquery])').forEach(function (form) {
       fields(form).forEach(function (el) {
         if (el.type === 'radio') {
           if (el.checked && !el.defaultChecked && !seen[el.name]) { seen[el.name] = 1; parts.push(el.name + '=' + encodeURIComponent(el.value)); }
@@ -293,8 +293,8 @@
     if (form.classList.contains('inline') || form.querySelector('.tool-actions')) return;
     var bar = document.createElement('div');
     bar.className = 'tool-actions';
-    bar.innerHTML = '<button type="button" class="ghost" data-act="reset">Reset</button>' +
-      '<button type="button" class="ghost" data-act="share"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button>';
+    bar.innerHTML = '<button type="button" class="ghost" data-act="reset">Reset</button>' + (form.hasAttribute('data-noquery') ? '' :
+      '<button type="button" class="ghost" data-act="share"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button>');
     form.appendChild(bar);
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button');
@@ -306,6 +306,7 @@
           else el.value = el.defaultValue;
         });
         syncSliders(form);
+        form._sig = null;
         run(form);
         writeQuery();
       } else {
@@ -387,8 +388,12 @@
     document.querySelectorAll('form.calc').forEach(function (form) {
       sliders(form);
       actions(form);
-      form.addEventListener('input', function () { run(form); writeQuery(); });
-      form.addEventListener('change', function () { run(form); writeQuery(); });
+      // A box fires "change" when it loses focus, after "input" already ran with the same values. Skipping that
+      // repeat keeps the result (and any button in it) from being redrawn under a finger mid-tap.
+      var sig = function () { return [].map.call(fields(form), function (el) { return el.type === 'radio' || el.type === 'checkbox' ? el.checked : el.value; }).join('\u0001'); };
+      var rerun = function () { var s = sig(); if (s === form._sig) return; form._sig = s; run(form); writeQuery(); };
+      form.addEventListener('input', rerun);
+      form.addEventListener('change', rerun);
       form.addEventListener('submit', function (e) { e.preventDefault(); run(form); });
       run(form);
       if (first && !form.classList.contains('inline')) {

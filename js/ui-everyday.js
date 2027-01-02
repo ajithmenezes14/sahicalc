@@ -258,7 +258,53 @@
     });
   }
 
-  U.register({ pct1: pct1, pct2: pct2, pct3: pct3, age: age, datediff: datediff, dateadd: dateadd, discount: discount, split: split, units: units });
+  // ------------------------------------------------ CGPA to percentage
+  // percentage = m × CGPA + c. Sources are each body's regulation or circular; rules change between schemes.
+  var CG = {
+    cbse: { n: 'CBSE Class 10 (2010 to 2017)', m: 9.5, c: 0, f: 'CGPA \u00d7 9.5' },
+    du: { n: 'Delhi University', m: 9.5, c: 0, f: 'CGPA \u00d7 9.5' },
+    mu: { n: 'Mumbai University', m: 7.1, c: 11, f: '7.1 \u00d7 CGPI + 11' },
+    vtu21: { n: 'VTU, 2021 scheme onward', m: 10, c: 0, f: 'CGPA \u00d7 10' },
+    vtu15: { n: 'VTU, 2015 to 2018 schemes', m: 10, c: -7.5, f: '(CGPA \u2212 0.75) \u00d7 10' },
+    aktu: { n: 'AKTU', m: 10, c: -7.5, f: '(CGPA \u2212 0.75) \u00d7 10' },
+    anna: { n: 'Anna University', m: 10, c: 0, f: 'CGPA \u00d7 10' },
+    gtu: { n: 'GTU', m: 10, c: -5, f: '(CPI \u2212 0.5) \u00d7 10' },
+    jntuh: { n: 'JNTUH', m: 10, c: -5, f: '(CGPA \u2212 0.5) \u00d7 10' },
+    ktu: { n: 'KTU, 2019 scheme', m: 10, c: 0, f: 'CGPA \u00d7 10' },
+    makaut: { n: 'MAKAUT', m: 10, c: -7.5, f: '(DGPA \u2212 0.75) \u00d7 10' },
+    x95: { n: 'Other, CGPA \u00d7 9.5', m: 9.5, c: 0, f: 'CGPA \u00d7 9.5' },
+    x10: { n: 'Other, CGPA \u00d7 10', m: 10, c: 0, f: 'CGPA \u00d7 10' }
+  };
+  function cgpa(form) {
+    var o = out(form), k = U.val('cgU'), dir = U.radio('cgDir'), r = CG[k] || CG.x95;
+    var lab = document.querySelector('label[for=cgV] > span');
+    if (lab) lab.textContent = dir === 'back' ? 'Your percentage' : (k === 'mu' ? 'Your CGPI' : k === 'gtu' ? 'Your CPI' : 'Your CGPA');
+    var v = num('cgV');
+    if (!isFinite(v)) return err(o, dir === 'back' ? 'Type your percentage, such as 78.' : 'Type your CGPA, such as 8.4.');
+    var res, line;
+    if (dir === 'back') {
+      if (v < 0 || v > 100) return err(o, 'A percentage is between 0 and 100.');
+      res = (v - r.c) / r.m;
+      if (res > 10) return err(o, v + '% is above what a 10 CGPA gives under this rule (' + round(10 * r.m + r.c, 2) + '%).');
+      if (res < 0) return err(o, 'Under this rule, ' + v + '% is below a CGPA of 0.');
+      line = '<p class="answer">' + fmt(v, 2) + '% is a CGPA of <b>' + fmt(Math.floor(res * 100) / 100, 2) + '</b></p>';
+    } else {
+      if (v < 0 || v > 10) return err(o, 'CGPA is on a 10-point scale, so type a number from 0 to 10. For a 4-point GPA, use the rule your university or the college abroad gives.');
+      res = Math.max(0, v * r.m + r.c);
+      line = '<p class="answer">A CGPA of ' + fmt(v, 2) + ' is <b>' + fmt(round(res, 2), 2) + '%</b></p>';
+    }
+    var rows = Object.keys(CG).filter(function (x) { return !/^x/.test(x); }).map(function (x) {
+      var q = CG[x];
+      var y = dir === 'back' ? (v - q.c) / q.m : Math.max(0, v * q.m + q.c);
+      var show = dir === 'back' ? (y >= 0 && y <= 10 ? fmt(Math.floor(y * 100) / 100, 2) : '\u2014') : fmt(round(y, 2), 2) + '%';
+      return [(x === k ? '<b>' : '') + q.n + (x === k ? '</b>' : ''), q.f, show];
+    });
+    o.innerHTML = line + '<p class="small">Rule used: ' + r.f + '.</p>' +
+      '<details class="schedule"><summary>The same number under other rules</summary>' + U.table(['Board or university', 'Rule', dir === 'back' ? 'CGPA' : 'Percentage'], rows, 'left-1') + '</details>' +
+      '<p class="small">If your marksheet, college or an employer states a conversion rule, use that one. Rules differ between schemes and batches.</p>';
+  }
+
+  U.register({ cgpa: cgpa, pct1: pct1, pct2: pct2, pct3: pct3, age: age, datediff: datediff, dateadd: dateadd, discount: discount, split: split, units: units });
   setupCalculator();
   setupUnits();
 })();
