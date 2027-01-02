@@ -409,34 +409,82 @@
   function norm(s) { return String(s).toLowerCase().replace(/[^a-z0-9₹% ]+/g, ' '); }
   // Most-used calculators win ties.
   var TOP = ['emi-calculator.html', 'sip-calculator.html', 'calculator.html', 'percentage-calculator.html', 'bmi-calculator.html', 'age-calculator.html', 'gst-calculator.html', 'fd-calculator.html'];
-  function find(q) {
-    q = norm(q).trim();
-    if (!q) return [];
-    var words = q.split(/\s+/);
-    return IDX.map(function (c) {
-      var name = norm(c.n), hay = name + ' ' + norm(c.b) + ' ' + c.k, sc = 0;
-      if (name.indexOf(q) === 0) sc += 100; else if (name.indexOf(q) >= 0) sc += 60;
-      for (var i = 0; i < words.length; i++) {
-        var w = words[i];
-        if (hay.indexOf(w) < 0) return null;
-        if (name.indexOf(w) >= 0) sc += 10; else sc += 2;
+  // Words that say nothing about which tool: skipped, so "emi calculator online" still finds EMI.
+  var STOP = { the: 1, a: 1, an: 1, of: 1, for: 1, my: 1, to: 1, in: 1, on: 1, and: 1, with: 1, how: 1, free: 1, online: 1, tool: 1, tools: 1, india: 1, indian: 1, app: 1, best: 1, vs: 1 };
+  function lev(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], prev2 = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      var lo = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
+        if (cur[j] < lo) lo = cur[j];
       }
-      var pop = TOP.indexOf(c.f);
-      if (pop >= 0) sc += 3 - pop * 0.2;
-      return [sc, c];
-    }).filter(Boolean).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 8).map(function (x) { return x[1]; });
+      if (lo > max) return max + 1;
+      prev2 = prev; prev = cur;
+    }
+    return prev[b.length];
   }
+  var PREP = IDX.map(function (c) {
+    var name = norm(c.n), hay = name + ' ' + norm(c.b) + ' ' + norm(c.k);
+    return { c: c, name: name, hay: hay, nw: name.split(/\s+/).filter(Boolean), hw: hay.split(/\s+/).filter(Boolean) };
+  });
+  // 3 = word starts with it, 2 = close spelling, 1 = inside a word, 0 = no
+  function hit(w, words) {
+    var best = 0;
+    for (var i = 0; i < words.length; i++) {
+      var x = words[i];
+      if (x.indexOf(w) === 0) return 3;
+      if (w.length >= 3 && x.indexOf(w) > 0) best = Math.max(best, 1);
+      if (w.length >= 4 && best < 2 && lev(w, x.slice(0, w.length + 2), w.length >= 7 ? 2 : 1) <= (w.length >= 7 ? 2 : 1)) best = 2;
+      if (w.length >= 4 && best < 2 && lev(w, x, w.length >= 7 ? 2 : 1) <= (w.length >= 7 ? 2 : 1)) best = 2;
+    }
+    return best;
+  }
+  function score(q) {
+    q = norm(q).trim();
+    if (!q) return null;
+    var words = q.split(/\s+/).filter(function (w) { return !STOP[w] && !/^calc/.test(w); });
+    var bare = !words.length; // only "calculator" or "online calculator": the plain calculator
+    if (bare) words = q.split(/\s+/);
+    var full = [], part = [];
+    PREP.forEach(function (p) {
+      var sc = 0, got = 0;
+      if (p.name.indexOf(q) === 0) sc += 100; else if (p.name.indexOf(q) >= 0) sc += 60;
+      for (var i = 0; i < words.length; i++) {
+        var inName = hit(words[i], p.nw), inHay = inName ? inName : hit(words[i], p.hw);
+        if (!inHay) continue;
+        got++;
+        sc += inName ? [0, 4, 7, 10][inName] : [0, 1, 2, 3][inHay];
+      }
+      var pop = TOP.indexOf(p.c.f);
+      if (pop >= 0) sc += 1 - pop * 0.1;
+      if (bare && p.c.f === 'calculator.html') sc += 200;
+      if (got === words.length) full.push([sc, p.c]); else if (got) part.push([got * 100 + sc, p.c]);
+    });
+    var by = function (a, b) { return b[0] - a[0]; };
+    if (full.length) return { close: false, list: full.sort(by).slice(0, 8).map(function (x) { return x[1]; }) };
+    return { close: true, list: part.sort(by).slice(0, 5).map(function (x) { return x[1]; }) };
+  }
+  function find(q) { var r = score(q); return r ? r.list : []; }
+  window.UI_FIND = score;
   function combo(input, list, onEmpty) {
     var items = [], act = -1;
     function render() {
       var q = input.value;
-      items = q.trim() ? find(q) : (onEmpty ? onEmpty() : []);
+      var r = q.trim() ? score(q) : null, head = '';
+      items = r ? r.list : (onEmpty ? onEmpty() : []);
+      if (r && r.close && items.length) head = '<li class="s-head" role="presentation">No exact match. Closest tools:</li>';
+      if (!r && items.length && onEmpty && onEmpty.label) head = onEmpty.label();
       act = items.length ? 0 : -1;
       if (!q.trim() && !items.length) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
-      list.innerHTML = items.length ? items.map(function (c, i) {
+      list.innerHTML = items.length ? head + items.map(function (c, i) {
         return '<li role="option" id="' + list.id + '-' + i + '"' + (i === act ? ' aria-selected="true"' : '') + '><a href="' + c.f + '"><b>' + esc(c.n) +
-          '</b><span class="s-cat c-' + c.c + '">' + esc(CATN[c.c] || '') + '</span><small>' + esc(c.b) + '</small></a></li>';
-      }).join('') : '<li class="s-none">No calculator matches that. Try fewer words, or <a href="index.html#everyday">browse them all</a>.</li>';
+          '</b><span class="s-cat c-' + c.c + '">' + (isFav(c.f) ? '<span class="s-star" aria-label="In My tools">★</span> ' : '') + esc(CATN[c.c] || '') + '</span><small>' + esc(c.b) + '</small></a></li>';
+      }).join('') : '<li class="s-none">Nothing matches that yet. Try one word, like <b>tax</b>, <b>pdf</b> or <b>photo</b>, or <a href="index.html#tax">see every tool</a>.</li>';
       list.hidden = false;
       input.setAttribute('aria-expanded', 'true');
       mark();
@@ -472,16 +520,18 @@
       dlg.className = 'search-dlg';
       dlg.setAttribute('role', 'dialog');
       dlg.setAttribute('aria-modal', 'true');
-      dlg.setAttribute('aria-label', 'Search calculators');
+      dlg.setAttribute('aria-label', 'Search all tools');
       dlg.innerHTML = '<div class="sd-panel"><div class="hs-box"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
-        '<input id="dlgQ" type="search" placeholder="Search calculators" autocomplete="off" spellcheck="false" role="combobox" aria-controls="dlgList" aria-expanded="false">' +
+        '<input id="dlgQ" type="search" placeholder="Search all tools" autocomplete="off" spellcheck="false" role="combobox" aria-controls="dlgList" aria-expanded="false">' +
         '<button type="button" class="sd-close" aria-label="Close search">Esc</button></div><ul id="dlgList" class="s-list" role="listbox" hidden></ul></div>';
       document.body.appendChild(dlg);
       var inp = dlg.querySelector('input'), lst = dlg.querySelector('ul');
-      combo(inp, lst, function () {
-        return ['emi-calculator.html', 'sip-calculator.html', 'calculator.html', 'percentage-calculator.html', 'bmi-calculator.html', 'age-calculator.html']
-          .map(function (f) { return IDX.filter(function (c) { return c.f === f; })[0]; }).filter(Boolean);
-      });
+      var empty = function () {
+        var f = favs(), pop = ['income-tax-calculator.html', 'emi-calculator.html', 'edit-pdf.html', 'exam-photo-signature-resizer.html', 'sip-calculator.html', 'image-compressor.html'];
+        return f.concat(pop.filter(function (x) { return f.indexOf(x) < 0; })).slice(0, 8).map(byFile).filter(Boolean);
+      };
+      empty.label = function () { return favs().length ? '<li class="s-head" role="presentation">My tools first, then popular</li>' : '<li class="s-head" role="presentation">Popular</li>'; };
+      combo(inp, lst, empty);
       dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('.sd-close')) closeSearch(); });
       dlg.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSearch(); });
     }
@@ -512,6 +562,99 @@
   });
   var hq = document.getElementById('heroQ');
   if (hq) combo(hq, document.getElementById('heroList'));
+
+  // ---------------------------------------------------------------- my tools (saved on this device only)
+  function byFile(f) { for (var i = 0; i < IDX.length; i++) if (IDX[i].f === f) return IDX[i]; return null; }
+  var FAVK = 'tm-favs', memFavs = null;
+  function favs() {
+    var a = memFavs;
+    if (!a) { try { a = JSON.parse(localStorage.getItem(FAVK) || '[]'); } catch (e) { a = []; } }
+    if (!Array.isArray(a)) a = [];
+    return a.filter(function (f, i) { return typeof f === 'string' && byFile(f) && a.indexOf(f) === i; }).slice(0, 24);
+  }
+  function setFavs(a) { memFavs = a; try { localStorage.setItem(FAVK, JSON.stringify(a)); memFavs = null; } catch (e) { /* private mode: kept for this visit */ } drawMy(); }
+  function isFav(f) { return favs().indexOf(f) >= 0; }
+  var here = decodeURIComponent(location.pathname.split('/').pop() || 'index.html');
+  if (here.indexOf('.') < 0) here += '.html';
+  function toast(msg) {
+    var t = document.querySelector('.tm-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'tm-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+  var STAR = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+  var ph = document.querySelector('.page-head > div');
+  var favBtn = null;
+  if (ph && byFile(here)) {
+    favBtn = document.createElement('button');
+    favBtn.type = 'button';
+    favBtn.className = 'fav-btn';
+    ph.appendChild(favBtn);
+    favBtn.addEventListener('click', function () {
+      var a = favs(), on = a.indexOf(here) >= 0;
+      if (on) a.splice(a.indexOf(here), 1); else a.unshift(here);
+      setFavs(a);
+      toast(on ? 'Removed from My tools' : 'Saved. It now shows under My tools on the home page.');
+    });
+  }
+  var my = document.getElementById('myTools');
+  function drawMy() {
+    if (favBtn) {
+      var on = isFav(here);
+      favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      favBtn.innerHTML = STAR + '<span>' + (on ? 'In My tools' : 'Save to My tools') + '</span>';
+    }
+    if (!my) return;
+    var a = favs();
+    my.hidden = !a.length;
+    my.innerHTML = a.length ? '<div class="my-head"><b>' + STAR + 'My tools</b><small>Saved on this device</small></div><div class="my-list">' + a.map(function (f) {
+      var c = byFile(f);
+      return '<span class="my-item"><a class="chip" href="' + f + '">' + esc(c.n) + '</a><button type="button" class="my-x" data-f="' + f + '" aria-label="Remove ' + esc(c.n) + ' from My tools">×</button></span>';
+    }).join('') + '</div>' : '';
+  }
+  if (my) my.addEventListener('click', function (e) {
+    var b = e.target.closest('.my-x');
+    if (!b) return;
+    var a = favs(), f = b.getAttribute('data-f'), c = byFile(f);
+    a.splice(a.indexOf(f), 1);
+    setFavs(a);
+    toast('Removed ' + (c ? c.n : 'it') + ' from My tools');
+  });
+  window.addEventListener('storage', function (e) { if (e.key === FAVK) drawMy(); });
+  drawMy();
+
+  // ---------------------------------------------------------------- dark mode: follows the phone until the button is used
+  var root = document.documentElement, tbs = document.querySelectorAll('.theme-btn');
+  var sysDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : !!(sysDark && sysDark.matches); }
+  function paintTheme() {
+    var d = isDark();
+    [].forEach.call(tbs, function (tb) {
+      tb.setAttribute('aria-pressed', d ? 'true' : 'false');
+      var sp = tb.querySelector('span');
+      if (sp) { sp.textContent = d ? 'Light mode' : 'Dark mode'; tb.removeAttribute('aria-label'); }
+      else { tb.setAttribute('aria-label', d ? 'Dark mode is on. Switch to light' : 'Switch to dark mode'); tb.title = d ? 'Light mode' : 'Dark mode'; }
+    });
+    [].forEach.call(document.querySelectorAll('meta[name=theme-color]'), function (m) {
+      if (root.getAttribute('data-theme')) m.content = d ? '#000000' : '#f2f2f7';
+      else m.content = /dark/.test(m.media) ? '#000000' : '#f2f2f7';
+    });
+  }
+  [].forEach.call(tbs, function (tb) { tb.addEventListener('click', function () {
+    var want = isDark() ? 'light' : 'dark', sys = sysDark && sysDark.matches ? 'dark' : 'light';
+    // Back to the phone's own setting when the choice matches it, so nobody gets stuck on one look.
+    if (want === sys) { root.removeAttribute('data-theme'); try { localStorage.removeItem('tm-theme'); } catch (e) {} }
+    else { root.setAttribute('data-theme', want); try { localStorage.setItem('tm-theme', want); } catch (e) {} }
+    paintTheme();
+    root.dispatchEvent(new CustomEvent('themechange'));
+  }); });
+  if (sysDark && sysDark.addEventListener) sysDark.addEventListener('change', paintTheme);
+  window.addEventListener('storage', function (e) {
+    if (e.key !== 'tm-theme') return;
+    if (e.newValue === 'dark' || e.newValue === 'light') root.setAttribute('data-theme', e.newValue); else root.removeAttribute('data-theme');
+    paintTheme();
+  });
+  paintTheme();
 
   window.UI = { num: num, val: val, radio: radio, months: months, inr: inr, big: big, fmt: fmt, dur: dur, esc: esc,
     stat: stat, stats: stats, verdict: verdict, err: err, valid: valid, table: table, split: split, today: today,
