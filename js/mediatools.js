@@ -85,7 +85,7 @@
       return render();
     }
     var v = files.filter(isVideo)[0];
-    if (!v) return say('Choose a video file, such as MP4 or MOV.', true);
+    if (!v) return say(TOOL === 'mp3' ? 'Choose a video or audio file, such as MP4, MOV or M4A.' : 'Choose a video file, such as MP4 or MOV.', true);
     if (v.size > VIDEO_MAX) return say('This video is over 2 GB, which is too big for a browser to handle. Try a shorter clip.', true);
     state.items = [{ file: v }]; state.info = null;
     render();

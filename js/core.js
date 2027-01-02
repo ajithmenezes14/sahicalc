@@ -273,10 +273,21 @@
 
   // ---------------------------------------------------------- shareable links
   function fields(root) { return root.querySelectorAll('input[id], select[id], input[type=radio][name]'); }
+  // Values from a shared link. New links put them after #, which the browser never sends to any server;
+  // older links used ?, and still open. Read once, then cleared from the address bar.
+  var linkQ = null, linkInHash = false;
+  function linkParams() {
+    if (linkQ) return linkQ;
+    var h = location.hash.slice(1), raw;
+    linkInHash = h.indexOf('=') > 0;
+    raw = linkInHash ? h : location.search.slice(1);
+    try { linkQ = new URLSearchParams(raw); } catch (e) { linkQ = new URLSearchParams(''); }
+    linkQ._raw = raw;
+    return linkQ;
+  }
   function readQuery() {
-    var q;
-    try { q = new URLSearchParams(location.search); } catch (e) { return; }
-    if (location.search.length < 2) return;
+    var q = linkParams();
+    if (!q._raw) return;
     document.querySelectorAll('form.calc:not([data-noquery])').forEach(function (form) {
       fields(form).forEach(function (el) {
         if (el.type === 'radio') { if (q.has(el.name)) el.checked = q.get(el.name) === el.value; return; }
@@ -285,6 +296,7 @@
         else el.value = q.get(el.id);
       });
     });
+    try { history.replaceState(null, '', location.pathname + (linkInHash ? '' : location.hash)); } catch (e) { /* sandboxed */ }
   }
   function queryString() {
     var parts = [], seen = {};
@@ -301,13 +313,8 @@
     });
     return parts.join('&');
   }
-  var qTimer;
-  function writeQuery() {
-    clearTimeout(qTimer);
-    qTimer = setTimeout(function () {
-      try { var qs = queryString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) { /* sandboxed */ }
-    }, 400);
-  }
+  // The address bar never holds what you type. A link with your values is made only when you press Copy link.
+  function shareUrl() { var qs = queryString(); return location.origin + location.pathname + (qs ? '#' + qs : ''); }
   function actions(form) {
     if (form.classList.contains('inline') || form.querySelector('.tool-actions')) return;
     var bar = document.createElement('div');
@@ -327,10 +334,8 @@
         syncSliders(form);
         form._sig = null;
         run(form);
-        writeQuery();
       } else {
-        var url = location.href.split('?')[0].split('#')[0], qs = queryString();
-        url += qs ? '?' + qs : '';
+        var url = shareUrl();
         var label = b.querySelector('span');
         function done(ok) { label.textContent = ok ? 'Link copied' : 'Copy failed'; setTimeout(function () { label.textContent = 'Copy link'; }, 1800); }
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
@@ -375,6 +380,8 @@
   // Sense limits by unit, so a slip like 85,00,000% or 1 crore years gets a plain message, not a frozen page.
   var LIMIT = { 'years': 100, 'months': 1200, '% a year': 100, '% of corpus': 100, '% of basic': 100, '% of CTC': 100,
     '%': 10000, 'cm': 300, 'kg': 500, 'in': 120, 'ft': 10, 'minutes': 1440, 'people': 1000 };
+  var UNIT_SAY = { '% a year': 'N% a year', '% of corpus': 'N% of the corpus', '% of basic': 'N% of basic pay',
+    '% of CTC': 'N% of your CTC', '%': 'N%' };
   function tooBig(form) {
     var inputs = form.querySelectorAll('input[type=number]');
     for (var i = 0; i < inputs.length; i++) {
@@ -383,7 +390,13 @@
       var sfx = el.parentNode.querySelector('.suffix'), unit = sfx ? sfx.textContent.trim() : '';
       if (el.nextElementSibling && el.nextElementSibling.classList.contains('suffix')) unit = el.nextElementSibling.textContent.trim();
       var lim = LIMIT[unit] || 1e13;
-      if (Math.abs(v) > lim) return unit && LIMIT[unit] ? 'Enter ' + unit + ' of ' + lim.toLocaleString('en-IN') + ' or less.' : 'That number is too large for this calculator.';
+      if (Math.abs(v) > lim) {
+        if (!(unit && LIMIT[unit])) return 'That number is too large for this calculator.';
+        var lab = el.closest('label, .field'), name = lab && lab.querySelector('span, legend');
+        name = name ? name.textContent.trim() : 'This box';
+        var n = lim.toLocaleString('en-IN'), what = UNIT_SAY[unit] ? UNIT_SAY[unit].replace('N', n) : n + ' ' + unit;
+        return name + ' can\u2019t be more than ' + what + '.';
+      }
     }
     return '';
   }
@@ -410,7 +423,7 @@
       // A box fires "change" when it loses focus, after "input" already ran with the same values. Skipping that
       // repeat keeps the result (and any button in it) from being redrawn under a finger mid-tap.
       var sig = function () { return [].map.call(fields(form), function (el) { return el.type === 'radio' || el.type === 'checkbox' ? el.checked : el.value; }).join('\u0001'); };
-      var rerun = function () { var s = sig(); if (s === form._sig) return; form._sig = s; run(form); writeQuery(); };
+      var rerun = function () { var s = sig(); if (s === form._sig) return; form._sig = s; run(form); };
       form.addEventListener('input', rerun);
       form.addEventListener('change', rerun);
       form.addEventListener('submit', function (e) { e.preventDefault(); run(form); });
@@ -686,7 +699,7 @@
   });
   paintTheme();
 
-  window.UI = { pl: pl, num: num, opt: opt, val: val, radio: radio, months: months, inr: inr, big: big, fmt: fmt, dur: dur, esc: esc,
+  window.UI = { shareUrl: shareUrl, linkParams: linkParams, pl: pl, num: num, opt: opt, val: val, radio: radio, months: months, inr: inr, big: big, fmt: fmt, dur: dur, esc: esc,
     stat: stat, stats: stats, verdict: verdict, err: err, valid: valid, table: table, split: split, today: today,
     showWhen: showWhen, register: register, start: start, chart: chart, short: short, years: years };
 })();

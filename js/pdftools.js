@@ -70,13 +70,13 @@
     var skipped = files.length - wanted.length;
     var total = wanted.reduce(function (a, f) { return a + f.size; }, 0) + state.items.reduce(function (a, it) { return a + it.file.size; }, 0);
     if (total > MAX_TOTAL) return say('These files add up to more than 300 MB, which is too much for a phone browser. Try fewer or smaller files.', true);
-    if (!wanted.length) return say(TOOL === 'images' ? 'Choose JPG or PNG images.' : 'Choose a PDF file.', true);
+    if (!wanted.length) return say(TOOL === 'images' ? 'Choose photos, such as JPG, PNG or WebP.' : 'Choose a PDF file.', true);
     if (TOOL !== 'merge' && TOOL !== 'images') { state.items = []; wanted = wanted.slice(0, 1); }
     out.innerHTML = '';
     say('Reading ' + wanted.length + (wanted.length > 1 ? ' files' : ' file') + '…');
     if (TOOL === 'images') {
       wanted.forEach(function (f) { state.items.push({ file: f, url: URL.createObjectURL(f) }); });
-      say(skipped ? skipped + ' file(s) skipped because they are not images.' : '');
+      say(skipped ? UI.pl(skipped, 'files') + ' left out, because ' + (skipped === 1 ? 'it isn\u2019t a photo.' : 'they aren\u2019t photos.') : '');
       return render();
     }
     var p = Promise.resolve();
@@ -84,7 +84,7 @@
       p = p.then(function () { return loadPdf(f).then(function (it) { state.items.push(it); }); });
     });
     p.then(function () {
-      say(skipped ? skipped + ' file(s) skipped because they are not PDFs.' : '');
+      say(skipped ? UI.pl(skipped, 'files') + ' left out, because ' + (skipped === 1 ? 'it isn\u2019t a PDF.' : 'they aren\u2019t PDFs.') : '');
       if (TOOL !== 'merge') setupPages();
       render();
     }).catch(function (e) { say(e.message, true); render(); });

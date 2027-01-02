@@ -77,7 +77,7 @@
     var s = T.salary({ ctc: ctc, basicPct: bp, hraPct: hp, pfMode: U.radio('slpf') || 'full', gratuityInCtc: chk('slGr'),
       profTax: n0('slPt'), regime: U.radio('slreg') || 'auto', age: isFinite(age) ? age : 30, rentMonthly: rent, metro: city === 'metro',
       c80Extra: n0('sl80c'), d80: n0('sl80d'), nps1b: n0('slNps'), homeInterest: n0('slHome') });
-    if (s.basic > s.gross) return err(o, 'Basic pay this high leaves nothing for PF and gratuity inside your CTC. Enter 80% or less.');
+    if (s.basic > s.gross) return err(o, 'Basic pay can\u2019t be this high, because PF and gratuity also come out of your CTC. Keep it at 80% of CTC or less.');
     if (s.takeHome <= 0) return err(o, 'These deductions are larger than the salary. Check the CTC and basic pay.');
     var html = U.stats([stat('In-hand salary a month', inr(s.monthly), inr(s.takeHome) + ' a year'),
       stat('Income tax a month', inr(s.tax / 12), (s.regime === 'new' ? 'New' : 'Old') + ' regime'),

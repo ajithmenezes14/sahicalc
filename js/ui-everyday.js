@@ -240,7 +240,7 @@
     var o = out(form), kind = U.val('ucK'), f = document.getElementById('ucF'), t = document.getElementById('ucT');
     if (kind !== lastKind) {
       // On first draw, keep the units from a shared link when they belong to this kind.
-      var q = null; if (!lastKind) try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+      var q = lastKind ? null : U.linkParams();
       var qf = q && q.get('ucF'), qt = q && q.get('ucT');
       fill(f, kind, qf && LABELS[kind][qf] ? qf : DEFAULTS[kind][0], DEFAULTS[kind][0]); fill(t, kind, qt && LABELS[kind][qt] ? qt : DEFAULTS[kind][1], DEFAULTS[kind][1]); lastKind = kind;
     }
