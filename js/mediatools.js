@@ -31,6 +31,10 @@
     var url = URL.createObjectURL(blob); urls.push(url);
     return '<a class="btn p-dl" href="' + url + '" download="' + esc(name) + '">' + (label || 'Download ' + esc(name)) + ' <small>' + size(blob.size) + '</small></a>';
   }
+  function showOut() {
+    var r = out.getBoundingClientRect();
+    if (r.top < 60 || r.top > innerHeight - 120) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
   function clearOut() { urls.forEach(URL.revokeObjectURL); urls = []; out.innerHTML = ''; }
 
   // ------------------------------------------------------------------ Mediabunny, loaded on demand
@@ -59,13 +63,25 @@
     files = Array.prototype.slice.call(files);
     clearOut();
     if (TOOL === 'image') {
-      var imgs = files.filter(isImage);
-      if (!imgs.length) return say('Choose JPG, PNG or WebP photos.', true);
-      var room = IMAGE_MAX - state.items.length;
+      var imgs = files.filter(isImage), notImg = files.length - imgs.length;
+      if (!imgs.length) return say(files.length === 1 ? esc(files[0].name) + ' isn\u2019t a photo. Choose JPG, PNG or WebP photos.' : 'None of these are photos. Choose JPG, PNG or WebP photos.', true);
+      var room = Math.max(0, IMAGE_MAX - state.items.length);
       imgs.slice(0, room).forEach(function (f) { state.items.push({ file: f, url: URL.createObjectURL(f) }); });
-      var skip = files.length - Math.min(imgs.length, room);
-      say(skip ? skip + ' file(s) skipped. The tool takes up to ' + IMAGE_MAX + ' images at a time.' : '');
-      loadDims().then(render);
+      var over = imgs.length - Math.min(imgs.length, room), notes = [];
+      if (notImg) notes.push(notImg === 1 ? '1 file isn\u2019t a photo, so it was left out.' : notImg + ' files aren\u2019t photos, so they were left out.');
+      if (over) notes.push(over + (over === 1 ? ' photo was' : ' photos were') + ' left out, because the tool takes ' + IMAGE_MAX + ' at a time. Compress these first, then add the rest.');
+      say(notes.join(' '));
+      loadDims().then(function () {
+        var bad = state.items.filter(function (it) { return it.bad; });
+        if (bad.length) {
+          state.items = state.items.filter(function (it) { if (it.bad) URL.revokeObjectURL(it.url); return !it.bad; });
+          var heic = bad.some(function (it) { return /\.hei[cf]$/i.test(it.file.name) || /hei[cf]/i.test(it.file.type); });
+          notes.push((bad.length === 1 ? esc(bad[0].file.name) + ' couldn\u2019t be opened, so it was left out.' : bad.length + ' files couldn\u2019t be opened, so they were left out.') +
+            (heic ? ' iPhone HEIC photos open in Safari. In other browsers, share them as JPG first.' : ' The file may be damaged. Save it as JPG and try again.'));
+          say(notes.join(' '), true);
+        }
+        render();
+      });
       return render();
     }
     var v = files.filter(isVideo)[0];
@@ -158,7 +174,10 @@
       show('[data-for=size]', sz);
       var q = opts.querySelector('input[name=vQ]'); if (q) q.closest('.field').hidden = sz;
       var mute = document.getElementById('vMute');
-      if (mute && state.info && !state.info.at) { mute.checked = true; mute.disabled = true; }
+      if (mute && state.info) {
+        if (!state.info.at) { mute.checked = true; mute.disabled = true; mute.dataset.auto = '1'; }
+        else if (mute.dataset.auto) { mute.checked = false; mute.disabled = false; delete mute.dataset.auto; }
+      }
     } else {
       var m = radio('iMode'), f = radio('iFmt'), r = radio('iRes');
       if (f === 'png' && m === 'size') { opts.querySelector('input[name=iMode][value=quality]').checked = true; m = 'quality'; }
@@ -221,8 +240,9 @@
         });
       }).then(function (buf) {
         var blob = new Blob([buf], { type: fmt === 'mp3' ? 'audio/mpeg' : 'audio/mp4' });
-        out.innerHTML = '<p class="p-done">Done. ' + esc(name) + '.' + fmt + ' is ready.</p>' + link(blob, name + '.' + fmt) +
+        out.innerHTML = '<p class="p-done">Done. ' + esc(name) + '.' + fmt + ' is ready.</p>' + link(blob, name + '.' + fmt, 'Download ' + fmt.toUpperCase()) +
           '<audio class="m-play" controls src="' + urls[urls.length - 1] + '"></audio>';
+        showOut();
       });
     }).catch(function (e) { fail(e, fmt === 'm4a' ? 'This video\u2019s sound can\u2019t be copied as M4A. Choose MP3 instead.' : null); })
       .then(function () { state.conv = null; busy(false); });
@@ -289,7 +309,8 @@
                 : 'Done, but the new file (' + size(blob.size) + ') isn\u2019t smaller than the original. Pick Smallest, a lower resolution or a target size.';
               if (mode === 'size' && blob.size > targetMB * 1048576) line += ' It came out a little over ' + targetMB + ' MB, so try a slightly smaller target.';
               if (lostSound) line += ' This browser couldn\u2019t keep the sound, so the video is silent. Chrome on a computer usually can.';
-              out.innerHTML = '<p class="p-done">' + line + '</p>' + link(blob, fname) + '<video class="m-play" controls playsinline src="' + urls[urls.length - 1] + '"></video>';
+              out.innerHTML = '<p class="p-done">' + line + '</p>' + link(blob, fname, 'Download video') + '<video class="m-play" controls playsinline src="' + urls[urls.length - 1] + '"></video>';
+              showOut();
             });
           });
         });
@@ -341,7 +362,14 @@
     return c;
   }
   function blobOf(c, fmt, q) {
-    return new Promise(function (ok) { c.toBlob(function (b) { ok(b); }, 'image/' + fmt, q); });
+    return new Promise(function (ok, no) { c.toBlob(function (b) { if (b && b.size) ok(b); else no(new Error('canvas')); }, 'image/' + fmt, q); });
+  }
+  // Phones cap a picture's pixel count (iPhone: about 16.7 million). Bigger pictures come out blank, so scale them down first.
+  var PHONE_PX = 16777216, IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  function capPx(t, max) {
+    if (t.w * t.h <= max) return t;
+    var k = Math.sqrt(max / (t.w * t.h)) * 0.999;
+    return { w: Math.max(1, Math.floor(t.w * k)), h: Math.max(1, Math.floor(t.h * k)), crop: t.crop, capped: true };
   }
   function target(src, d) {
     var r = radio('iRes'), w = d.w, h = d.h, crop = null;
@@ -400,33 +428,49 @@
     state.items.forEach(function (it, i) {
       p = p.then(function () {
         return decode(it.file).then(function (src) {
-          var d = dims(src), t = target(src, d);
-          var job = mode === 'size' ? fit(src, t, fmt, limit) :
-            blobOf(draw(src, t.w, t.h, t.crop, fmt), fmt, fmt === 'png' ? undefined : q).then(function (b) { return { blob: b, w: t.w, h: t.h }; });
-          return job.then(function (r) { if (src.close) src.close(); r.it = it; results.push(r); tick((i + 1) / state.items.length); });
-        }).catch(function () { results.push({ it: it, bad: true }); });
+          var d = dims(src), want = target(src, d);
+          function job(t) {
+            return mode === 'size' ? fit(src, t, fmt, limit) :
+              blobOf(draw(src, t.w, t.h, t.crop, fmt), fmt, fmt === 'png' ? undefined : q).then(function (b) { return { blob: b, w: t.w, h: t.h }; });
+          }
+          var t0 = IOS ? capPx(want, PHONE_PX) : want;
+          return job(t0).catch(function (e) {
+            if (e && e.message === 'canvas' && t0.w * t0.h > PHONE_PX / 4) { t0 = capPx(want, Math.min(PHONE_PX, t0.w * t0.h / 2)); t0.capped = true; return job(t0); }
+            throw e;
+          }).then(function (r) {
+            if (src.close) src.close();
+            r.it = it; r.want = want; r.capped = t0.capped; results.push(r);
+          });
+        }).catch(function () { results.push({ it: it, bad: true }); }).then(function () { tick((i + 1) / state.items.length); });
       });
     });
     p.then(function () {
       var rows = results.map(function (r) {
         if (r.bad) return '<li class="m-res"><b>' + esc(r.it.file.name) + '</b><small>Couldn\u2019t open this image. Save it as JPG and try again.</small></li>';
         var nm = base(r.it.file.name) + '-' + (mode === 'size' ? Math.round(kb) + 'kb' : 'small') + '.' + ext;
+        var shrunk = r.w < r.want.w || r.h < r.want.h;
+        var grew = r.blob.size > r.it.file.size;
         var note = r.over ? ' <span class="warn">Still over ' + kb + ' KB even at the smallest size.</span>' :
-          (r.blob.size > r.it.file.size ? ' <span class="warn">Bigger than the original. Lower the quality or choose JPG.</span>' : '');
+          (grew && mode === 'size' ? ' <span class="m-note">This photo was already small, so the new copy is a little bigger. Both are under ' + kb + ' KB.</span>' :
+          grew ? ' <span class="warn">Bigger than the original. Lower the quality or choose JPG.</span>' :
+          (shrunk && r.capped && mode !== 'size' ? ' <span class="warn">Made smaller than ' + r.want.w + '\u00d7' + r.want.h + ', because this phone can\u2019t handle a picture that big.</span>' :
+          (shrunk ? ' <span class="m-note">Shrunk from ' + r.want.w + '\u00d7' + r.want.h + ' to fit under ' + kb + ' KB.</span>' : '')));
         return '<li class="m-res"><span><b>' + esc(nm) + '</b><small>' + size(r.it.file.size) + ' \u2192 ' + size(r.blob.size) + ' \u00b7 ' + r.w + '\u00d7' + r.h + '</small>' + note + '</span>' +
           link(r.blob, nm, 'Download') + '</li>';
       });
       var good = results.filter(function (r) { return !r.bad; });
       var before = good.reduce(function (a, r) { return a + r.it.file.size; }, 0), after = good.reduce(function (a, r) { return a + r.blob.size; }, 0);
-      var head = good.length ? '<p class="p-done">Done. ' + size(before) + ' \u2192 ' + size(after) + (after < before ? ', ' + Math.round((1 - after / before) * 100) + '% smaller.' : '.') + '</p>' : '';
+      var head = !good.length ? '' : '<p class="p-done">Done. ' + (after < before ? size(before) + ' \u2192 ' + size(after) + ', ' + Math.round((1 - after / before) * 100) + '% smaller.' :
+        (good.length > 1 ? good.length + ' photos are ready.' : 'Your photo is ready.')) + '</p>';
       out.innerHTML = head + '<ul class="m-list">' + rows.join('') + '</ul>' +
         (good.length > 1 ? '<button type="button" class="btn m-all">Download all ' + good.length + '</button>' : '');
+      showOut();
       var all = $('.m-all');
       if (all) all.addEventListener('click', function () {
         var as = out.querySelectorAll('a.p-dl'), k = 0;
         (function next() { if (k < as.length) { as[k++].click(); setTimeout(next, 350); } })();
       });
-    }).then(function () { busy(false); });
+    }).catch(function (e) { fail(e); }).then(function () { busy(false); });
   }
 
   go.addEventListener('click', function () {
