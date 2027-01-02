@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>HRA Exemption Calculator 2026-27: Metro and Non-Metro</title>
+<meta name="description" content="Work out the tax-free part of your HRA under the 2026 rules, with 50% of basic now allowed in Bengaluru, Hyderabad, Pune and Ahmedabad too.">
+<link rel="canonical" href="https://sahicalc.co.in/hra-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "HRA calculator", "description": "How much of your HRA is tax free, with the new 50% cities.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is HRA exemption calculated?", "acceptedAnswer": {"@type": "Answer", "text": "It is the smallest of three amounts: the HRA you actually receive, rent paid minus 10% of your basic pay plus DA, and 50% of basic plus DA in eight big cities or 40% elsewhere."}}, {"@type": "Question", "name": "Which cities get 50%?", "acceptedAnswer": {"@type": "Answer", "text": "From 1 April 2026: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. Bengaluru, Hyderabad, Pune and Ahmedabad were added under the new rules."}}, {"@type": "Question", "name": "Can I claim HRA in the new regime?", "acceptedAnswer": {"@type": "Answer", "text": "No. HRA exemption is only for the old regime. Under the new regime, all of your HRA is taxed like the rest of your salary."}}, {"@type": "Question", "name": "Can I pay rent to my parents and claim HRA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you really pay them rent, they own the home and they show the rent as income. You now need to tell your employer how you are related to the landlord. Rent paid to your spouse is usually questioned."}}, {"@type": "Question", "name": "What proof does my employer need?", "acceptedAnswer": {"@type": "Answer", "text": "Rent receipts, and your landlord’s PAN if the rent is more than ₹1 lakh a year. A rent agreement helps."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sahicalc.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Tax", "item": "https://sahicalc.co.in/tax.html"}, {"@type": "ListItem", "position": 3, "name": "HRA calculator", "item": "https://sahicalc.co.in/hra-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="tax.html" aria-current="page">Tax</a>
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="tax.html">Tax</a> <span aria-hidden="true">›</span> <span aria-current="page">HRA calculator</span></nav>
+
+<div class="page-head c-tax"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m17 6 3 3M15 8l2 2"/></svg></span><div><h1>HRA exemption calculator</h1>
+<p class="lede">Find out how much of your house rent allowance is free of tax under the old regime.</p></div></div>
+<div class="tool"><form class="calc" data-calc="hra" data-out="hrOut" onsubmit="return false">
+<label class="field" for="hrB"><span>Basic pay plus DA a month</span><span class="input-row money"><span class="prefix">₹</span><input id="hrB" type="number" inputmode="decimal"  min="0" step="500" value="50000" data-money data-range="5000,500000,500"></span><small id="hrBW" class="words" aria-live="polite"></small></label><label class="field" for="hrH"><span>HRA received a month</span><span class="input-row money"><span class="prefix">₹</span><input id="hrH" type="number" inputmode="decimal"  min="0" step="500" value="20000" data-money data-range="0,250000,500"></span><small id="hrHW" class="words" aria-live="polite"></small></label><label class="field" for="hrR"><span>Rent paid a month</span><span class="input-row money"><span class="prefix">₹</span><input id="hrR" type="number" inputmode="decimal"  min="0" step="500" value="22000" data-money data-range="0,300000,500"></span><small id="hrRW" class="words" aria-live="polite"></small></label><label class="field" for="hrCity"><span>City you live in</span><select id="hrCity"><option value="metro" selected>Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad</option><option value="other">Any other city</option></select></label>
+</form>
+<section class="results" id="hrOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>The rule</h2>
+<p class="formula">Exempt HRA = the least of (HRA received, rent − 10% of basic, 50% or 40% of basic)</p>
+<p>Basic here means basic pay plus dearness allowance. The calculator works each limit out for the year.</p>
+<h2>A worked example</h2>
+<p>You live in Pune on ₹50,000 a month basic, get ₹20,000 HRA and pay ₹22,000 rent.</p>
+<table class="example"><thead><tr><th>Limit</th><th>For the year</th></tr></thead><tbody>
+<tr><td>HRA received</td><td>₹2,40,000</td></tr>
+<tr><td>Rent ₹2,64,000 minus 10% of basic ₹60,000</td><td>₹2,04,000</td></tr>
+<tr><td>50% of basic (Pune is now on the list)</td><td>₹3,00,000</td></tr>
+</tbody></table>
+<p>The least is ₹2,04,000, so that much is exempt and ₹36,000 of HRA is taxed. Before April 2026, Pune counted at 40%, and the answer here would be the same, because the rent limit is the smallest.</p>
+<h2>Getting more of it exempt</h2>
+<p>The rent limit is usually the one that binds. Every extra rupee of rent, up to the other two limits, becomes exempt. If your HRA is low compared with basic, ask your employer whether the salary structure can change.</p>
+<p class="small rules-note">Rules for tax year 2026-27 (1 April 2026 to 31 March 2027) under the Income-tax Act 2025. We will update this page after the Union Budget on 1 February 2027.</p>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>How is HRA exemption calculated?</summary><p>It is the smallest of three amounts: the HRA you actually receive, rent paid minus 10% of your basic pay plus DA, and 50% of basic plus DA in eight big cities or 40% elsewhere.</p></details>
+<details><summary>Which cities get 50%?</summary><p>From 1 April 2026: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. Bengaluru, Hyderabad, Pune and Ahmedabad were added under the new rules.</p></details>
+<details><summary>Can I claim HRA in the new regime?</summary><p>No. HRA exemption is only for the old regime. Under the new regime, all of your HRA is taxed like the rest of your salary.</p></details>
+<details><summary>Can I pay rent to my parents and claim HRA?</summary><p>Yes, if you really pay them rent, they own the home and they show the rent as income. You now need to tell your employer how you are related to the landlord. Rent paid to your spouse is usually questioned.</p></details>
+<details><summary>What proof does my employer need?</summary><p>Rent receipts, and your landlord’s PAN if the rent is more than ₹1 lakh a year. A rent agreement helps.</p></details>
+</section>
+<section class="related"><h2>More tax calculators</h2><ul><li><a href="salary-calculator.html">In-hand salary calculator</a>: Your monthly take-home pay from CTC, after PF and tax.</li><li><a href="income-tax-calculator.html">Income tax calculator</a>: Tax for 2026-27 under the new or old regime, slab by slab.</li><li><a href="old-vs-new-tax-regime-calculator.html">Old vs new regime</a>: Which regime costs you less, and the deductions that would change it.</li><li><a href="gratuity-calculator.html">Gratuity calculator</a>: Gratuity on leaving a job, with the Labour Code rules.</li><li><a href="epf-calculator.html">EPF calculator</a>: Your PF balance at retirement at 8.25%.</li><li><a href="nps-calculator.html">NPS calculator</a>: NPS corpus, the 80% lump sum and your monthly pension.</li><li><a href="home-loan-tax-benefit-calculator.html">Home loan tax benefit</a>: Tax saved on home loan interest and principal this year.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="money.html">Money</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="tax.html">Tax</a>
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>Developed by Ajith Menezes.</p>
+<p>&copy; 2026&ndash;2027 SahiCalc. Last updated 2 January 2027.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/taxmath.js"></script>
+<script src="js/ui-tax.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

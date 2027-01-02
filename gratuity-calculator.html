@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>Gratuity Calculator: New Labour Code Rules and Tax</title>
+<meta name="description" content="Calculate gratuity with the 15/26 formula, the Labour Code 50% wage rule, fixed-term pro-rata gratuity, the ₹20 lakh cap and the tax-free part.">
+<link rel="canonical" href="https://sahicalc.co.in/gratuity-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gratuity calculator", "description": "Gratuity on leaving a job, with the Labour Code rules.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is gratuity calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Gratuity = 15 ÷ 26 × last monthly wages × years of service. Wages means basic pay plus DA. A part year of more than 6 months counts as a full year, so 7 years and 8 months counts as 8."}}, {"@type": "Question", "name": "What changed under the Labour Codes?", "acceptedAnswer": {"@type": "Answer", "text": "Wages now include basic, DA and retaining allowance. If your other allowances are more than half of your pay, the excess is added back to wages, which raises gratuity for people with a low basic. Fixed-term employees get gratuity in proportion to the time they worked, without waiting 5 years."}}, {"@type": "Question", "name": "Do I need 5 years of service?", "acceptedAnswer": {"@type": "Answer", "text": "Yes for permanent employees, except when employment ends because of death or disablement. Fixed-term employees do not need 5 years."}}, {"@type": "Question", "name": "What is the most gratuity I can get?", "acceptedAnswer": {"@type": "Answer", "text": "₹20 lakh. The same amount is the most that is free of income tax for private sector employees."}}, {"@type": "Question", "name": "Is gratuity taxable?", "acceptedAnswer": {"@type": "Answer", "text": "For private sector employees, the tax-free amount is the least of the gratuity received, ₹20 lakh, and the 15 ÷ 26 formula worked out on basic plus DA alone. So if the Labour Code add-back raised your gratuity, that extra part can be taxed. For government employees all gratuity is tax free."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sahicalc.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Tax", "item": "https://sahicalc.co.in/tax.html"}, {"@type": "ListItem", "position": 3, "name": "Gratuity calculator", "item": "https://sahicalc.co.in/gratuity-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="tax.html" aria-current="page">Tax</a>
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="tax.html">Tax</a> <span aria-hidden="true">›</span> <span aria-current="page">Gratuity calculator</span></nav>
+
+<div class="page-head c-tax"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6-.5 6-1.5S14 5 12 9z"/></svg></span><div><h1>Gratuity calculator</h1>
+<p class="lede">Work out the gratuity due when you leave a job, with the Labour Code rules that apply from 2025.</p></div></div>
+<div class="tool"><form class="calc" data-calc="gratuity" data-out="grOut" onsubmit="return false">
+<label class="field" for="grB"><span>Last monthly basic pay plus DA</span><span class="input-row money"><span class="prefix">₹</span><input id="grB" type="number" inputmode="decimal"  min="0" step="500" value="60000" data-money data-range="5000,500000,500"></span><small id="grBW" class="words" aria-live="polite"></small></label><label class="field" for="grY"><span>Years of service</span><span class="input-row"><input id="grY" type="number" inputmode="numeric"  min="0" max="60" step="1" value="7" data-range="0,45,1"><span class="suffix">years</span></span></label><label class="field" for="grM"><span>Extra months</span><span class="input-row"><input id="grM" type="number" inputmode="numeric"  min="0" max="11" step="1" value="8" data-range="0,11,1"><span class="suffix">months</span></span><small>A part year over 6 months counts as a full year</small></label><details class="more-fields"><summary>More options</summary><label class="field" for="grT"><span>Total monthly pay (optional)</span><span class="input-row money"><span class="prefix">₹</span><input id="grT" type="number" inputmode="decimal"  min="0" step="500" value="0" data-money></span><small id="grTW" class="words" aria-live="polite"></small><small>For the 50% wage rule. Leave 0 to skip</small></label><label class="field check"><input id="grF" type="checkbox"> <span>I am a fixed-term employee</span></label><label class="field check"><input id="grD" type="checkbox"> <span>Leaving due to death or disablement</span></label></details>
+</form>
+<section class="results" id="grOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>The formula</h2>
+<p class="formula">Gratuity = 15 ÷ 26 × monthly wages × years of service</p>
+<p>15 days of pay for each year, where a month is taken as 26 working days.</p>
+<h2>A worked example</h2>
+<p>Last basic plus DA of ₹60,000 a month and 7 years 8 months of service. The 8 months round up, so 8 years count. Gratuity = 15 ÷ 26 × ₹60,000 × 8 = <b>₹2,76,923</b>, all of it tax free.</p>
+<p>Now say the same person’s total pay is ₹1,50,000 a month. Allowances of ₹90,000 are more than half of it, so ₹15,000 is added back and wages become ₹75,000. Gratuity rises to ₹3,46,154, though only ₹2,76,923 stays tax free.</p>
+<h2>When it is paid</h2>
+<p>Your employer should pay gratuity within 30 days of it falling due. If you can’t get it, you can apply to the controlling authority under the Code on Social Security.</p>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>How is gratuity calculated?</summary><p>Gratuity = 15 ÷ 26 × last monthly wages × years of service. Wages means basic pay plus DA. A part year of more than 6 months counts as a full year, so 7 years and 8 months counts as 8.</p></details>
+<details><summary>What changed under the Labour Codes?</summary><p>Wages now include basic, DA and retaining allowance. If your other allowances are more than half of your pay, the excess is added back to wages, which raises gratuity for people with a low basic. Fixed-term employees get gratuity in proportion to the time they worked, without waiting 5 years.</p></details>
+<details><summary>Do I need 5 years of service?</summary><p>Yes for permanent employees, except when employment ends because of death or disablement. Fixed-term employees do not need 5 years.</p></details>
+<details><summary>What is the most gratuity I can get?</summary><p>₹20 lakh. The same amount is the most that is free of income tax for private sector employees.</p></details>
+<details><summary>Is gratuity taxable?</summary><p>For private sector employees, the tax-free amount is the least of the gratuity received, ₹20 lakh, and the 15 ÷ 26 formula worked out on basic plus DA alone. So if the Labour Code add-back raised your gratuity, that extra part can be taxed. For government employees all gratuity is tax free.</p></details>
+</section>
+<section class="related"><h2>More tax calculators</h2><ul><li><a href="salary-calculator.html">In-hand salary calculator</a>: Your monthly take-home pay from CTC, after PF and tax.</li><li><a href="income-tax-calculator.html">Income tax calculator</a>: Tax for 2026-27 under the new or old regime, slab by slab.</li><li><a href="old-vs-new-tax-regime-calculator.html">Old vs new regime</a>: Which regime costs you less, and the deductions that would change it.</li><li><a href="hra-calculator.html">HRA calculator</a>: How much of your HRA is tax free, with the new 50% cities.</li><li><a href="epf-calculator.html">EPF calculator</a>: Your PF balance at retirement at 8.25%.</li><li><a href="nps-calculator.html">NPS calculator</a>: NPS corpus, the 80% lump sum and your monthly pension.</li><li><a href="home-loan-tax-benefit-calculator.html">Home loan tax benefit</a>: Tax saved on home loan interest and principal this year.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="money.html">Money</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="tax.html">Tax</a>
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>Developed by Ajith Menezes.</p>
+<p>&copy; 2026&ndash;2027 SahiCalc. Last updated 2 January 2027.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/taxmath.js"></script>
+<script src="js/ui-tax.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

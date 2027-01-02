@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>In-Hand Salary Calculator 2026-27: CTC to Take-Home Pay</title>
+<meta name="description" content="Convert your CTC to monthly in-hand salary for 2026-27, with PF, professional tax and income tax under the new or old regime, and a full salary breakup.">
+<link rel="canonical" href="https://sahicalc.co.in/salary-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "In-hand salary calculator", "description": "Your monthly take-home pay from CTC, after PF and tax.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my in-hand salary so much lower than my CTC?", "acceptedAnswer": {"@type": "Answer", "text": "CTC counts everything your employer spends on you. Employer PF and gratuity go into savings you get later, your own 12% PF comes out of your pay, and then professional tax and income tax are cut. On a ₹15 lakh CTC with half of it as basic, about ₹1.03 lakh a month reaches your account under the new regime."}}, {"@type": "Question", "name": "How much salary is tax free in 2026-27?", "acceptedAnswer": {"@type": "Answer", "text": "Under the new regime, a salary of up to ₹12.75 lakh pays no income tax. The ₹75,000 standard deduction brings taxable income to ₹12 lakh, and the rebate covers the tax on that."}}, {"@type": "Question", "name": "Does a higher basic pay reduce my in-hand salary?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes, a little. PF is 12% of basic, so a larger basic means more PF taken from each payslip. That money is still yours in your PF account. The Labour Codes expect basic and DA to be at least half of total pay, so many employers have raised basic."}}, {"@type": "Question", "name": "Which regime does the calculator use?", "acceptedAnswer": {"@type": "Answer", "text": "Pick one, or leave it on Lower tax and the calculator uses whichever regime costs you less with the deductions you enter. Either way, it also shows your in-hand pay under both regimes side by side."}}, {"@type": "Question", "name": "Is professional tax the same in every state?", "acceptedAnswer": {"@type": "Answer", "text": "No. Maharashtra charges ₹2,500 a year, Karnataka ₹2,400, and some states charge none. Change the amount to match your state."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sahicalc.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Tax", "item": "https://sahicalc.co.in/tax.html"}, {"@type": "ListItem", "position": 3, "name": "In-hand salary calculator", "item": "https://sahicalc.co.in/salary-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="tax.html" aria-current="page">Tax</a>
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="tax.html">Tax</a> <span aria-hidden="true">›</span> <span aria-current="page">In-hand salary calculator</span></nav>
+
+<div class="page-head c-tax"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg></span><div><h1>In-hand salary calculator</h1>
+<p class="lede">Turn your CTC into the salary that reaches your bank account each month, after PF, professional tax and income tax, and see it under both the old and new regimes.</p></div></div>
+<div class="tool"><form class="calc" data-calc="salary" data-out="slOut" onsubmit="return false">
+<label class="field" for="slC"><span>Yearly CTC</span><span class="input-row money"><span class="prefix">₹</span><input id="slC" type="number" inputmode="decimal"  min="0" step="10000" value="1500000" data-money data-range="200000,20000000,10000"></span><small id="slCW" class="words" aria-live="polite"></small><small>Cost to company from your offer letter</small></label><label class="field" for="slB"><span>Basic pay</span><span class="input-row"><input id="slB" type="number" inputmode="decimal"  min="1" max="80" step="1" value="50" data-range="20,80,1"><span class="suffix">% of CTC</span></span><small>Often 40% to 50%</small></label><label class="field" for="slH"><span>HRA</span><span class="input-row"><input id="slH" type="number" inputmode="decimal"  min="0" max="100" step="1" value="50" data-range="0,100,5"><span class="suffix">% of basic</span></span><small>50% in big cities, 40% elsewhere</small></label><fieldset class="field seg"><legend>PF deducted on</legend><span class="radio-row"><label><input type="radio" name="slpf" value="full" checked> Full basic</label><label><input type="radio" name="slpf" value="capped"> ₹15,000 cap</label><label><input type="radio" name="slpf" value="none"> No PF</label></span></fieldset><label class="field check"><input id="slGr" type="checkbox"> <span>My CTC includes gratuity (4.81% of basic)</span></label><label class="field" for="slPt"><span>Professional tax a year</span><span class="input-row money"><span class="prefix">₹</span><input id="slPt" type="number" inputmode="decimal"  min="0" step="100" value="2500" data-money data-range="0,2500,100"></span><small id="slPtW" class="words" aria-live="polite"></small></label><fieldset class="field seg"><legend>Tax regime</legend><span class="radio-row"><label><input type="radio" name="slreg" value="auto" checked> Lower tax</label><label><input type="radio" name="slreg" value="new"> New</label><label><input type="radio" name="slreg" value="old"> Old</label></span></fieldset><details class="more-fields"><summary>For the old regime</summary><label class="field" for="slRent"><span>Rent paid a month</span><span class="input-row money"><span class="prefix">₹</span><input id="slRent" type="number" inputmode="decimal"  min="0" step="500" value="0" data-money data-range="0,200000,500"></span><small id="slRentW" class="words" aria-live="polite"></small></label><label class="field" for="slCity"><span>City</span><select id="slCity"><option value="metro" selected>Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad</option><option value="other">Any other city</option></select></label><label class="field" for="sl80c"><span>80C investments besides PF</span><span class="input-row money"><span class="prefix">₹</span><input id="sl80c" type="number" inputmode="decimal"  min="0" step="1000" value="0" data-money data-range="0,150000,1000"></span><small id="sl80cW" class="words" aria-live="polite"></small><small>PPF, ELSS, life insurance. PF is added for you</small></label><label class="field" for="sl80d"><span>Health insurance (80D)</span><span class="input-row money"><span class="prefix">₹</span><input id="sl80d" type="number" inputmode="decimal"  min="0" step="1000" value="0" data-money data-range="0,100000,1000"></span><small id="sl80dW" class="words" aria-live="polite"></small></label><label class="field" for="slHome"><span>Home loan interest a year</span><span class="input-row money"><span class="prefix">₹</span><input id="slHome" type="number" inputmode="decimal"  min="0" step="1000" value="0" data-money data-range="0,200000,5000"></span><small id="slHomeW" class="words" aria-live="polite"></small><small>Self-occupied home. Limit ₹2 lakh</small></label><label class="field" for="slNps"><span>Your own NPS, 80CCD(1B)</span><span class="input-row money"><span class="prefix">₹</span><input id="slNps" type="number" inputmode="decimal"  min="0" step="1000" value="0" data-money data-range="0,50000,1000"></span><small id="slNpsW" class="words" aria-live="polite"></small><small>Limit ₹50,000</small></label></details><label class="field" for="slAge"><span>Your age</span><span class="input-row"><input id="slAge" type="number" inputmode="numeric"  min="18" max="100" step="1" value="30" data-range="18,90,1"><span class="suffix">years</span></span><small>Over 60 gets a higher basic limit in the old regime</small></label>
+</form>
+<section class="results" id="slOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>How CTC becomes in-hand pay</h2>
+<p>Start with CTC. Take out the employer’s PF (12% of basic) and gratuity if your offer letter counts it. What is left is gross salary: basic, HRA and a special allowance. From gross, your own PF, professional tax and income tax come out every month. The rest is in-hand pay.</p>
+<h2>A worked example</h2>
+<table class="example"><thead><tr><th>Yearly CTC, basic 50%, new regime</th><th>In hand a month</th></tr></thead><tbody>
+<tr><td>₹8 lakh</td><td>₹58,458</td></tr>
+<tr><td>₹12 lakh</td><td>₹87,792</td></tr>
+<tr><td>₹15 lakh</td><td>₹1,02,837</td></tr>
+<tr><td>₹20 lakh</td><td>₹1,32,505</td></tr>
+<tr><td>₹25 lakh</td><td>₹1,59,833</td></tr>
+</tbody></table>
+<p>These assume PF on full basic, no gratuity inside CTC and ₹2,500 professional tax. Up to ₹12 lakh CTC, no income tax is due, because gross salary stays under ₹12.75 lakh.</p>
+<h2>Before you accept an offer</h2>
+<p>Ask for the salary breakup, not just the CTC. Two offers with the same CTC can differ by several thousand rupees a month in hand, depending on how much sits in PF, gratuity, variable pay or benefits you may never claim.</p>
+<p class="small rules-note">Rules for tax year 2026-27 (1 April 2026 to 31 March 2027) under the Income-tax Act 2025. We will update this page after the Union Budget on 1 February 2027.</p>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>Why is my in-hand salary so much lower than my CTC?</summary><p>CTC counts everything your employer spends on you. Employer PF and gratuity go into savings you get later, your own 12% PF comes out of your pay, and then professional tax and income tax are cut. On a ₹15 lakh CTC with half of it as basic, about ₹1.03 lakh a month reaches your account under the new regime.</p></details>
+<details><summary>How much salary is tax free in 2026-27?</summary><p>Under the new regime, a salary of up to ₹12.75 lakh pays no income tax. The ₹75,000 standard deduction brings taxable income to ₹12 lakh, and the rebate covers the tax on that.</p></details>
+<details><summary>Does a higher basic pay reduce my in-hand salary?</summary><p>Usually yes, a little. PF is 12% of basic, so a larger basic means more PF taken from each payslip. That money is still yours in your PF account. The Labour Codes expect basic and DA to be at least half of total pay, so many employers have raised basic.</p></details>
+<details><summary>Which regime does the calculator use?</summary><p>Pick one, or leave it on Lower tax and the calculator uses whichever regime costs you less with the deductions you enter. Either way, it also shows your in-hand pay under both regimes side by side.</p></details>
+<details><summary>Is professional tax the same in every state?</summary><p>No. Maharashtra charges ₹2,500 a year, Karnataka ₹2,400, and some states charge none. Change the amount to match your state.</p></details>
+</section>
+<section class="related"><h2>More tax calculators</h2><ul><li><a href="income-tax-calculator.html">Income tax calculator</a>: Tax for 2026-27 under the new or old regime, slab by slab.</li><li><a href="old-vs-new-tax-regime-calculator.html">Old vs new regime</a>: Which regime costs you less, and the deductions that would change it.</li><li><a href="hra-calculator.html">HRA calculator</a>: How much of your HRA is tax free, with the new 50% cities.</li><li><a href="gratuity-calculator.html">Gratuity calculator</a>: Gratuity on leaving a job, with the Labour Code rules.</li><li><a href="epf-calculator.html">EPF calculator</a>: Your PF balance at retirement at 8.25%.</li><li><a href="nps-calculator.html">NPS calculator</a>: NPS corpus, the 80% lump sum and your monthly pension.</li><li><a href="home-loan-tax-benefit-calculator.html">Home loan tax benefit</a>: Tax saved on home loan interest and principal this year.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="money.html">Money</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="tax.html">Tax</a>
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>Developed by Ajith Menezes.</p>
+<p>&copy; 2026&ndash;2027 SahiCalc. Last updated 2 January 2027.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/taxmath.js"></script>
+<script src="js/ui-tax.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

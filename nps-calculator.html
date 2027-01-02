@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>NPS Calculator: Corpus, 80% Lump Sum and Pension</title>
+<meta name="description" content="Estimate your NPS corpus at retirement, the lump sum you can take under the December 2025 rules and the monthly pension from the annuity.">
+<link rel="canonical" href="https://sahicalc.co.in/nps-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NPS calculator", "description": "NPS corpus, the 80% lump sum and your monthly pension.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much can I withdraw from NPS at 60?", "acceptedAnswer": {"@type": "Answer", "text": "Since December 2025, non-government subscribers can take up to 80% as a lump sum and must use at least 20% to buy an annuity. If your corpus is ₹8 lakh or less, you can take all of it. Government employees follow different rules."}}, {"@type": "Question", "name": "Is the NPS lump sum tax free?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 60% of the corpus taken as a lump sum is tax free. Check the tax on any amount above that before you withdraw. The pension from the annuity is taxed as income."}}, {"@type": "Question", "name": "What return does NPS give?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your mix of equity, corporate bonds and government bonds. Equity-heavy NPS schemes have returned around 10% to 12% a year over long periods, but returns are not guaranteed."}}, {"@type": "Question", "name": "What tax benefit does NPS give?", "acceptedAnswer": {"@type": "Answer", "text": "In the old regime, up to ₹50,000 a year over the ₹1.5 lakh 80C limit. In both regimes, your employer’s contribution is deductible, up to 14% of basic in the new regime and 10% in the old."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sahicalc.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Tax", "item": "https://sahicalc.co.in/tax.html"}, {"@type": "ListItem", "position": 3, "name": "NPS calculator", "item": "https://sahicalc.co.in/nps-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="tax.html" aria-current="page">Tax</a>
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="tax.html">Tax</a> <span aria-hidden="true">›</span> <span aria-current="page">NPS calculator</span></nav>
+
+<div class="page-head c-tax"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/><path d="M12 3v0"/></svg></span><div><h1>NPS calculator</h1>
+<p class="lede">Estimate your National Pension System corpus at retirement, the lump sum you can take and the monthly pension.</p></div></div>
+<div class="tool"><form class="calc" data-calc="nps" data-out="npOut" onsubmit="return false">
+<label class="field" for="npA"><span>Monthly contribution</span><span class="input-row money"><span class="prefix">₹</span><input id="npA" type="number" inputmode="decimal"  min="0" step="500" value="10000" data-money data-range="500,200000,500"></span><small id="npAW" class="words" aria-live="polite"></small></label><label class="field" for="npAge"><span>Your age</span><span class="input-row"><input id="npAge" type="number" inputmode="numeric"  min="18" max="70" step="1" value="30" data-range="18,70,1"><span class="suffix">years</span></span></label><label class="field" for="npRet"><span>Retirement age</span><span class="input-row"><input id="npRet" type="number" inputmode="numeric"  min="19" max="85" step="1" value="60" data-range="60,85,1"><span class="suffix">years</span></span></label><label class="field" for="npR"><span>Expected return</span><span class="input-row"><input id="npR" type="number" inputmode="decimal"  min="0" step="0.5" value="10" data-range="4,15,0.5"><span class="suffix">% a year</span></span></label><label class="field" for="npS"><span>Yearly step-up</span><span class="input-row"><input id="npS" type="number" inputmode="decimal"  min="0" step="1" value="0" data-range="0,20,1"><span class="suffix">% a year</span></span><small>Raise your contribution each year</small></label><label class="field" for="npL"><span>Lump sum at exit</span><span class="input-row"><input id="npL" type="number" inputmode="decimal"  min="0" max="100" step="5" value="80" data-range="0,80,5"><span class="suffix">% of corpus</span></span><small>Up to 80%</small></label><label class="field" for="npAn"><span>Annuity rate</span><span class="input-row"><input id="npAn" type="number" inputmode="decimal"  min="0" step="0.1" value="6" data-range="4,9,0.1"><span class="suffix">% a year</span></span><small>What insurers pay on the annuity</small></label>
+</form>
+<section class="results" id="npOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>A worked example</h2>
+<p>₹10,000 a month from 30 to 60 at 10% builds a corpus of about <b>₹2.28 crore</b> on ₹36 lakh of contributions. Take 80% as a lump sum, ₹1.82 crore, and put ₹45.6 lakh into an annuity. At 6%, the annuity pays about ₹22,793 a month for life.</p>
+<h2>The exit rules</h2>
+<p>At 60, a non-government subscriber can take up to 80% of the corpus as a lump sum and must buy an annuity with the rest. With ₹8 lakh or less, the whole amount can be withdrawn. Between ₹8 lakh and ₹12 lakh, there are options to take ₹6 lakh and draw the rest over time. You can also keep the account invested until 85.</p>
+<h2>What to weigh</h2>
+<p>An annuity gives a steady income for life, but the rate is fixed when you buy it and does not rise with prices. A larger lump sum gives you control, and the risk of running it down too fast. A <a href="swp-calculator.html">SWP calculator</a> shows how long a lump sum lasts at a monthly withdrawal.</p>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>How much can I withdraw from NPS at 60?</summary><p>Since December 2025, non-government subscribers can take up to 80% as a lump sum and must use at least 20% to buy an annuity. If your corpus is ₹8 lakh or less, you can take all of it. Government employees follow different rules.</p></details>
+<details><summary>Is the NPS lump sum tax free?</summary><p>Up to 60% of the corpus taken as a lump sum is tax free. Check the tax on any amount above that before you withdraw. The pension from the annuity is taxed as income.</p></details>
+<details><summary>What return does NPS give?</summary><p>It depends on your mix of equity, corporate bonds and government bonds. Equity-heavy NPS schemes have returned around 10% to 12% a year over long periods, but returns are not guaranteed.</p></details>
+<details><summary>What tax benefit does NPS give?</summary><p>In the old regime, up to ₹50,000 a year over the ₹1.5 lakh 80C limit. In both regimes, your employer’s contribution is deductible, up to 14% of basic in the new regime and 10% in the old.</p></details>
+</section>
+<section class="related"><h2>More tax calculators</h2><ul><li><a href="salary-calculator.html">In-hand salary calculator</a>: Your monthly take-home pay from CTC, after PF and tax.</li><li><a href="income-tax-calculator.html">Income tax calculator</a>: Tax for 2026-27 under the new or old regime, slab by slab.</li><li><a href="old-vs-new-tax-regime-calculator.html">Old vs new regime</a>: Which regime costs you less, and the deductions that would change it.</li><li><a href="hra-calculator.html">HRA calculator</a>: How much of your HRA is tax free, with the new 50% cities.</li><li><a href="gratuity-calculator.html">Gratuity calculator</a>: Gratuity on leaving a job, with the Labour Code rules.</li><li><a href="epf-calculator.html">EPF calculator</a>: Your PF balance at retirement at 8.25%.</li><li><a href="home-loan-tax-benefit-calculator.html">Home loan tax benefit</a>: Tax saved on home loan interest and principal this year.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="money.html">Money</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="tax.html">Tax</a>
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>Developed by Ajith Menezes.</p>
+<p>&copy; 2026&ndash;2027 SahiCalc. Last updated 2 January 2027.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/taxmath.js"></script>
+<script src="js/ui-tax.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

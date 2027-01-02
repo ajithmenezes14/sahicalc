@@ -352,11 +352,28 @@
   function register(map) {
     for (var k in map) handlers[k] = map[k];
   }
+  // Sense limits by unit, so a slip like 85,00,000% or 1 crore years gets a plain message, not a frozen page.
+  var LIMIT = { 'years': 100, 'months': 1200, '% a year': 100, '% of corpus': 100, '% of basic': 100, '% of CTC': 100,
+    '%': 10000, 'cm': 300, 'kg': 500, 'in': 120, 'ft': 10, 'minutes': 1440, 'people': 1000 };
+  function tooBig(form) {
+    var inputs = form.querySelectorAll('input[type=number]');
+    for (var i = 0; i < inputs.length; i++) {
+      var el = inputs[i], v = parseFloat(el.value);
+      if (!isFinite(v)) continue;
+      var sfx = el.parentNode.querySelector('.suffix'), unit = sfx ? sfx.textContent.trim() : '';
+      if (el.nextElementSibling && el.nextElementSibling.classList.contains('suffix')) unit = el.nextElementSibling.textContent.trim();
+      var lim = LIMIT[unit] || 1e13;
+      if (Math.abs(v) > lim) return unit && LIMIT[unit] ? 'Enter ' + unit + ' of ' + lim.toLocaleString('en-IN') + ' or less.' : 'That number is too large for this calculator.';
+    }
+    return '';
+  }
   function run(form) {
     var fn = handlers[form.getAttribute('data-calc')];
     if (!fn) return;
     var out = document.getElementById(form.getAttribute('data-out'));
     pending = [];
+    var big = tooBig(form);
+    if (big) { if (out) err(out, big); moneyWords(); if (out) updatePeek(out); return; }
     try { fn(form); } catch (e) {
       if (out) err(out, 'Something went wrong with those numbers. Please check them and try again.');
     }

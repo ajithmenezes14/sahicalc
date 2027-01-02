@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>EPF Calculator: PF Balance at Retirement at 8.25%</title>
+<meta name="description" content="See what your EPF grows to by retirement at 8.25% interest, with employer and employee contributions, yearly pay rises and a year-by-year balance.">
+<link rel="canonical" href="https://sahicalc.co.in/epf-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EPF calculator", "description": "Your PF balance at retirement at 8.25%.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the EPF interest rate?", "acceptedAnswer": {"@type": "Answer", "text": "8.25% a year for 2025-26. EPFO announces the rate for each year, usually in the spring, and credits it to your account once the government approves."}}, {"@type": "Question", "name": "How much does my employer put in my EPF?", "acceptedAnswer": {"@type": "Answer", "text": "Your employer pays 12% of basic plus DA, but 8.33% of it, up to ₹1,250 a month, goes to the pension scheme (EPS). The rest goes into your EPF. You pay 12% of basic plus DA into EPF yourself."}}, {"@type": "Question", "name": "How is EPF interest worked out?", "acceptedAnswer": {"@type": "Answer", "text": "Monthly, on the running balance, and credited to your account once a year at the end of March. Interest earned in one year earns interest in later years."}}, {"@type": "Question", "name": "Is EPF interest tax free?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly. Interest on your own contributions above ₹2.5 lakh a year (₹5 lakh if your employer puts nothing in) is taxable each year. Withdrawals after 5 years of continuous service are tax free."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sahicalc.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Tax", "item": "https://sahicalc.co.in/tax.html"}, {"@type": "ListItem", "position": 3, "name": "EPF calculator", "item": "https://sahicalc.co.in/epf-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="tax.html" aria-current="page">Tax</a>
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="tax.html">Tax</a> <span aria-hidden="true">›</span> <span aria-current="page">EPF calculator</span></nav>
+
+<div class="page-head c-tax"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11c0-3.3 3.6-6 8-6s8 2.7 8 6-3.6 6-8 6v2H9v-2.6C6 15.5 4 13.5 4 11z"/><path d="M16 10h.01"/><path d="M12 5V3"/></svg></span><div><h1>EPF calculator</h1>
+<p class="lede">See what your Employees’ Provident Fund will grow to by retirement, with yearly pay rises.</p></div></div>
+<div class="tool"><form class="calc" data-calc="epf" data-out="epOut" onsubmit="return false">
+<label class="field" for="epB"><span>Basic pay plus DA a month</span><span class="input-row money"><span class="prefix">₹</span><input id="epB" type="number" inputmode="decimal"  min="0" step="500" value="40000" data-money data-range="5000,300000,500"></span><small id="epBW" class="words" aria-live="polite"></small></label><label class="field" for="epAge"><span>Your age</span><span class="input-row"><input id="epAge" type="number" inputmode="numeric"  min="18" max="57" step="1" value="30" data-range="18,57,1"><span class="suffix">years</span></span></label><label class="field" for="epRet"><span>Retirement age</span><span class="input-row"><input id="epRet" type="number" inputmode="numeric"  min="19" max="65" step="1" value="58" data-range="45,65,1"><span class="suffix">years</span></span></label><label class="field" for="epBal"><span>EPF balance today</span><span class="input-row money"><span class="prefix">₹</span><input id="epBal" type="number" inputmode="decimal"  min="0" step="1000" value="300000" data-money data-range="0,10000000,1000"></span><small id="epBalW" class="words" aria-live="polite"></small><small>From your EPFO passbook</small></label><label class="field" for="epH"><span>Yearly pay rise</span><span class="input-row"><input id="epH" type="number" inputmode="decimal"  min="0" max="30" step="0.5" value="5" data-range="0,15,0.5"><span class="suffix">% a year</span></span></label><label class="field" for="epR"><span>Interest rate</span><span class="input-row"><input id="epR" type="number" inputmode="decimal"  min="0" step="0.05" value="8.25" data-range="5,12,0.05"><span class="suffix">% a year</span></span><small>8.25% for 2025-26</small></label>
+</form>
+<section class="results" id="epOut" aria-live="polite"></section></div>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>How the money goes in</h2>
+<p>Each month 12% of your basic pay plus DA goes in from your salary. Your employer adds another 12%, of which up to ₹1,250 goes to the pension scheme and the rest to your EPF. Interest at the yearly rate is worked out on the balance each month and added on 31 March.</p>
+<h2>A worked example</h2>
+<p>You are 30, on ₹40,000 basic a month, with ₹3 lakh in EPF and 5% pay rises. At 8.25%, your EPF reaches about <b>₹2.08 crore</b> at 58. You put in ₹33.6 lakh and your employer ₹29.4 lakh. Interest adds ₹1.42 crore.</p>
+<h2>Keep it growing</h2>
+<p>When you change jobs, transfer your EPF using your UAN rather than withdrawing it. Withdrawals before 5 years of service are taxable, and every withdrawal gives up years of compounding.</p>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>What is the EPF interest rate?</summary><p>8.25% a year for 2025-26. EPFO announces the rate for each year, usually in the spring, and credits it to your account once the government approves.</p></details>
+<details><summary>How much does my employer put in my EPF?</summary><p>Your employer pays 12% of basic plus DA, but 8.33% of it, up to ₹1,250 a month, goes to the pension scheme (EPS). The rest goes into your EPF. You pay 12% of basic plus DA into EPF yourself.</p></details>
+<details><summary>How is EPF interest worked out?</summary><p>Monthly, on the running balance, and credited to your account once a year at the end of March. Interest earned in one year earns interest in later years.</p></details>
+<details><summary>Is EPF interest tax free?</summary><p>Mostly. Interest on your own contributions above ₹2.5 lakh a year (₹5 lakh if your employer puts nothing in) is taxable each year. Withdrawals after 5 years of continuous service are tax free.</p></details>
+</section>
+<section class="related"><h2>More tax calculators</h2><ul><li><a href="salary-calculator.html">In-hand salary calculator</a>: Your monthly take-home pay from CTC, after PF and tax.</li><li><a href="income-tax-calculator.html">Income tax calculator</a>: Tax for 2026-27 under the new or old regime, slab by slab.</li><li><a href="old-vs-new-tax-regime-calculator.html">Old vs new regime</a>: Which regime costs you less, and the deductions that would change it.</li><li><a href="hra-calculator.html">HRA calculator</a>: How much of your HRA is tax free, with the new 50% cities.</li><li><a href="gratuity-calculator.html">Gratuity calculator</a>: Gratuity on leaving a job, with the Labour Code rules.</li><li><a href="nps-calculator.html">NPS calculator</a>: NPS corpus, the 80% lump sum and your monthly pension.</li><li><a href="home-loan-tax-benefit-calculator.html">Home loan tax benefit</a>: Tax saved on home loan interest and principal this year.</li></ul><p class="other-cats">Other calculators: <a href="loans.html">Loans</a><a href="money.html">Money</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="tax.html">Tax</a>
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>Developed by Ajith Menezes.</p>
+<p>&copy; 2026&ndash;2027 SahiCalc. Last updated 2 January 2027.</p>
+</div>
+</footer>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/taxmath.js"></script>
+<script src="js/ui-tax.js"></script>
+<script>UI.start();</script>
+</body>
+</html>
