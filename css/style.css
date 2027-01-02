@@ -791,3 +791,9 @@ audio.m-play { background: transparent; }
 .m-res small { color: var(--muted); font-variant-numeric: tabular-nums; }
 .m-res .warn { color: var(--warn); font-size: .82rem; }
 .m-res .btn { flex: none; min-height: 38px; padding: 6px 14px; }
+/* ---------- Edit PDF: edit existing text */
+.ed-runs { position: absolute; inset: 0; pointer-events: none; }
+.ed-runs i { position: absolute; display: none; border: 1px dashed rgba(0, 122, 255, .55); border-radius: 2px; background: rgba(0, 122, 255, .06); }
+.pdftool[data-mode="edit"] .ed-runs i { display: block; }
+.pdftool[data-mode="edit"] .ed-ov { cursor: text; touch-action: pan-x pan-y pinch-zoom; }
+.ed-line textarea { white-space: pre; overflow-wrap: normal; }
