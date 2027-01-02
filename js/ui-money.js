@@ -43,7 +43,7 @@
       U.chart({ type: 'area', title: 'How it grows', xTitle: 'Year', x: U.years(Math.ceil(y)),
         series: [{ name: 'Value', values: U.years(Math.ceil(y)).map(function (t) { return M.lumpsum(p, r, Math.min(t, y)); }), cls: 's2' },
           { name: 'Invested', values: U.years(Math.ceil(y)).map(function () { return p; }), cls: 's1' }] }) +
-      U.verdict('Your money grows ' + U.fmt(v / p, 2) + ' times in ' + U.fmt(y, 1) + ' years.');
+      U.verdict(U.fmt(v / p, 2) === '1' ? 'At ' + U.fmt(r, 2) + '% your money stays the same, with no growth.' : 'Your money grows ' + U.fmt(v / p, 2) + ' times in ' + U.pl(y, 'years', 1) + '.');
   }
 
   function fd(form) {
@@ -68,7 +68,7 @@
     if (!valid([a, r, y]) || a <= 0 || y < 1) return err(o, 'Enter the yearly deposit, rate and years.');
     if (a > 150000) return err(o, 'PPF takes at most ₹1,50,000 a year. Enter a smaller amount.');
     if (a < 500) return err(o, 'PPF needs at least ₹500 a year.');
-    y = Math.round(y);
+    if (y % 1) return err(o, 'PPF runs in whole years. Enter ' + Math.floor(y) + ' or ' + Math.ceil(y) + '.');
     var x = M.ppf(a, r, y);
     var html = U.stats([stat('Maturity amount', big(x.value), inr(x.value)), stat('You deposit', big(x.invested)), stat('Interest earned', big(x.interest))]) +
       growth(x.years, 'Deposits') + growthTable(x.years);
@@ -84,7 +84,7 @@
       U.chart({ type: 'line', title: 'Compound against simple interest', xTitle: 'Year', x: U.years(Math.ceil(y)),
         series: [{ name: 'Compound', values: U.years(Math.ceil(y)).map(function (t) { return M.compound(p, r, Math.min(t, y), f); }), cls: 's2' },
           { name: 'Simple', values: U.years(Math.ceil(y)).map(function (t) { return p * (1 + r * Math.min(t, y) / 100); }), cls: 's1' }] }) +
-      U.verdict('Compounding earns ' + inr(v - simple) + ' more than simple interest over ' + U.fmt(y, 1) + ' years.');
+      U.verdict('Compounding earns ' + inr(v - simple) + ' more than simple interest over ' + U.pl(y, 'years', 1) + '.');
   }
 
   function cagr(form) {
@@ -101,7 +101,7 @@
     if (!valid([a, r]) || a <= 0) return err(o, 'Enter the amount and GST rate.');
     var x = M.gst(a, r, mode);
     o.innerHTML = U.stats([stat('Price before GST', inr2(x.net)), stat('GST at ' + U.fmt(r, 2) + '%', inr2(x.tax)), stat('Price with GST', inr2(x.gross))]) +
-      '<p class="small">Within one state, the GST splits into CGST ' + inr2(x.half) + ' and SGST ' + inr2(x.half) +
+      '<p class="small">Within one state, the GST splits into CGST ' + inr2(x.cgst) + ' and SGST ' + inr2(x.sgst) +
       '. For a sale to another state, it is IGST ' + inr2(x.tax) + '.</p>';
   }
   function inr2(x) { return '₹' + x.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -110,7 +110,7 @@
     var o = out(form), a = num('inA'), r = num('inR'), y = num('inY');
     if (!valid([a, r, y]) || a <= 0 || y <= 0) return err(o, 'Enter the amount, inflation rate and years.');
     var x = M.inflation(a, r, y);
-    o.innerHTML = U.stats([stat('Cost in ' + U.fmt(y, 0) + ' years', big(x.futureCost), inr(x.futureCost)),
+    o.innerHTML = U.stats([stat('Cost in ' + U.pl(y, 'years'), big(x.futureCost), inr(x.futureCost)),
       stat('What ' + big(a) + ' will buy then', big(x.realValue), 'in today\u2019s money')]) +
       U.chart({ type: 'line', title: 'Prices up, value down', xTitle: 'Year', x: U.years(Math.ceil(y)),
         series: [{ name: 'Cost of the same things', values: U.years(Math.ceil(y)).map(function (t) { return M.inflation(a, r, Math.min(t, y)).futureCost; }), cls: 's2' },

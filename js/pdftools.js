@@ -193,7 +193,7 @@
   function renderOpts() {
     if (TOOL === 'split' && state.items.length) {
       if (!opts.innerHTML) opts.innerHTML = splitOpts();
-      var hint = $('#spRangeHint'); if (hint) hint.textContent = 'This PDF has ' + state.items[0].pages + ' pages.';
+      var hint = $('#spRangeHint'); if (hint) hint.textContent = 'This PDF has ' + UI.pl(state.items[0].pages, 'pages') + '.';
     } else if (TOOL === 'rotate' && state.items.length) {
       if (!opts.innerHTML) opts.innerHTML = '<div class="p-row"><button type="button" class="btn ghost" data-all="270">' + I.undo + ' Rotate all left</button>' +
         '<button type="button" class="btn ghost" data-all="90">' + I.rot + ' Rotate all right</button></div>';
@@ -232,7 +232,7 @@
       if (!m) return '“' + esc(parts[i]) + '” is not a page or a range. Use numbers like 2 or 4-7.';
       var a = +m[1], b = m[2] === undefined ? a : (m[2] === '' ? total : +m[2]);
       if (a < 1 || b < 1) return 'Pages start at 1.';
-      if (a > total || b > total) return 'This PDF has only ' + total + ' pages.';
+      if (a > total || b > total) return 'This PDF has only ' + UI.pl(total, 'pages') + '.';
       if (b < a) { var t = a; a = b; b = t; }
       res.push([a, b]);
     }
@@ -263,7 +263,7 @@
         });
         return p.then(function () { return save(doc); }).then(function (bytes) {
           var pages = state.items.reduce(function (a, it) { return a + it.pages; }, 0);
-          return '<p class="p-done">Merged ' + state.items.length + ' files into one PDF of ' + pages + ' pages.</p>' + offer(bytes, 'merged.pdf');
+          return '<p class="p-done">Merged ' + state.items.length + ' files into one PDF of ' + UI.pl(pages, 'pages') + '.</p>' + offer(bytes, 'merged.pdf');
         });
       });
     },
@@ -275,7 +275,7 @@
         for (var k = 1; k <= it.pages; k++) (function (n) {
           p = p.then(function () { return pagesOf(it, [n]).then(save).then(function (b) { links.push(offer(b, name + '-page-' + n + '.pdf', 'Page ' + n)); }); });
         })(k);
-        return p.then(function () { return '<p class="p-done">Split into ' + it.pages + ' files, one per page. Tap each to save it.</p><div class="p-links">' + links.join('') + '</div>'; });
+        return p.then(function () { return '<p class="p-done">Split into ' + UI.pl(it.pages, 'files') + ', one per page. Tap each to save it.</p><div class="p-links">' + links.join('') + '</div>'; });
       }
       var r = parseRanges(($('#spRange') || {}).value, it.pages);
       if (typeof r === 'string') return Promise.reject(new Error(r));

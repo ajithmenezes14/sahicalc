@@ -74,10 +74,13 @@
 
   // GST. mode 'add': amount excludes GST. mode 'remove': amount includes GST.
   function gst(amount, ratePct, mode) {
-    var net, tax;
-    if (mode === 'remove') { net = amount / (1 + ratePct / 100); tax = amount - net; }
-    else { net = amount; tax = amount * ratePct / 100; }
-    return { net: net, tax: tax, gross: net + tax, half: tax / 2 };
+    // Everything is in whole paise so the parts add up on screen: net + GST = total, and CGST + SGST = GST.
+    // When the GST is an odd number of paise, CGST takes the extra paisa (₹0.27 splits as ₹0.14 and ₹0.13).
+    var p2 = function (x) { return Math.round(x * 100 + 1e-9) / 100; }, net, tax, gross;
+    if (mode === 'remove') { gross = p2(amount); tax = p2(gross - gross / (1 + ratePct / 100)); net = p2(gross - tax); }
+    else { net = p2(amount); tax = p2(net * ratePct / 100); gross = p2(net + tax); }
+    var cgst = p2(Math.ceil(tax * 100 / 2 - 1e-9) / 100);
+    return { net: net, tax: tax, gross: gross, half: tax / 2, cgst: cgst, sgst: p2(tax - cgst) };
   }
 
   // Inflation: what today's cost becomes, and what today's money will buy.

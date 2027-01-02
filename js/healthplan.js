@@ -458,6 +458,21 @@
   var GOAL = { lose: 'Lose weight slowly', keep: 'Keep your weight and get fitter', gain: 'Gain weight safely' };
   var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
+  // Foods named in the guidance lines, picked from what this person eats and can eat.
+  function foods(o) {
+    var d = o.diet, av = o.avoid, noDairy = d === 'vegan' || av.dairy, eggOk = (d === 'egg' || d === 'nonveg') && !av.egg;
+    var fleshOk = d === 'nonveg', fishOk = fleshOk && !av.seafood;
+    var prot = ['dal', 'chana', 'rajma'];
+    if (!av.soy) prot.push(d === 'vegan' ? 'tofu' : 'soya chunks');
+    if (!noDairy) prot.push('curd', 'paneer');
+    if (eggOk) prot.push('eggs'); if (fishOk) prot.push('fish'); if (fleshOk) prot.push('chicken');
+    var list = function (a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' or ' + a[a.length - 1] : a[0]; };
+    var plate = ['dal'].concat(noDairy ? [] : ['paneer'], eggOk ? ['eggs'] : [], fleshOk ? ['meat'] : []);
+    if (plate.length === 1) plate.push(av.soy ? 'chana' : d === 'vegan' ? 'tofu' : 'chana');
+    var nutsOk = !av.peanut && !av.treenut;
+    var extra = [noDairy ? (av.soy ? 'a glass of oat milk' : 'a glass of soy milk') : 'a glass of milk'].concat(nutsOk ? ['a handful of nuts'] : av.peanut && av.treenut ? ['a spoon of seeds'] : [av.peanut ? 'a handful of almonds' : 'a handful of peanuts']);
+    return { protein: 'From ' + list(prot), plate: list(plate), grain: av.gluten ? 'millet roti or rice' : 'roti or rice', extra: list(extra) };
+  }
   function render(form) {
     var o = read(), out = $(form.getAttribute('data-out'));
     if (!isFinite(o.age) || !isFinite(o.cm) || !isFinite(o.kg) || o.age < 5 || o.age > 100 || o.cm < 120 || o.cm > 230 || o.kg < 25 || o.kg > 300)
@@ -466,13 +481,14 @@
     if (p.stop === 'teen') return out.innerHTML = '<div class="plan-stop"><h3>This plan is for adults</h3><p>Teenagers are still growing, so their weight is judged on growth charts, and diets can hold back growth. Please talk to a doctor or your school\u2019s health team about healthy eating and activity.</p></div>';
     if (p.stop === 'preg') return out.innerHTML = '<div class="plan-stop"><h3>Follow your doctor\u2019s plan for now</h3><p>During pregnancy and breastfeeding your body needs more food, not less, so this tool won\u2019t give a weight-loss plan. Your doctor or midwife can tell you how much to eat and which exercise is safe.</p><p>Once you are done breastfeeding, come back and switch this off.</p></div>';
 
+    var F = foods(o);
     var first = p.goal === 'lose' ? fmt(p.firstKg, 1) + ' kg' : p.goal === 'gain' ? fmt(p.firstKg, 1) + ' kg' : fmt(o.kg, 1) + ' kg';
     var firstNote = p.goal === 'lose' ? (p.firstWeeks ? 'About 5% less, in roughly ' + p.firstWeeks + ' weeks at ' + fmt(p.weekly, 2) + ' kg a week' : 'About 5% less, mostly through activity') :
       p.goal === 'gain' ? 'About ' + fmt(p.weekly, 2) + ' kg a week' : 'Stay within 1 kg of this';
     h += U.stats([stat('Your plan', GOAL[p.goal], 'BMI ' + fmt(p.bmi, 1) + ', ' + p.cat.toLowerCase() + ' for Indian adults'),
       stat('Eat about', fmt(p.kcal, 0) + ' kcal a day', p.goal === 'keep' ? 'Enough to keep your weight' : 'You burn about ' + fmt(p.tdee, 0) + ' a day'),
       stat('First goal', first, firstNote),
-      p.protein ? stat('Protein', fmt(p.protein[0], 0) + ' to ' + fmt(p.protein[1], 0) + ' g a day', 'From dal, curd, paneer, eggs, fish or chicken') : stat('Healthy weight', fmt(p.lowKg, 0) + ' to ' + fmt(p.highKg, 0) + ' kg', 'For your height')]);
+      p.protein ? stat('Protein', fmt(p.protein[0], 0) + ' to ' + fmt(p.protein[1], 0) + ' g a day', F.protein) : stat('Healthy weight', fmt(p.lowKg, 0) + ' to ' + fmt(p.highKg, 0) + ' kg', 'For your height')]);
     h += '<p class="small">Healthy weight for your height by Indian ranges: ' + fmt(p.lowKg, 1) + ' to ' + fmt(p.highKg, 1) + ' kg. Check your weight once a week, at the same time of day.</p>';
     p.notes.forEach(function (n) { h += '<p class="plan-note">' + n + '</p>'; });
     if (p.doctor.length) h += '<div class="plan-doc"><b>Check with a doctor first</b><ul>' + p.doctor.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul></div>';
@@ -488,7 +504,7 @@
     h += '<ul class="plan-meals">' + dd.meals.map(function (m) {
       return '<li><span class="pm-slot">' + m.slot + '</span><span class="pm-food">' + m.text + '</span><span class="pm-kcal">' + fmt(m.kcal, 0) + ' kcal</span></li>';
     }).join('') + '</ul>';
-    if (dd.short) h += '<p class="plan-note">Your body needs more food than these portions give. Add an extra katori of dal or rice, or a glass of milk if it suits you, at lunch and dinner to reach about ' + fmt(p.kcal, 0) + ' kcal.</p>';
+    if (dd.short) h += '<p class="plan-note">Your body needs more food than these portions give. Add an extra katori of dal or rice, or ' + F.extra.replace(/ or [^,]*$/, '') + ', at lunch and dinner to reach about ' + fmt(p.kcal, 0) + ' kcal.</p>';
     h += '<p class="small">This day comes to about ' + fmt(r10(dd.kcal), 0) + ' kcal. A katori is a small bowl of about 150 ml. Cook with about 4 to 5 teaspoons of oil for the whole day, and drink 8 to 10 glasses of water.</p>';
     if (o.diet === 'jain') h += '<p class="plan-note">Cook these dishes Jain-style, without onion, garlic, potato or other root vegetables.</p>';
     if (o.avoid.gluten) h += '<p class="plan-note">For gluten: many hing (asafoetida) powders contain wheat flour, and oats are often mixed with wheat in the factory. Use gluten-free hing, and oats labelled gluten-free.</p>';
@@ -529,8 +545,8 @@
 
     // habits
     h += '<h3 class="plan-h">Small swaps that add up</h3><ul class="plan-tips">' +
-      (p.goal === 'gain' ? '<li>Eat every 3 to 4 hours, and add a glass of milk or a handful of nuts if they suit you.</li><li>Strength work turns the extra food into muscle, so don\u2019t skip it.</li>' :
-        '<li>Fill half your plate with vegetables and salad, a quarter with dal, paneer, eggs or meat, and a quarter with roti or rice.</li><li>Swap fried namkeen and biscuits for roasted chana, makhana or fruit.</li>') +
+      (p.goal === 'gain' ? '<li>Eat every 3 to 4 hours, and add ' + F.extra + '.</li><li>Strength work turns the extra food into muscle, so don\u2019t skip it.</li>' :
+        '<li>Fill half your plate with vegetables and salad, a quarter with ' + F.plate + ', and a quarter with ' + F.grain + '.</li><li>Swap fried namkeen and biscuits for roasted chana, makhana or fruit.</li>') +
       '<li>Keep sugar in tea to half a spoon, and skip packaged juices and soft drinks.</li><li>Sleep 7 to 8 hours. Short sleep makes you hungrier the next day.</li><li>Recheck this plan after every 3 to 4 kg of change, because your needs change with your weight.</li></ul>';
     h += '<div class="plan-acts"><button type="button" class="btn ghost" data-plan="print">Save or print this plan</button></div>';
     h += '<p class="note">This is a general plan for healthy adults, not medical advice. It doesn\u2019t replace a doctor or dietitian. If you have a health condition, take regular medicines, or have had an eating disorder, talk to a doctor before you change how you eat.</p>';

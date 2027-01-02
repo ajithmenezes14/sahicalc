@@ -205,15 +205,16 @@
       bal = (bal + amt) * (1 + i); inv += amt;
       if (m % 12 === 0 || m === n) rows.push({ year: Math.ceil(m / 12), invested: inv, value: bal });
     }
-    var lumpPct = Math.min(Math.max(o.lumpPct, 0), npsMaxLump(bal)) / 100;
+    var maxL = npsMaxLump(bal, o.gov);
+    var lumpPct = Math.min(Math.max(o.lumpPct, 0), maxL) / 100;
     var lump = bal * lumpPct, annuity = bal - lump;
-    return { value: bal, invested: inv, gain: bal - inv, lump: lump, annuity: annuity, maxLumpPct: npsMaxLump(bal),
+    return { value: bal, invested: inv, gain: bal - inv, lump: lump, annuity: annuity, maxLumpPct: maxL,
       pension: annuity * (o.annuityRate / 100) / 12, years: rows };
   }
-  // Highest lump-sum share at normal exit for a non-government subscriber (PFRDA, Dec 2025).
-  function npsMaxLump(corpus) {
+  // Highest lump-sum share at normal exit (PFRDA, Dec 2025): 80% for non-government subscribers, 60% for government.
+  function npsMaxLump(corpus, gov) {
     if (corpus <= 800000) return 100;
-    return 80;
+    return gov ? 60 : 80;
   }
 
   // SWP: withdraw a fixed amount at the start of each month; the rest grows monthly.

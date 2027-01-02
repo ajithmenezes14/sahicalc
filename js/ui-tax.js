@@ -4,7 +4,7 @@
   var U = window.UI, T = window.TaxMath;
   var num = U.num, inr = U.inr, big = U.big, stat = U.stat, err = U.err, valid = U.valid;
   function out(form) { return document.getElementById(form.getAttribute('data-out')); }
-  function n0(id) { var v = num(id); return isFinite(v) && v > 0 ? v : 0; }
+  function n0(id) { return U.opt(id); }
   function chk(id) { var el = document.getElementById(id); return !!(el && el.checked); }
   function pct(x) { return U.fmt(x, 1) + '%'; }
   function rateLabel(r) { return r ? (r * 100).toFixed(0) + '%' : 'Nil'; }
@@ -53,6 +53,8 @@
   function regime(form) {
     var o = out(form), g = num('rgG'), oth = n0('rgO'), age = num('rgAge'), basic = n0('rgB');
     if (!valid([g, age]) || g + oth <= 0) return err(o, 'Enter your yearly salary.');
+    if (basic > g) return err(o, 'Basic pay plus DA, ' + inr(basic) + ', can\u2019t be more than your gross salary, ' + inr(g) + '. Check both numbers.');
+    if (n0('rgHra') > g) return err(o, 'The HRA exemption can\u2019t be more than your gross salary. Check both numbers.');
     var d = oldDeds('rg'); d.gross = g; d.other = oth; d.age = age; d.basicDA = basic || g * 0.5; d.employerNps = n0('rgEmp');
     var c = T.compare(d), be = T.breakEven(d);
     var html = U.stats([stat(c.better === 'new' ? 'New regime saves you' : 'Old regime saves you', inr(c.saving),
@@ -68,6 +70,7 @@
   // ---------------------------------------------------------------- salary
   function salary(form) {
     var o = out(form), ctc = num('slC'), bp = num('slB'), hp = num('slH'), age = num('slAge');
+    if (age < 0) return err(o, 'Enter your age.');
     if (!valid([ctc, bp, hp]) || ctc <= 0) return err(o, 'Enter your yearly CTC.');
     if (bp <= 0 || bp > 100) return err(o, 'Basic pay should be between 1% and 100% of CTC.');
     var rent = n0('slRent'), city = U.val('slCity');
@@ -134,6 +137,7 @@
   // ---------------------------------------------------------------- gratuity
   function gratuity(form) {
     var o = out(form), b = num('grB'), y = num('grY'), m = num('grM'), tot = n0('grT');
+    if (y % 1 || m % 1) return err(o, 'Enter whole years and whole months of service, such as 7 years and 8 months.');
     if (!isFinite(m)) m = 0;
     if (!valid([b, y]) || b <= 0) return err(o, 'Enter your last monthly basic pay plus DA and your years of service.');
     if (m > 11) return err(o, 'Enter months between 0 and 11.');
@@ -169,10 +173,15 @@
     var o = out(form), a = num('npA'), age = num('npAge'), ret = num('npRet'), r = num('npR'), su = n0('npS'), lp = num('npL'), an = num('npAn');
     if (!valid([a, age, ret, r, lp, an]) || a <= 0) return err(o, 'Enter your monthly contribution, age and expected return.');
     if (ret <= age) return err(o, 'Retirement age must be more than your age today.');
-    var x = T.nps({ monthly: a, age: age, retireAge: ret, rate: r, stepUp: su, lumpPct: lp, annuityRate: an });
-    var html = U.stats([stat('Corpus at ' + Math.round(ret), big(x.value), inr(x.value)), stat('Lump sum you take', big(x.lump)),
+    if (lp > 100) return err(o, 'The lump sum can be at most 100% of the corpus.');
+    var gov = U.radio('npW') === 'gov';
+    var x = T.nps({ monthly: a, age: age, retireAge: ret, rate: r, stepUp: su, lumpPct: lp, annuityRate: an, gov: gov });
+    var capped = lp > x.maxLumpPct, html = '';
+    // Said first and in red, so nobody reads the results as using the number still in the box.
+    if (capped) html += '<p class="error">You entered ' + lp + '%, but at normal exit ' + (gov ? 'a government employee' : 'you') + ' can take at most ' + x.maxLumpPct + '% as a lump sum. These results use ' + x.maxLumpPct + '%.</p>';
+    html += U.stats([stat('Corpus at ' + Math.round(ret), big(x.value), inr(x.value)), stat('Lump sum you take', big(x.lump), Math.round(x.lump / x.value * 100) + '% of the corpus'),
       stat('Monthly pension', inr(x.pension), 'From ' + big(x.annuity) + ' in an annuity at ' + an + '%'), stat('You invest', big(x.invested))]);
-    if (lp > x.maxLumpPct) html += '<p class="small">At normal exit you can take at most ' + x.maxLumpPct + '% as a lump sum, so the calculator uses ' + x.maxLumpPct + '%.</p>';
+    if (x.lump > x.value * 0.6 + 1) html += '<p class="small">Only 60% of the corpus, ' + big(x.value * 0.6) + ', is tax free as a lump sum. The other ' + big(x.lump - x.value * 0.6) + ' may be taxed as income.</p>';
     html += U.chart({ type: 'area', title: 'How your NPS grows', xTitle: 'Year', x: [0].concat(x.years.map(function (r) { return r.year; })),
       series: [{ name: 'Value', values: [0].concat(x.years.map(function (r) { return r.value; })), cls: 's2' },
         { name: 'Invested', values: [0].concat(x.years.map(function (r) { return r.invested; })), cls: 's1' }] });
@@ -184,9 +193,10 @@
     var o = out(form), c = num('swC'), w = num('swW'), r = num('swR'), y = num('swY'), su = n0('swS');
     if (!valid([c, w, r, y]) || c <= 0 || w <= 0 || y <= 0) return err(o, 'Enter the amount invested, the monthly withdrawal, return and years.');
     if (y > 50) return err(o, 'Enter 50 years or fewer.');
+    if (w > c) return err(o, 'The monthly withdrawal, ' + inr(w) + ', is more than the ' + inr(c) + ' invested, so even the first one can\u2019t be paid in full. Enter a smaller withdrawal.');
     var x = T.swp({ corpus: c, monthly: w, rate: r, years: y, stepUp: su });
-    var html = U.stats([stat(x.lastMonth ? 'Money runs out in' : 'Left after ' + U.fmt(y, 0) + ' years', x.lastMonth ? U.dur(x.lastMonth) : big(x.value), x.lastMonth ? '' : inr(x.value)),
-      stat('You withdraw', big(x.withdrawn)), stat('First withdrawal', inr(w) + ' a month')]);
+    var html = U.stats([stat(x.lastMonth ? 'Money runs out in' : 'Left after ' + U.pl(y, 'years'), x.lastMonth ? U.dur(x.lastMonth) : big(x.value), x.lastMonth ? '' : inr(x.value)),
+      stat('You withdraw', big(x.withdrawn), 'In total'), stat('Monthly withdrawal', inr(w), x.lastMonth ? 'Until the money runs out; the last one is smaller' : su ? 'In the first year, then ' + su + '% more each year' : '')]);
     html += U.chart({ type: 'area', title: 'What is left each year', xTitle: 'Year', x: [0].concat(x.years.map(function (r) { return r.year; })),
       series: [{ name: 'Balance', values: [c].concat(x.years.map(function (r) { return r.value; })), cls: 's2' },
         { name: 'Withdrawn so far', values: [0].concat(x.years.map(function (r) { return r.withdrawn; })), cls: 's1' }] });

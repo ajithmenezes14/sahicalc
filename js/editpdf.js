@@ -772,7 +772,7 @@
           if (!hit || r.w < hit.w) hit = r;
         }
       });
-      if (!hit) { hint.textContent = runs.length ? 'Tap right on the words you want to change.' : 'No editable text on this page. If it is a scan, use Replace text to cover words and type new ones.'; return; }
+      if (!hit) { hint.textContent = runs.length ? 'Tap right on the words you want to change.' : 'No editable text on this page. If it is a scan or a page turned sideways, use Replace text to cover words and type new ones.'; return; }
       for (var i = 0; i < S.items.length; i++) if (S.items[i].run === hit.key) { select(S.items[i].id); focusText(S.items[i]); return; }
       var rect = { x: hit.x - 1, y: hit.top, w: hit.w + 2, h: hit.h };
       var bg, size = Math.round(hit.sz * 10) / 10, col;

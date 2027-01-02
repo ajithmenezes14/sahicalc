@@ -2,6 +2,16 @@
 (function () {
   'use strict';
 
+  // An optional amount: blank counts as 0, a negative number stops the sum with a message naming the box.
+  function opt(id) {
+    var e = document.getElementById(id), v = num(id);
+    if (!e || e.value.trim() === '' || !isFinite(v)) return 0;
+    if (v < 0) {
+      var lab = e.closest('label, .field'), name = lab && lab.querySelector('span, legend');
+      var x = new Error('negative'); x.userMsg = (name ? name.textContent.trim() : 'That box') + ' can\u2019t be negative. Enter 0 or more.'; throw x;
+    }
+    return v;
+  }
   function num(id) {
     var el = document.getElementById(id);
     if (!el || el.value === '') return NaN;
@@ -36,6 +46,8 @@
     return s + '₹' + Math.round(a).toLocaleString('en-IN');
   }
   function trim2(v) { return v.toFixed(2).replace(/\.?0+$/, ''); }
+  // '1 day', '2 days', '1.5 years': the number as shown, with the word in singular only when it reads as exactly 1.
+  function pl(n, word, dp) { var t = fmt(n, dp || 0); return t + ' ' + (t === '1' ? word.replace(/ies$/, 'y').replace(/s$/, '') : word); }
   function fmt(x, dp) {
     if (!isFinite(x)) return '–';
     dp = dp === undefined ? 2 : dp;
@@ -55,7 +67,9 @@
     });
   }
   function stat(label, value, note) {
-    return '<div class="stat"><span class="stat-label">' + label + '</span><span class="stat-value">' + value +
+    // Long figures such as ₹1,20,80,39,664 get a smaller size so they fit a phone-width box.
+    var len = String(value).replace(/<[^>]*>/g, '').length;
+    return '<div class="stat"><span class="stat-label">' + label + '</span><span class="stat-value' + (len > 17 ? ' longer' : len > 12 ? ' long' : '') + '">' + value +
       '</span>' + (note ? '<span class="stat-note">' + note + '</span>' : '') + '</div>';
   }
   function stats(items) { return '<div class="stats">' + items.join('') + '</div>'; }
@@ -225,30 +239,35 @@
     root.querySelectorAll('input[data-range]').forEach(function (inp) {
       if (inp._rng) return;
       var p = inp.getAttribute('data-range').split(','), r = document.createElement('input');
-      r.type = 'range'; r.className = 'rng'; r.min = p[0]; r.max = p[1]; r.step = p[2];
+      // step 'any' lets the slider sit exactly on a typed value such as ₹1,20,000 or 1.5 years; dragging still snaps to the step.
+      r.type = 'range'; r.className = 'rng'; r.min = p[0]; r.max = p[1]; r.step = 'any';
       r.tabIndex = -1;
       r.setAttribute('aria-hidden', 'true');
       var row = inp.closest('.input-row');
       row.parentNode.insertBefore(r, row.nextSibling);
       inp._rng = r;
-      function fromBox() { var v = parseFloat(inp.value); if (isFinite(v)) { r.value = v; setFill(r); } }
+      function fromBox() { var v = parseFloat(inp.value); if (isFinite(v)) { fitRange(r, p, v); r.value = v; setFill(r); } }
       fromBox();
       inp.addEventListener('input', fromBox);
       inp.addEventListener('change', fromBox);
       r.addEventListener('input', function (e) {
         e.stopPropagation();
-        var st = parseFloat(p[2]), dp = (String(p[2]).split('.')[1] || '').length;
-        inp.value = (+r.value).toFixed(dp);
+        var st = parseFloat(p[2]), dp = (String(p[2]).split('.')[1] || '').length, lo = parseFloat(p[0]);
+        var v = Math.min(+r.max, Math.max(+r.min, lo + Math.round((+r.value - lo) / st) * st));
+        inp.value = v.toFixed(dp);
+        r.value = v;
         setFill(r);
         inp.dispatchEvent(new Event('input', { bubbles: true }));
       });
     });
   }
+  // A typed value outside the slider's usual span (0% interest, ₹50 crore) widens the span so the slider still shows it.
+  function fitRange(r, p, v) { r.min = Math.min(parseFloat(p[0]), v); r.max = Math.max(parseFloat(p[1]), v); }
   function syncSliders(root) {
     root.querySelectorAll('input[data-range]').forEach(function (inp) {
       if (!inp._rng) return;
       var v = parseFloat(inp.value);
-      if (isFinite(v)) { inp._rng.value = v; setFill(inp._rng); }
+      if (isFinite(v)) { fitRange(inp._rng, inp.getAttribute('data-range').split(','), v); inp._rng.value = v; setFill(inp._rng); }
     });
   }
 
@@ -376,7 +395,7 @@
     var big = tooBig(form);
     if (big) { if (out) err(out, big); moneyWords(); if (out) updatePeek(out); return; }
     try { fn(form); } catch (e) {
-      if (out) err(out, 'Something went wrong with those numbers. Please check them and try again.');
+      if (out) err(out, e && e.userMsg ? e.userMsg : 'Something went wrong with those numbers. Please check them and try again.');
     }
     drawPending();
     moneyWords();
@@ -667,7 +686,7 @@
   });
   paintTheme();
 
-  window.UI = { num: num, val: val, radio: radio, months: months, inr: inr, big: big, fmt: fmt, dur: dur, esc: esc,
+  window.UI = { pl: pl, num: num, opt: opt, val: val, radio: radio, months: months, inr: inr, big: big, fmt: fmt, dur: dur, esc: esc,
     stat: stat, stats: stats, verdict: verdict, err: err, valid: valid, table: table, split: split, today: today,
     showWhen: showWhen, register: register, start: start, chart: chart, short: short, years: years };
 })();

@@ -137,8 +137,8 @@
     if (dob > on) return err(o, 'The date of birth is after the other date.');
     var r = E.diffYMD(dob, on), days = E.dayCount(dob, on), nb = E.nextBirthday(dob, on);
     o.innerHTML = '<p class="answer">Age: <b>' + ymdText(r) + '</b></p>' +
-      U.stats([stat('Total days', fmt(days, 0)), stat('Total weeks', fmt(Math.floor(days / 7), 0), days % 7 ? 'and ' + (days % 7) + ' days' : ''),
-        stat('Total months', fmt(r.years * 12 + r.months, 0), r.days ? 'and ' + r.days + ' days' : ''),
+      U.stats([stat('Total days', fmt(days, 0)), stat('Total weeks', fmt(Math.floor(days / 7), 0), days % 7 ? 'and ' + U.pl(days % 7, 'days') : ''),
+        stat('Total months', fmt(r.years * 12 + r.months, 0), r.days ? 'and ' + U.pl(r.days, 'days') : ''),
         stat('Next birthday', nb.inDays === 0 ? 'Today' : 'In ' + fmt(nb.inDays, 0) + (nb.inDays === 1 ? ' day' : ' days'), dstr(nb.date) + ', a ' + DAYS[nb.date.getUTCDay()])]) +
       '<p class="small">Born on a ' + DAYS[dob.getUTCDay()] + '.</p>';
   }
@@ -157,14 +157,15 @@
     var end = incl ? E.addDays(b, 1) : b;
     var days = E.dayCount(a, end), r = E.diffYMD(a, end);
     o.innerHTML = '<p class="answer"><b>' + fmt(days, 0) + (days === 1 ? ' day' : ' days') + '</b> (' + ymdText(r) + ')</p>' +
-      U.stats([stat('Weeks', fmt(Math.floor(days / 7), 0), days % 7 ? 'and ' + (days % 7) + ' days' : ''),
+      U.stats([stat('Weeks', fmt(Math.floor(days / 7), 0), days % 7 ? 'and ' + U.pl(days % 7, 'days') : ''),
         stat('Weekdays', fmt(weekdays(a, end), 0), 'Monday to Friday, holidays not removed')]) +
       (swap ? '<p class="small">The second date is earlier, so I counted backwards.</p>' : '');
   }
   function dateadd(form) {
     var o = out(form), a = dateOr('daA', true), n = num('daN'), unit = U.val('daU'), op = U.radio('daop');
     if (!a || !isFinite(n)) return err(o, 'Enter a date and a number.');
-    n = Math.round(n) * (op === 'sub' ? -1 : 1);
+    if (n % 1) return err(o, 'Enter a whole number, such as ' + Math.floor(n) + ' or ' + Math.ceil(n) + '.');
+    n = n * (op === 'sub' ? -1 : 1);
     var d;
     if (unit === 'days') d = E.addDays(a, n);
     else if (unit === 'weeks') d = E.addDays(a, n * 7);
@@ -192,7 +193,7 @@
     var o = out(form), b = num('spB'), t = num('spT'), n = num('spN'), roundUp = document.getElementById("spR").checked;
     if (!isFinite(t)) t = 0;
     if (!U.valid([b, t, n]) || b <= 0 || n < 1) return err(o, 'Enter the bill, tip and number of people.');
-    n = Math.round(n);
+    if (n % 1) return err(o, 'Enter a whole number of people, such as ' + Math.floor(n) + ' or ' + Math.ceil(n) + '.');
     var tip = b * t / 100, total = b + tip, each = total / n;
     var html = U.stats([stat('Each person pays', inrP(roundUp ? Math.ceil(each) : Math.round(each * 100) / 100)),
       stat('Tip', inrP(Math.round(tip * 100) / 100)), stat('Total with tip', inrP(Math.round(total * 100) / 100))]);
@@ -225,18 +226,24 @@
   }
   var DEFAULTS = { length: ['ft', 'm'], weight: ['kg', 'lb'], area: ['sqft', 'sqm'], volume: ['l', 'cup'], speed: ['kmh', 'mph'], temperature: ['c', 'f'] };
   var lastKind = null;
-  function fill(sel, kind, chosen) {
+  function fill(sel, kind, chosen, def) {
     sel.innerHTML = '';
     Object.keys(LABELS[kind]).forEach(function (k) {
       var op = document.createElement('option');
       op.value = k; op.textContent = LABELS[kind][k];
-      if (k === chosen) op.selected = true;
+      op.defaultSelected = k === def;  // what Reset and the shared link treat as the starting unit
+      op.selected = k === chosen;
       sel.appendChild(op);
     });
   }
   function units(form) {
     var o = out(form), kind = U.val('ucK'), f = document.getElementById('ucF'), t = document.getElementById('ucT');
-    if (kind !== lastKind) { fill(f, kind, DEFAULTS[kind][0]); fill(t, kind, DEFAULTS[kind][1]); lastKind = kind; }
+    if (kind !== lastKind) {
+      // On first draw, keep the units from a shared link when they belong to this kind.
+      var q = null; if (!lastKind) try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+      var qf = q && q.get('ucF'), qt = q && q.get('ucT');
+      fill(f, kind, qf && LABELS[kind][qf] ? qf : DEFAULTS[kind][0], DEFAULTS[kind][0]); fill(t, kind, qt && LABELS[kind][qt] ? qt : DEFAULTS[kind][1], DEFAULTS[kind][1]); lastKind = kind;
+    }
     var v = num('ucV');
     if (!isFinite(v)) return err(o, 'Enter a value.');
     if (kind !== 'temperature' && v < 0) return err(o, 'Enter a positive value.');

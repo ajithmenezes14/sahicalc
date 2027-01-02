@@ -20,9 +20,13 @@
   function bmi(form) {
     var o = out(form), cm = height('bm'), kg = num('bmKg');
     if (!valid([cm, kg]) || cm < 50 || cm > 260 || kg < 10 || kg > 400) return err(o, 'Enter a height and weight in a normal adult range.');
-    var b = Math.round(H.bmi(kg, cm) * 10) / 10;
-    var lo = H.weightForBmi(18.5, cm), hiWho = H.weightForBmi(24.9, cm), hiIn = H.weightForBmi(22.9, cm);
-    o.innerHTML = U.stats([stat('Your BMI', U.fmt(b, 1)), stat('WHO category', H.bmiWho(b)), stat('Asian Indian category', H.bmiIndia(b))]) +
+    // Categories use the exact BMI. The shown figure gets a second decimal when one decimal would round it across a cut-off
+    // (24.98 would show as 25.0 next to "Normal").
+    var b = H.bmi(kg, cm), b1 = Math.round(b * 10) / 10;
+    var bdp = H.bmiWho(b1) !== H.bmiWho(b) || H.bmiIndia(b1) !== H.bmiIndia(b) ? 2 : 1;
+    // Upper ends are the heaviest weight, to 0.1 kg, still under the cut-off, so they match the category shown above.
+    var lo = Math.ceil(H.weightForBmi(18.5, cm) * 10 - 1e-9) / 10, hiWho = Math.floor(H.weightForBmi(25, cm) * 10 - 1e-9) / 10, hiIn = Math.floor(H.weightForBmi(23, cm) * 10 - 1e-9) / 10;
+    o.innerHTML = U.stats([stat('Your BMI', U.fmt(bdp === 2 ? Math.floor(b * 100) / 100 : b1, bdp)), stat('WHO category', H.bmiWho(b)), stat('Asian Indian category', H.bmiIndia(b))]) +
       bmiScale(b) +
       '<p class="small">Healthy weight for your height: ' + U.fmt(lo, 1) + ' to ' + U.fmt(hiWho, 1) + ' kg by WHO ranges, or ' +
       U.fmt(lo, 1) + ' to ' + U.fmt(hiIn, 1) + ' kg by the ranges used for Indian adults.</p>' +
@@ -32,8 +36,8 @@
   function planCta(pre, strong) {
     pre.plunit = 'cm';
     if (pre.plCm) pre.plCm = Math.round(pre.plCm * 2) / 2;
-    return '<div class="plan-cta' + (strong ? ' strong' : '') + '"><p>' + (strong ? 'Want help getting to a healthy weight? Get a free Indian meal plan and a home workout plan made for you.' :
-      'Want to stay in shape? Get a free Indian meal plan and a home workout plan.') + '</p>' +
+    return '<div class="plan-cta' + (strong ? ' strong' : '') + '"><p>' + (strong ? 'Want help getting to a healthy weight? Get a free Indian meal plan and a home, gym or yoga workout plan made for you.' :
+      'Want to stay in shape? Get a free Indian meal plan and a home, gym or yoga workout plan.') + '</p>' +
       '<a class="btn' + (strong ? '' : ' ghost') + '" href="diet-and-workout-plan.html" data-plan-pre="' + U.esc(JSON.stringify(pre)) + '">Get my free plan</a></div>';
   }
   function bmiScale(b) {
@@ -69,7 +73,9 @@
 
   function sleep(form) {
     var o = out(form), mode = U.showWhen('slmode'), lat = num('slLat');
-    if (!isFinite(lat) || lat < 0) lat = 15;
+    var latBox = document.getElementById('slLat');
+    if (latBox && latBox.value.trim() === '') lat = 15;  // blank means the usual 15 minutes
+    else if (!isFinite(lat) || lat < 0 || lat > 120) return err(o, 'Enter the minutes you take to fall asleep, from 0 to 120. Most people take 10 to 20.');
     var t = U.val(mode === 'wake' ? 'slWake' : 'slBed');
     var m = /^(\d{1,2}):(\d{2})/.exec(t);
     if (!m) return err(o, 'Enter a time.');
