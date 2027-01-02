@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181b">
+<title>Split PDF Free: Extract Pages or Split into Files, No Upload</title>
+<meta name="description" content="Split a PDF by page ranges, pull out selected pages or save every page as its own file. Free, with page previews, and nothing is uploaded.">
+<link rel="canonical" href="https://sahicalc.co.in/split-pdf.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Split PDF", "description": "Take out pages or break a PDF into smaller files.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my files uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The tool runs inside your browser. Your PDF is read and written on your own phone or computer, and no copy is sent to SahiCalc or anyone else. You can turn off mobile data after the page loads and it still works."}}, {"@type": "Question", "name": "How do I write the pages I want?", "acceptedAnswer": {"@type": "Answer", "text": "Use page numbers and ranges separated by commas: 1-3, 5, 8-10. A range with no end, such as 8-, runs to the last page."}}, {"@type": "Question", "name": "What is the difference between the three options?", "acceptedAnswer": {"@type": "Answer", "text": "Pick pages makes one PDF with the pages you list. One file per range makes a separate PDF for each range. Every page makes one PDF per page, which suits short files."}}, {"@type": "Question", "name": "Why does it say my PDF is password-protected?", "acceptedAnswer": {"@type": "Answer", "text": "Some PDFs, such as bank statements and e-PAN or Aadhaar downloads, are locked with a password. Open the file with its password, use Print and choose Save as PDF to make an unlocked copy, then try again."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sahicalc.co.in/"}, {"@type": "ListItem", "position": 2, "name": "PDF", "item": "https://sahicalc.co.in/pdf.html"}, {"@type": "ListItem", "position": 3, "name": "Split PDF", "item": "https://sahicalc.co.in/split-pdf.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>SahiCalc</a>
+<span class="head-btns"><button class="search-btn" type="button" aria-label="Search calculators"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button></span>
+<nav id="site-nav" class="site-nav">
+<a href="tax.html">Tax</a>
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="pdf.html" aria-current="page">PDF</a>
+<a href="calculator.html" class="nav-calc">Calculator</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="pdf.html">PDF</a> <span aria-hidden="true">›</span> <span aria-current="page">Split PDF</span></nav>
+
+<div class="page-head c-pdf"><span class="ico big"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v16H4z"/><path d="M15 4h5v7h-5zM15 13h5v7h-5z"/></svg></span><div><h1>Split PDF</h1>
+<p class="lede">Take pages out of a PDF, or break it into smaller files. See every page before you split.</p></div></div>
+<div class="tool pdftool" data-tool="split">
+<label class="drop"><input type="file" accept="application/pdf,.pdf" hidden>
+<span class="drop-ico" aria-hidden="true">＋</span><b>Choose a PDF</b><small>Or drag it here.</small></label>
+<div class="p-status" aria-live="polite"></div>
+<ol class="p-list"></ol>
+<div class="p-opts"></div>
+<button type="button" class="btn p-go" disabled>Split PDF</button>
+<div class="p-out" aria-live="polite"></div>
+</div>
+<p class="p-private">Your files stay on your device. The tool runs in your browser, so nothing is uploaded, and it works even when your connection drops after the page loads.</p>
+<div class="ad-slot" data-slot="after-result"></div>
+<article class="content">
+<h2>How to split a PDF</h2>
+<ol><li>Choose your PDF. Each page shows with its number.</li><li>Pick how to split and type the pages, such as 1-3, 5.</li><li>Tap Split PDF and download the result.</li></ol>
+<h2>Common uses</h2>
+<p>Send only the relevant pages of a long bank statement, pull one chapter out of a textbook, or break a scanned bundle into separate documents before you upload them to a portal with a size limit.</p>
+<section class="faq"><h2>Questions people ask</h2>
+<details><summary>Are my files uploaded anywhere?</summary><p>No. The tool runs inside your browser. Your PDF is read and written on your own phone or computer, and no copy is sent to SahiCalc or anyone else. You can turn off mobile data after the page loads and it still works.</p></details>
+<details><summary>How do I write the pages I want?</summary><p>Use page numbers and ranges separated by commas: 1-3, 5, 8-10. A range with no end, such as 8-, runs to the last page.</p></details>
+<details><summary>What is the difference between the three options?</summary><p>Pick pages makes one PDF with the pages you list. One file per range makes a separate PDF for each range. Every page makes one PDF per page, which suits short files.</p></details>
+<details><summary>Why does it say my PDF is password-protected?</summary><p>Some PDFs, such as bank statements and e-PAN or Aadhaar downloads, are locked with a password. Open the file with its password, use Print and choose Save as PDF to make an unlocked copy, then try again.</p></details>
+</section>
+<section class="related"><h2>More PDF tools</h2><ul><li><a href="edit-pdf.html">Edit PDF</a>: Add or replace text, highlight, draw, sign and fill forms.</li><li><a href="merge-pdf.html">Merge PDF</a>: Join several PDFs into one, in the order you choose.</li><li><a href="rotate-pdf.html">Rotate PDF</a>: Turn sideways pages the right way up and save.</li><li><a href="delete-reorder-pdf-pages.html">Delete and reorder pages</a>: Remove pages and change their order, with previews.</li><li><a href="jpg-to-pdf.html">JPG to PDF</a>: Turn photos and scans into one PDF.</li></ul><p class="other-cats">Other tools: <a href="tax.html">Tax</a><a href="loans.html">Loans</a><a href="money.html">Money</a><a href="health.html">Health</a><a href="everyday.html">Everyday</a></p></section>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav class="foot-links">
+<a href="tax.html">Tax</a>
+<a href="pdf.html">PDF tools</a>
+<a href="loans.html">Loans</a>
+<a href="money.html">Money</a>
+<a href="health.html">Health</a>
+<a href="everyday.html">Everyday</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Results are estimates for planning, not financial or medical advice.</p>
+<p>Developed by Ajith Menezes.</p>
+<p>&copy; 2026&ndash;2027 SahiCalc. Last updated 2 January 2027.</p>
+</div>
+</footer>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="js/index.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pdftools.js"></script>
+<script>UI.start();</script>
+</body>
+</html>
