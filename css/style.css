@@ -363,7 +363,7 @@ select:focus, input[type="date"]:focus, input[type="time"]:focus { outline: none
 .seg { border: 0; margin: 0; padding: 0; }
 .seg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .calculator .radio-row { background: var(--panel-2); border-color: #34383e; }
-.calculator .radio-row label { color: var(--panel-muted); min-height: 36px; padding: 6px 12px; }
+.calculator .radio-row label { color: var(--panel-muted); min-height: 42px; padding: 8px 12px; }
 .calculator .radio-row label + label { border-color: #34383e; }
 .calculator .radio-row label:has(input:checked) { background: var(--accent); color: #fff; }
 .screen { background: #0f1113; border: 1px solid #2c3035; border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; }
@@ -651,7 +651,7 @@ select:focus, input[type="date"]:focus, input[type="time"]:focus, .inl input:foc
 .rng:active::-webkit-slider-thumb { transform: scale(1.1); }
 /* segmented control */
 .radio-row { background: var(--fill); border: 0; border-radius: 9px; padding: 2px; gap: 2px; }
-.radio-row label { border-radius: 7px; min-height: 34px; padding: 6px 14px; font-weight: 500; transition: background .25s, box-shadow .25s; }
+.radio-row label { border-radius: 7px; min-height: 40px; padding: 8px 14px; font-weight: 500; transition: background .25s, box-shadow .25s; }
 .radio-row label + label { border-left: 0; }
 .radio-row label:has(input:checked) { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 3px 1px rgba(0, 0, 0, .04); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .radio-row label:has(input:checked) { background: #636366; } }
@@ -900,3 +900,10 @@ label.chip:has(input:checked)::before { content: "\2713"; font-weight: 700; }
 :root[data-theme=dark] .ex-checks li.ok { color: #5ad27a; }
 :root[data-theme=dark] .ex-checks li.bad { color: #ff7a70; }
 @media print { .ts-x, .ts-add-p, .ts-add-e, .ts-actions, .ts-foot { display: none !important; } }
+
+/* idiot-proof pass */
+.other-cats { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.other-cats a { margin-left: 0; }
+.plan-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; }
+.plan-day { padding: .45rem 0; min-width: 0; text-align: center; }
+.sentence input { min-height: 42px; }

@@ -155,13 +155,14 @@
     var out = document.getElementById('emOut');
     var p = num('emP'), r = num('emR'), n = months('emT');
     if (!valid([p, r]) || p <= 0 || n < 1) return err(out, 'Enter the loan amount, rate and tenure.');
+    if (p < 1000) return err(out, 'Enter a loan amount of ₹1,000 or more.');
     var e = M.emi(p, r, n);
     var s = M.simulate(p, r, n, {});
     var html = '<div class="stats">' +
       stat('Monthly EMI', inr(e)) +
       stat('Total interest', big(s.totalInterest)) +
       stat('Total paid', big(s.totalEmiPaid)) + '</div>';
-    var pi = s.totalInterest / s.totalEmiPaid * 100;
+    var pi = s.totalEmiPaid > 0 ? s.totalInterest / s.totalEmiPaid * 100 : 0;
     html += '<div class="split" role="img" aria-label="Principal ' + (100 - pi).toFixed(0) + '%, interest ' + pi.toFixed(0) + '%">' +
       '<span class="split-p" style="width:' + (100 - pi).toFixed(2) + '%"></span><span class="split-i" style="width:' + pi.toFixed(2) + '%"></span></div>' +
       '<p class="split-key"><span class="key-p"></span>Principal ' + (100 - pi).toFixed(0) + '% <span class="key-i"></span>Interest ' + pi.toFixed(0) + '%</p>';
